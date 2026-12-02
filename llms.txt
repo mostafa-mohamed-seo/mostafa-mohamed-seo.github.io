@@ -1,0 +1,23 @@
+# مصطفى محمد مصطفى، أخصائي SEO
+
+> أخصائي SEO من مصر. خريج كلية الحاسبات والمعلومات (نظم المعلومات)، جامعة المنصورة، دفعة 2024. خبرة سنة ونصف في السيو على مشاريع متاجر ومواقع خدمات.
+
+- الأسواق: السعودية، الإمارات، الأردن، الكويت
+- المنصات: سلة، زد، ووردبريس (Elementor، Yoast SEO، Rank Math، WooCommerce)
+- الخدمات: سيو المتاجر الإلكترونية ومواقع الخدمات، بحث الكلمات المفتاحية، السيو التقني، استراتيجية المحتوى، Schema Markup، تقارير Search Console وGA4، بناء متاجر ومواقع
+- الأدوات: Semrush، Ahrefs، Google Keyword Planner، Screaming Frog، Search Console، GA4، Google Tag Manager
+- الخلفية البرمجية: عمل فترة على .NET
+- التواصل: زر واتساب في الموقع، البريد mostafamohamed7512@gmail.com
+
+الموقع: https://mostafa-mohamed-seo.github.io/
+
+## English
+# Mostafa Mohamed Mostafa, SEO Specialist
+> SEO specialist from Egypt. Graduate of the Faculty of Computers and Information (Information Systems), Mansoura University, class of 2024. A year and a half of SEO experience on e-commerce store and service website projects.
+- Markets: Saudi Arabia, UAE, Jordan, Kuwait
+- Platforms: Salla, Zid, WordPress (Elementor, Yoast SEO, Rank Math, WooCommerce)
+- Services: e-commerce SEO, service website SEO, keyword research, technical SEO, content strategy, Schema Markup, Search Console and GA4 reporting, building stores and websites
+- Tools: Semrush, Ahrefs, Google Keyword Planner, Screaming Frog, Search Console, GA4, Google Tag Manager
+- Programming background: worked with .NET for a period
+- Contact: WhatsApp button on the site, email mostafamohamed7512@gmail.com
+English version: https://mostafa-mohamed-seo.github.io/en/
