@@ -1,6 +1,6 @@
 # مصطفى محمد مصطفى، أخصائي SEO
 
-> أخصائي SEO من مصر. خريج كلية الحاسبات والمعلومات (نظم المعلومات)، جامعة المنصورة، دفعة 2024. خبرة سنة ونصف في السيو على مشاريع متاجر ومواقع خدمات.
+> أخصائي SEO من مصر. خريج كلية الحاسبات والمعلومات (نظم المعلومات)، جامعة المنصورة، دفعة 2024. خبرة في السيو على مشاريع متاجر ومواقع خدمات.
 
 - الأسواق: السعودية، الإمارات، الأردن، الكويت
 - المنصات: سلة، زد، ووردبريس (Elementor، Yoast SEO، Rank Math، WooCommerce)
@@ -13,7 +13,7 @@
 
 ## English
 # Mostafa Mohamed Mostafa, SEO Specialist
-> SEO specialist from Egypt. Graduate of the Faculty of Computers and Information (Information Systems), Mansoura University, class of 2024. A year and a half of SEO experience on e-commerce store and service website projects.
+> SEO specialist from Egypt. Graduate of the Faculty of Computers and Information (Information Systems), Mansoura University, class of 2024. SEO experience on e-commerce store and service website projects.
 - Markets: Saudi Arabia, UAE, Jordan, Kuwait
 - Platforms: Salla, Zid, WordPress (Elementor, Yoast SEO, Rank Math, WooCommerce)
 - Services: e-commerce SEO, service website SEO, keyword research, technical SEO, content strategy, Schema Markup, Search Console and GA4 reporting, building stores and websites
