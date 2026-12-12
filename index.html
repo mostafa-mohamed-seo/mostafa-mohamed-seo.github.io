@@ -90,6 +90,8 @@ section.alt{background:linear-gradient(180deg,var(--s1),transparent 100%);border
 .facts li{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:20px;text-align:center}
 .facts b{display:block;font-size:24px;color:var(--acc);line-height:1.4}
 .facts span{color:var(--mut);font-size:14px}
+.facts li.facts-platforms{container-type:inline-size}
+@supports (container-type:inline-size){.facts li.facts-platforms b{white-space:nowrap;font-size:min(19px,6.4cqw);letter-spacing:-.01em}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;list-style:none}
 .card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:26px;height:100%}
 .card h3{color:var(--tx)}
@@ -239,7 +241,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 <div class="wrap"><ul class="facts" aria-label="نبذة سريعة">
 <li><b><span data-count="5">5</span> أسواق</b><span>السعودية، الإمارات، الأردن، الكويت، قطر</span></li>
-<li><b>سلة · زد · شوبيفاي · ووردبريس</b><span>متاجر ومواقع خدمات</span></li>
+<li class="facts-platforms"><b>سلة · زد · شوبيفاي · ووردبريس</b><span>متاجر ومواقع خدمات</span></li>
 <li><b>نظم معلومات</b><span>كلية الحاسبات والمعلومات، دفعة 2024</span></li>
 </ul></div></div>
 
