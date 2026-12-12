@@ -241,6 +241,16 @@ header.top.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .rel-txt{min-width:0}
 .rel li b{display:block;font-size:16px;line-height:1.5;margin-bottom:4px}
 .rel li span{color:var(--mut);font-size:13px}
+/* larger article cards on the index */
+.rel ul{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.rel li{display:flex}
+.rel li a{flex:1}
+.rel li a{display:block;padding:0;overflow:hidden}
+.rel-thumb{width:100%;height:auto;aspect-ratio:1600/840;object-fit:cover;border-radius:0;flex:none;border-bottom:1px solid var(--line)}
+.rel-txt{display:block;padding:18px 20px 20px}
+.rel li b{font-size:19px;line-height:1.6;margin-bottom:8px}
+.rel li .rel-desc{display:block;color:var(--mut);font-size:14.5px;line-height:1.8}
+.rel li .rel-date{display:block;margin-top:12px;color:var(--acc);font-size:13px;font-weight:600}
 .back{display:inline-flex;margin-top:34px;color:var(--mut);font-size:15px}
 .back:hover{color:var(--acc)}
 .art-cover{margin:0 0 30px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
@@ -266,7 +276,7 @@ header.top.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.4)}
 <h1>مقالات عن SEO للمتاجر والمواقع</h1>
 <p class="lede">شرح عملي من الشغل الفعلي: سيو المتاجر، السيو التقني، المحتوى، والقياس.</p>
 </header>
-<section class="rel" style="margin-top:34px"><h2 class="sr">كل المقالات</h2><ul><li><a href="/blog/salla-seo-guide/"><img class="rel-thumb" src="/img/articles/salla-seo-guide-cover.webp" alt="غلاف المقال: تحسين متجر سلة لمحركات البحث، دليل عملي خطوة بخطوة" width="1600" height="840" loading="lazy"><span class="rel-txt"><b>تحسين متجر سلة لمحركات البحث: دليل عملي خطوة بخطوة</b><span>تحسين متجر سلة من لوحة التحكم نفسها: العنوان والوصف والرابط لكل منتج وتصنيف، وملف robots، وخريطة الموقع، وما لا تفعله سلة بدلًا عنك.</span></span></a></li><li><a href="/blog/why-my-store-not-showing-in-google/"><img class="rel-thumb" src="/img/articles/why-my-store-not-showing-in-google-cover.webp" alt="غلاف المقال: لماذا لا يظهر متجري في جوجل، تسعة أسباب وحلولها" width="1600" height="840" loading="lazy"><span class="rel-txt"><b>لماذا لا يظهر متجري في جوجل؟ ٩ أسباب وحل كل واحد</b><span>متجرك يعمل ولا يظهر في جوجل؟ أسباب الفهرسة التسعة الشائعة، وكيف تفحص كل سبب في Search Console، ومتى تكون المشكلة في الترتيب لا الفهرسة.</span></span></a></li><li><a href="/blog/ecommerce-seo-expert/"><img class="rel-thumb" src="/img/articles/ecommerce-seo-expert-cover.webp" alt="غلاف المقال: خبير سيو للمتاجر الإلكترونية، كيف أرفع ظهور متجرك في جوجل" width="1600" height="840" loading="lazy"><span class="rel-txt"><b>خبير سيو للمتاجر الإلكترونية: كيف أرفع ظهور متجرك في جوجل</b><span>خبير سيو للمتاجر الإلكترونية: طريقة عملي في رفع ظهور متاجر سلة وزد وشوبيفاي وووردبريس، وما الذي يتغير فعلًا في متجرك في جوجل.</span></span></a></li></ul></section>
+<section class="rel" style="margin-top:34px"><h2 class="sr">كل المقالات</h2><ul><li><a href="/blog/salla-seo-guide/"><img class="rel-thumb" src="/img/articles/salla-seo-guide-cover.webp" alt="غلاف المقال: تحسين متجر سلة لمحركات البحث، دليل عملي خطوة بخطوة" width="1600" height="840" loading="lazy"><span class="rel-txt"><b>تحسين متجر سلة لمحركات البحث: دليل عملي خطوة بخطوة</b><span class="rel-desc">تحسين متجر سلة من لوحة التحكم نفسها: العنوان والوصف والرابط لكل منتج وتصنيف، وملف robots، وخريطة الموقع، وما لا تفعله سلة بدلًا عنك.</span><span class="rel-date">2026-12-12</span></span></a></li><li><a href="/blog/why-my-store-not-showing-in-google/"><img class="rel-thumb" src="/img/articles/why-my-store-not-showing-in-google-cover.webp" alt="غلاف المقال: لماذا لا يظهر متجري في جوجل، تسعة أسباب وحلولها" width="1600" height="840" loading="lazy"><span class="rel-txt"><b>لماذا لا يظهر متجري في جوجل؟ ٩ أسباب وحل كل واحد</b><span class="rel-desc">متجرك يعمل ولا يظهر في جوجل؟ أسباب الفهرسة التسعة الشائعة، وكيف تفحص كل سبب في Search Console، ومتى تكون المشكلة في الترتيب لا الفهرسة.</span><span class="rel-date">2026-12-12</span></span></a></li><li><a href="/blog/ecommerce-seo-expert/"><img class="rel-thumb" src="/img/articles/ecommerce-seo-expert-cover.webp" alt="غلاف المقال: خبير سيو للمتاجر الإلكترونية، كيف أرفع ظهور متجرك في جوجل" width="1600" height="840" loading="lazy"><span class="rel-txt"><b>خبير سيو للمتاجر الإلكترونية: كيف أرفع ظهور متجرك في جوجل</b><span class="rel-desc">خبير سيو للمتاجر الإلكترونية: طريقة عملي في رفع ظهور متاجر سلة وزد وشوبيفاي وووردبريس، وما الذي يتغير فعلًا في متجرك في جوجل.</span><span class="rel-date">2026-12-12</span></span></a></li></ul></section>
 <a class="back" href="/">→ رجوع للصفحة الرئيسية</a>
 </div></section>
 </main>
