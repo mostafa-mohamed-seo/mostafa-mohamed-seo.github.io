@@ -315,6 +315,8 @@
       '<meta name="author" content="مصطفى محمد مصطفى">\n' +
       '<meta name="robots" content="index, follow, max-image-preview:large">\n' +
       '<meta name="theme-color" content="#0a0f1f">\n' +
+      '<script async src="https://www.googletagmanager.com/gtag/js?id=G-GE5J5TMMZ9"></script>\n' +
+      '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-GE5J5TMMZ9");</script>\n' +
       '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n' +
       '<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">\n' +
       '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n' +
