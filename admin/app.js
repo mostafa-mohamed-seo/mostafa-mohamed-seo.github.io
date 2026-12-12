@@ -373,7 +373,9 @@
       'image': { '@type': 'ImageObject', 'url': coverUrl, 'width': coverW, 'height': coverH },
       'articleSection': 'SEO'
     }];
-    if (a.keyword) graph[0].keywords = [a.keyword];
+    var kws = (a.keywords && a.keywords.length) ? a.keywords.slice() : [];
+    if (a.keyword && kws.indexOf(a.keyword) < 0) kws.unshift(a.keyword);
+    if (kws.length) graph[0].keywords = kws;
     graph.push({
       '@type': 'Person',
       '@id': SITE + '/#person',
@@ -394,9 +396,9 @@
       'provider': { '@id': SITE + '/#person' },
       'areaServed': [
         { '@type': 'Country', 'name': 'السعودية' },
-        { '@type': 'Country', 'name': 'الإمارات' },
-        { '@type': 'Country', 'name': 'الأردن' },
-        { '@type': 'Country', 'name': 'الكويت' }
+        { '@type': 'Country', 'name': 'الكويت' },
+        { '@type': 'Country', 'name': 'قطر' },
+        { '@type': 'Country', 'name': 'الإمارات' }
       ]
     });
     if (a.faq && a.faq.length) {
@@ -596,7 +598,7 @@
 
   /* ---------------- editor ---------------- */
   function emptyArticle() {
-    return { title: '', seoTitle: '', slug: '', description: '', keyword: '', body: '', date: todayISO(), status: 'draft', cover: '', coverAlt: '', coverW: 0, coverH: 0, faq: [] };
+    return { title: '', seoTitle: '', slug: '', description: '', keyword: '', keywords: [], body: '', date: todayISO(), status: 'draft', cover: '', coverAlt: '', coverW: 0, coverH: 0, faq: [] };
   }
 
   function openEditor(a) {
@@ -607,6 +609,7 @@
     $('#f-slug').value = S.editing.slug || '';
     $('#f-desc').value = S.editing.description || '';
     $('#f-keyword').value = S.editing.keyword || '';
+    $('#f-keywords').value = (S.editing.keywords || []).join('، ');
     $('#f-body').value = S.editing.body || '';
     $('#f-cover-alt').value = S.editing.coverAlt || '';
     $('#f-faq').value = (S.editing.faq || []).map(function (f) { return f.q + ' | ' + f.a; }).join('\n');
@@ -627,6 +630,7 @@
       slug: $('#f-slug').value.trim().toLowerCase(),
       description: $('#f-desc').value.trim(),
       keyword: $('#f-keyword').value.trim(),
+      keywords: $('#f-keywords').value.split(/[،,\n]/).map(function (x) { return x.trim(); }).filter(Boolean),
       body: $('#f-body').value,
       date: $('#f-date').value || todayISO(),
       status: 'published',
@@ -927,7 +931,7 @@
       $('#pv-desk').setAttribute('aria-pressed', 'false');
     });
 
-    ['#f-title', '#f-seo-title', '#f-slug', '#f-desc', '#f-keyword', '#f-body', '#f-date', '#f-faq'].forEach(function (sel) {
+    ['#f-title', '#f-seo-title', '#f-slug', '#f-desc', '#f-keyword', '#f-keywords', '#f-body', '#f-date', '#f-faq'].forEach(function (sel) {
       $(sel).addEventListener('input', function () {
         updateChecks();
         updatePreview();
