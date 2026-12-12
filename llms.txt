@@ -12,6 +12,8 @@
 ## المقالات
 - المدونة: https://mostafa-mohamed-seo.github.io/blog/
 - خبير سيو للمتاجر الإلكترونية: كيف أرفع ظهور متجرك في جوجل: https://mostafa-mohamed-seo.github.io/blog/ecommerce-seo-expert/
+- تحسين متجر سلة لمحركات البحث: دليل عملي خطوة بخطوة: https://mostafa-mohamed-seo.github.io/blog/salla-seo-guide/
+- لماذا لا يظهر متجري في جوجل؟ ٩ أسباب وحل كل واحد: https://mostafa-mohamed-seo.github.io/blog/why-my-store-not-showing-in-google/
 
 الموقع: https://mostafa-mohamed-seo.github.io/
 
@@ -27,4 +29,6 @@
 ## Articles (in Arabic)
 - Blog: https://mostafa-mohamed-seo.github.io/blog/
 - E-commerce SEO expert: how to raise your store's visibility in Google: https://mostafa-mohamed-seo.github.io/blog/ecommerce-seo-expert/
+- Salla SEO guide: improving a Salla store for search engines, step by step: https://mostafa-mohamed-seo.github.io/blog/salla-seo-guide/
+- Why doesn't my store show up in Google? 9 reasons and a fix for each: https://mostafa-mohamed-seo.github.io/blog/why-my-store-not-showing-in-google/
 English version: https://mostafa-mohamed-seo.github.io/en/
