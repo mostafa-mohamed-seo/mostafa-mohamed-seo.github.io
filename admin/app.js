@@ -360,8 +360,8 @@
     var rt = Math.max(1, Math.round(words(a.body) / 200));
     var waRef = String(a.title || '').split(':')[0].trim();
     var waMsg = waRef
-      ? 'السلام عليكم، شفت مقال ' + waRef + ' على موقعك وعايز أعرف أكتر'
-      : 'السلام عليكم، شفت موقعك وعايز أعرف أكتر';
+      ? 'السلام عليكم، رأيت مقال ' + waRef + ' على موقعك وأريد معرفة المزيد'
+      : 'السلام عليكم، رأيت موقعك وأريد معرفة المزيد';
     var waHref = 'https://wa.me/201274190355?text=' + encodeURIComponent(waMsg);
     var waAria = 'تواصل معنا الآن على واتساب' + (waRef ? ' بخصوص ' + waRef : '');
     var waBtn = '<a class="btn btn-p btn-wa" href="' + waHref + '" target="_blank" rel="noopener" aria-label="' + esc(waAria) + '">تواصل معنا الآن</a>';
@@ -445,10 +445,10 @@
             return '<details><summary>' + esc(f.q) + '</summary><p>' + esc(f.a) + '</p></details>';
           }).join('') + '</section>\n'
         : '') +
-      '<div class="art-cta">\n<h2>عندك متجر أو موقع محتاج سيو؟</h2>\n' +
-      '<p>ابعتلي تفاصيل المشروع، وأرجعلك بفحص سريع وخطة واضحة.</p>\n' +
+      '<div class="art-cta">\n<h2>هل لديك متجر أو موقع يحتاج إلى سيو؟</h2>\n' +
+      '<p>أرسل تفاصيل المشروع، وأعود إليك بفحص سريع وخطة واضحة.</p>\n' +
       '<div class="cta">' + waBtn +
-      '<a class="btn btn-o" href="/">شوف باقي الشغل</a></div>\n</div>\n' +
+      '<a class="btn btn-o" href="/">شاهد باقي الأعمال</a></div>\n</div>\n' +
       (rel.length ? '<section class="rel"><h2>مقالات تانية</h2><ul>' + rel.map(function (r) {
         return '<li><a href="/blog/' + r.slug + '/"><b>' + esc(r.title) + '</b><span>' + esc(r.date || '') + '</span></a></li>';
       }).join('') + '</ul></section>\n' : '') +
@@ -676,6 +676,22 @@
     });
   }
 
+  var DIALECT = ['مش', 'كده', 'كدا', 'كدة', 'يعني', 'خالص', 'بتاع', 'بتاعة', 'بتاعه', 'حاجة', 'حاجه',
+    'إزاي', 'ازاي', 'إيه', 'ايه', 'ليه', 'فين', 'عايز', 'عاوز', 'عايزة', 'حابب', 'خلاص', 'برضه',
+    'عشان', 'علشان', 'اللي', 'منين', 'لسه', 'دول', 'دي', 'ده', 'دة', 'بقى', 'بقوا', 'بتعمل',
+    'بيعمل', 'بتحتاج', 'بيحتاج', 'محتاج', 'محتاجة', 'دلوقتي', 'دايما', 'دايمًا', 'شوية', 'أوي',
+    'اوي', 'طب', 'بس', 'عندك', 'معاك', 'شفت', 'شفته', 'بيقول', 'بتقول', 'بيبقى', 'بقيت', 'خد',
+    'هات', 'النهارده'];
+
+  // الفصحى المبسطة قاعدة ثابتة: أي كلمة عامية مصرية تمنع النشر
+  function dialectHits(t) {
+    var seen = {}, out = [];
+    String(t || '').split(/[^\u0621-\u064A\u064B-\u0652]+/).forEach(function (w) {
+      if (w && DIALECT.indexOf(w) >= 0 && !seen[w]) { seen[w] = 1; out.push(w); }
+    });
+    return out;
+  }
+
   function problems(a) {
     var out = [];
     if (!a.title) out.push('العنوان مطلوب');
@@ -685,6 +701,8 @@
     if (!a.description) out.push('وصف السيو مطلوب');
     if (!a.keyword) out.push('الكلمة المفتاحية مطلوبة');
     if (words(a.body) < 30) out.push('نص المقال قصير جدًا');
+    var dh = dialectHits(a.body);
+    if (dh.length) out.push('اللغة لازم فصحى مبسطة: كلمات عامية (' + dh.join('، ') + ')');
     if ((a._coverBlob || a.cover) && !a.coverAlt) out.push('النص البديل للصورة (alt) مطلوب');
     return out;
   }
@@ -693,12 +711,14 @@
     var a = readForm();
     var et = effectiveTitle(a), tl = et.length, dl = a.description.length;
     var bodyHas = a.body.indexOf(a.keyword) >= 0;
+    var dh = dialectHits(a.body);
     var items = [
       { ok: tl >= 30 && tl <= 65, t: 'طول عنوان السيو ' + tl + ' حرف (المناسب 30–65)' },
       { ok: dl >= 120 && dl <= 160, t: 'طول الوصف ' + dl + ' حرف (المناسب 120–160)' },
       { ok: !!a.keyword && et.indexOf(a.keyword) >= 0, t: 'الكلمة المفتاحية موجودة في عنوان السيو' },
       { ok: !!a.keyword && a.description.indexOf(a.keyword) >= 0, t: 'الكلمة المفتاحية موجودة في الوصف' },
       { ok: !!a.keyword && bodyHas, t: 'الكلمة المفتاحية موجودة في نص المقال' },
+      { ok: dh.length === 0, t: dh.length ? 'اللغة: كلمات عامية (' + dh.join('، ') + ')' : 'اللغة: فصحى مبسطة بلا كلمات عامية' },
       { ok: !!a.slug && slugOk(a.slug) && !slugTaken(a.slug), t: 'الرابط صالح ومش مستخدم' },
       { ok: !(a._coverBlob || a.cover) || !!a.coverAlt, t: (a._coverBlob || a.cover) ? 'فيه نص بديل للصورة' : 'مفيش صورة غلاف (اختياري)' }
     ];
