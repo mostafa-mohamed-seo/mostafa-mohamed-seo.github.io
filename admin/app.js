@@ -287,6 +287,7 @@
     '.art-cta{background:linear-gradient(135deg,#14224d,#0d3b33);border:1px solid var(--line);border-radius:20px;padding:clamp(24px,4vw,38px);margin-top:44px;text-align:center}',
     '.art-cta p{color:var(--mut);margin:8px auto 18px;max-width:52ch}',
     '.art-cta .cta{justify-content:center;display:flex;flex-wrap:wrap;gap:12px}',
+    '.btn-wa{font-weight:700}',
     '.rel{margin-top:52px}',
     '.rel h2{font-size:clamp(20px,2.6vw,26px);margin-bottom:18px}',
     '.rel ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}',
@@ -357,6 +358,13 @@
     var socialUrl = a.coverJpg ? SITE + a.coverJpg : coverUrl;
     var socialType = a.coverJpg ? 'image/jpeg' : coverType;
     var rt = Math.max(1, Math.round(words(a.body) / 200));
+    var waRef = String(a.title || '').split(':')[0].trim();
+    var waMsg = waRef
+      ? 'السلام عليكم، شفت مقال ' + waRef + ' على موقعك وعايز أعرف أكتر'
+      : 'السلام عليكم، شفت موقعك وعايز أعرف أكتر';
+    var waHref = 'https://wa.me/201274190355?text=' + encodeURIComponent(waMsg);
+    var waAria = 'تواصل معنا الآن على واتساب' + (waRef ? ' بخصوص ' + waRef : '');
+    var waBtn = '<a class="btn btn-p btn-wa" href="' + waHref + '" target="_blank" rel="noopener" aria-label="' + esc(waAria) + '">تواصل معنا الآن</a>';
     var rel = all.filter(function (x) { return x.slug !== a.slug && x.status === 'published'; })
       .sort(function (x, y) { return String(y.date || '').localeCompare(String(x.date || '')); })
       .slice(0, 3);
@@ -439,7 +447,7 @@
         : '') +
       '<div class="art-cta">\n<h2>عندك متجر أو موقع محتاج سيو؟</h2>\n' +
       '<p>ابعتلي تفاصيل المشروع، وأرجعلك بفحص سريع وخطة واضحة.</p>\n' +
-      '<div class="cta"><a class="btn btn-p" href="https://wa.me/201274190355" rel="noopener">كلّمني على واتساب</a>' +
+      '<div class="cta">' + waBtn +
       '<a class="btn btn-o" href="/">شوف باقي الشغل</a></div>\n</div>\n' +
       (rel.length ? '<section class="rel"><h2>مقالات تانية</h2><ul>' + rel.map(function (r) {
         return '<li><a href="/blog/' + r.slug + '/"><b>' + esc(r.title) + '</b><span>' + esc(r.date || '') + '</span></a></li>';
