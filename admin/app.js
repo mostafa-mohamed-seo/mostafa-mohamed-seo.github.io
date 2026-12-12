@@ -499,7 +499,7 @@
 
   function show(view) {
     ['gate', 'list', 'edit', 'settings'].forEach(function (v) {
-      var el = $('#view-' + v);
+      var el = $('#view-' + v) || $('#' + v);
       if (el) el.classList.toggle('hide', v !== view);
     });
   }
