@@ -353,6 +353,9 @@
     var coverUrl = a.cover ? SITE + a.cover : (SITE + '/img/og-ar.jpg');
     var coverType = a.cover ? (/\.webp$/.test(a.cover) ? 'image/webp' : 'image/jpeg') : 'image/jpeg';
     var coverW = a.coverW || 1200, coverH = a.coverH || 630;
+    // og/twitter image: some networks (X, LinkedIn) reject WebP, so a JPEG sibling wins when present
+    var socialUrl = a.coverJpg ? SITE + a.coverJpg : coverUrl;
+    var socialType = a.coverJpg ? 'image/jpeg' : coverType;
     var rt = Math.max(1, Math.round(words(a.body) / 200));
     var rel = all.filter(function (x) { return x.slug !== a.slug && x.status === 'published'; })
       .sort(function (x, y) { return String(y.date || '').localeCompare(String(x.date || '')); })
@@ -449,8 +452,8 @@
       description: desc,
       url: url,
       ogType: 'article',
-      image: coverUrl,
-      imageType: coverType,
+      image: socialUrl,
+      imageType: socialType,
       imageW: coverW,
       imageH: coverH,
       imageAlt: a.coverAlt || a.title,
@@ -639,6 +642,7 @@
       faq: parseFaq($('#f-faq').value),
       coverW: S.editing.coverW || 0,
       coverH: S.editing.coverH || 0,
+      coverJpg: S.editing.coverJpg || '',
       _coverDataUrl: S.editing._coverDataUrl || '',
       _coverBlob: S.editing._coverBlob || null,
       _coverExt: S.editing._coverExt || ''
