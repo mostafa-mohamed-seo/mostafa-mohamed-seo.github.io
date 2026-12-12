@@ -414,7 +414,8 @@
         { '@type': 'Country', 'name': 'السعودية' },
         { '@type': 'Country', 'name': 'الكويت' },
         { '@type': 'Country', 'name': 'قطر' },
-        { '@type': 'Country', 'name': 'الإمارات' }
+        { '@type': 'Country', 'name': 'الإمارات' },
+        { '@type': 'Country', 'name': 'الأردن' }
       ]
     });
     if (a.faq && a.faq.length) {
