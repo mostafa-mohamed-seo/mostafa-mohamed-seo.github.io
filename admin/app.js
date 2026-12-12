@@ -315,8 +315,9 @@
       '<meta name="author" content="مصطفى محمد مصطفى">\n' +
       '<meta name="robots" content="index, follow, max-image-preview:large">\n' +
       '<meta name="theme-color" content="#0a0f1f">\n' +
-      '<script async src="https://www.googletagmanager.com/gtag/js?id=G-GE5J5TMMZ9"></script>\n' +
-      '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-GE5J5TMMZ9");</script>\n' +
+      '<!-- Google Tag Manager -->\n' +
+      '<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!="dataLayer"?"&l="+l:"";j.async=true;j.src="https://www.googletagmanager.com/gtm.js?id="+i+dl;f.parentNode.insertBefore(j,f);})(window,document,"script","dataLayer","GTM-NQDD92TS");</script>\n' +
+      '<!-- End Google Tag Manager -->\n' +
       '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n' +
       '<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">\n' +
       '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n' +
@@ -340,6 +341,7 @@
       (o.headExtra || '') +
       (o.ld ? '<script type="application/ld+json">' + o.ld + '</script>\n' : '') +
       '<style>\n' + A.css + '\n' + ARTICLE_CSS + '\n</style>\n</head>\n<body>\n' +
+      '<!-- Google Tag Manager (noscript) -->\n<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NQDD92TS" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n<!-- End Google Tag Manager (noscript) -->\n' +
       '<a class="skip" href="#main">تخطي إلى المحتوى</a>\n' +
       A.header + '\n' +
       '<main id="main">\n' + o.main + '\n</main>\n' +
