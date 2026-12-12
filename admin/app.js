@@ -507,7 +507,7 @@
   /* ---------------- connection ---------------- */
   function checkConn() {
     return gh('/repos/' + OWNER + '/' + REPO).then(function (r) {
-      var canWrite = !!(r.permissions && r.permissions.push);
+      var canWrite = r && r.permissions ? !!r.permissions.push : true;
       $('#conn-dot').classList.add('on');
       return canWrite;
     });
