@@ -207,7 +207,7 @@
     var s = esc(t);
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>');
-    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
+    s = s.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/|#)[^\s)]*)\)/g, '<a href="$2" rel="noopener">$1</a>');
     return s;
   }
 
@@ -277,6 +277,13 @@
     '.art-body a{color:var(--acc);text-decoration:underline}',
     '.art-body strong{color:var(--tx)}',
     '.art-body blockquote{border-inline-start:3px solid var(--acc);padding-inline-start:18px;color:var(--mut);margin:0 0 22px}',
+    '.art-faq{margin-top:46px}',
+    '.art-faq h2{font-size:clamp(22px,3vw,29px);margin-bottom:16px}',
+    '.art-faq details{background:var(--s1);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:0 20px}',
+    '.art-faq summary{cursor:pointer;padding:15px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}',
+    '.art-faq summary::after{content:"+";color:var(--acc);font-size:21px;line-height:1.4}',
+    '.art-faq details[open] summary::after{content:"\\2212"}',
+    '.art-faq p{color:var(--mut);padding-bottom:16px;margin:0}',
     '.art-cta{background:linear-gradient(135deg,#14224d,#0d3b33);border:1px solid var(--line);border-radius:20px;padding:clamp(24px,4vw,38px);margin-top:44px;text-align:center}',
     '.art-cta p{color:var(--mut);margin:8px auto 18px;max-width:52ch}',
     '.art-cta .cta{justify-content:center;display:flex;flex-wrap:wrap;gap:12px}',
@@ -360,12 +367,47 @@
       'mainEntityOfPage': { '@type': 'WebPage', '@id': url },
       'datePublished': date,
       'dateModified': (a.updated || date).slice(0, 10),
-      'author': { '@type': 'Person', '@id': SITE + '/#person', 'name': 'مصطفى محمد مصطفى', 'url': SITE + '/' },
-      'publisher': { '@type': 'Person', '@id': SITE + '/#person', 'name': 'مصطفى محمد مصطفى', 'url': SITE + '/' },
+      'author': { '@id': SITE + '/#person' },
+      'publisher': { '@id': SITE + '/#person' },
+      'about': [{ '@id': SITE + '/#service' }],
       'image': { '@type': 'ImageObject', 'url': coverUrl, 'width': coverW, 'height': coverH },
       'articleSection': 'SEO'
     }];
     if (a.keyword) graph[0].keywords = [a.keyword];
+    graph.push({
+      '@type': 'Person',
+      '@id': SITE + '/#person',
+      'name': 'مصطفى محمد مصطفى',
+      'alternateName': 'Mostafa Mohamed Mostafa',
+      'jobTitle': 'أخصائي SEO',
+      'url': SITE + '/',
+      'image': SITE + '/img/mostafa.webp',
+      'sameAs': ['https://www.linkedin.com/in/mostafamohamed-seo'],
+      'knowsAbout': ['SEO', 'سيو المتاجر الإلكترونية', 'السيو التقني', 'بحث الكلمات المفتاحية',
+        'استراتيجية المحتوى', 'Schema Markup', 'سلة', 'زد', 'ووردبريس', 'WooCommerce', 'Shopify']
+    }, {
+      '@type': 'Service',
+      '@id': SITE + '/#service',
+      'name': 'سيو المتاجر الإلكترونية',
+      'serviceType': 'تحسين محركات البحث للمتاجر الإلكترونية',
+      'url': SITE + '/',
+      'provider': { '@id': SITE + '/#person' },
+      'areaServed': [
+        { '@type': 'Country', 'name': 'السعودية' },
+        { '@type': 'Country', 'name': 'الإمارات' },
+        { '@type': 'Country', 'name': 'الأردن' },
+        { '@type': 'Country', 'name': 'الكويت' }
+      ]
+    });
+    if (a.faq && a.faq.length) {
+      graph.push({
+        '@type': 'FAQPage',
+        '@id': url + '#faq',
+        'mainEntity': a.faq.map(function (f) {
+          return { '@type': 'Question', 'name': f.q, 'acceptedAnswer': { '@type': 'Answer', 'text': f.a } };
+        })
+      });
+    }
     graph.push({
       '@type': 'BreadcrumbList',
       '@id': url + '#breadcrumbs',
@@ -385,6 +427,11 @@
       '</header>\n' +
       (coverSrc ? '<figure class="art-cover"><img src="' + esc(coverSrc) + '" alt="' + esc(a.coverAlt || a.title) + '" width="' + coverW + '" height="' + coverH + '"></figure>\n' : '') +
       '<div class="art-body">\n' + body + '\n</div>\n' +
+      (a.faq && a.faq.length
+        ? '<section class="art-faq"><h2>أسئلة شائعة</h2>' + a.faq.map(function (f) {
+            return '<details><summary>' + esc(f.q) + '</summary><p>' + esc(f.a) + '</p></details>';
+          }).join('') + '</section>\n'
+        : '') +
       '<div class="art-cta">\n<h2>عندك متجر أو موقع محتاج سيو؟</h2>\n' +
       '<p>ابعتلي تفاصيل المشروع، وأرجعلك بفحص سريع وخطة واضحة.</p>\n' +
       '<div class="cta"><a class="btn btn-p" href="https://wa.me/201274190355" rel="noopener">كلّمني على واتساب</a>' +
@@ -549,7 +596,7 @@
 
   /* ---------------- editor ---------------- */
   function emptyArticle() {
-    return { title: '', seoTitle: '', slug: '', description: '', keyword: '', body: '', date: todayISO(), status: 'draft', cover: '', coverAlt: '', coverW: 0, coverH: 0 };
+    return { title: '', seoTitle: '', slug: '', description: '', keyword: '', body: '', date: todayISO(), status: 'draft', cover: '', coverAlt: '', coverW: 0, coverH: 0, faq: [] };
   }
 
   function openEditor(a) {
@@ -562,6 +609,7 @@
     $('#f-keyword').value = S.editing.keyword || '';
     $('#f-body').value = S.editing.body || '';
     $('#f-cover-alt').value = S.editing.coverAlt || '';
+    $('#f-faq').value = (S.editing.faq || []).map(function (f) { return f.q + ' | ' + f.a; }).join('\n');
     $('#f-cover').value = '';
     renderCoverThumb();
     $('#f-date').value = S.editing.date || todayISO();
@@ -584,12 +632,26 @@
       status: 'published',
       cover: S.editing.cover || '',
       coverAlt: $('#f-cover-alt').value.trim(),
+      faq: parseFaq($('#f-faq').value),
       coverW: S.editing.coverW || 0,
       coverH: S.editing.coverH || 0,
       _coverDataUrl: S.editing._coverDataUrl || '',
       _coverBlob: S.editing._coverBlob || null,
       _coverExt: S.editing._coverExt || ''
     };
+  }
+
+  function parseFaq(text) {
+    return String(text || '').split('\n').map(function (line) {
+      var t = line.trim();
+      if (!t) return null;
+      var i = t.indexOf('|');
+      if (i < 1) return null;
+      var q = t.slice(0, i).trim().replace(/^س\s*[:.\-]\s*/, '');
+      var a = t.slice(i + 1).trim();
+      if (!q || !a) return null;
+      return { q: q, a: a };
+    }).filter(Boolean);
   }
 
   function slugTaken(slug) {
@@ -865,7 +927,7 @@
       $('#pv-desk').setAttribute('aria-pressed', 'false');
     });
 
-    ['#f-title', '#f-seo-title', '#f-slug', '#f-desc', '#f-keyword', '#f-body', '#f-date'].forEach(function (sel) {
+    ['#f-title', '#f-seo-title', '#f-slug', '#f-desc', '#f-keyword', '#f-body', '#f-date', '#f-faq'].forEach(function (sel) {
       $(sel).addEventListener('input', function () {
         updateChecks();
         updatePreview();
