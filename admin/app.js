@@ -386,7 +386,8 @@
       'publisher': { '@id': SITE + '/#person' },
       'about': [{ '@id': SITE + '/#service' }],
       'image': { '@type': 'ImageObject', 'url': coverUrl, 'width': coverW, 'height': coverH },
-      'articleSection': 'SEO'
+      'articleSection': 'SEO',
+      'isPartOf': { '@id': SITE + '/blog/#blog' }
     }];
     var kws = (a.keywords && a.keywords.length) ? a.keywords.slice() : [];
     if (a.keyword && kws.indexOf(a.keyword) < 0) kws.unshift(a.keyword);
@@ -488,7 +489,7 @@
               (a.cover ? '<img class="rel-thumb" src="' + esc(a.cover) + '" alt="' + esc(a.coverAlt || '') + '" width="' + (a.coverW || 1600) + '" height="' + (a.coverH || 900) + '" loading="lazy">' : '') +
               '<span class="rel-txt"><b>' + esc(a.title) + '</b><span>' + esc(a.description || '') + '</span></span></a></li>';
           }).join('') + '</ul></section>\n'
-        : '<p class="lede" style="margin-top:26px">لسه مفيش مقالات منشورة.</p>\n') +
+        : '<p class="lede" style="margin-top:26px">لا توجد مقالات منشورة بعد.</p>\n') +
       '<a class="back" href="/">→ رجوع للصفحة الرئيسية</a>\n' +
       '</div></section>';
     return pageShell({
@@ -497,13 +498,43 @@
       url: SITE + '/blog/',
       ld: JSON.stringify({
         '@context': 'https://schema.org',
-        '@type': 'CollectionPage',
-        '@id': SITE + '/blog/#page',
-        'url': SITE + '/blog/',
-        'name': 'مقالات SEO | مصطفى محمد',
-        'inLanguage': 'ar',
-        'isPartOf': { '@id': SITE + '/#website' },
-        'mainEntity': { '@id': SITE + '/#person' }
+        '@graph': [{
+          '@type': 'CollectionPage',
+          '@id': SITE + '/blog/#page',
+          'url': SITE + '/blog/',
+          'name': 'مقالات SEO | مصطفى محمد',
+          'inLanguage': 'ar',
+          'isPartOf': { '@id': SITE + '/#website' },
+          'mainEntity': { '@id': SITE + '/blog/#blog' },
+          'breadcrumb': { '@id': SITE + '/blog/#breadcrumbs' }
+        }, {
+          '@type': 'Blog',
+          '@id': SITE + '/blog/#blog',
+          'url': SITE + '/blog/',
+          'name': 'مقالات SEO',
+          'description': 'مقالات عن تحسين محركات البحث للمتاجر الإلكترونية ومواقع الخدمات على سلة وزد ووردبريس.',
+          'inLanguage': 'ar',
+          'isPartOf': { '@id': SITE + '/#website' },
+          'publisher': { '@id': SITE + '/#person' },
+          'blogPost': pub.map(function (a) {
+            var post = {
+              '@type': 'BlogPosting',
+              '@id': SITE + '/blog/' + a.slug + '/#article',
+              'url': SITE + '/blog/' + a.slug + '/',
+              'headline': a.title,
+              'datePublished': a.date || todayISO()
+            };
+            if (a.cover) post.image = SITE + a.cover;
+            return post;
+          })
+        }, {
+          '@type': 'BreadcrumbList',
+          '@id': SITE + '/blog/#breadcrumbs',
+          'itemListElement': [
+            { '@type': 'ListItem', 'position': 1, 'name': 'الرئيسية', 'item': SITE + '/' },
+            { '@type': 'ListItem', 'position': 2, 'name': 'المقالات', 'item': SITE + '/blog/' }
+          ]
+        }]
       }),
       main: main
     }, A);
