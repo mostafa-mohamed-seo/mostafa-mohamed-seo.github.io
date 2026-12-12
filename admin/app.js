@@ -1,0 +1,982 @@
+/* لوحة تحكم مقالات مصطفى — بدون أي مكتبات خارجية */
+(function () {
+  'use strict';
+
+  var OWNER = 'mostafa-mohamed-seo';
+  var REPO = 'mostafa-mohamed-seo.github.io';
+  var BRANCH = 'main';
+  var SITE = 'https://mostafa-mohamed-seo.github.io';
+  var TOKEN_KEY = 'mseo_gh_token';
+  var DRAFT_KEY = 'mseo_local_drafts_v1';
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function b64u(str) {
+    var bytes = new TextEncoder().encode(str), bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function b64d(b64) {
+    var bin = atob(String(b64).replace(/\s/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function blobToB64(blob) {
+    return new Promise(function (res, rej) {
+      var fr = new FileReader();
+      fr.onload = function () { var s = String(fr.result); res(s.slice(s.indexOf(',') + 1)); };
+      fr.onerror = rej;
+      fr.readAsDataURL(blob);
+    });
+  }
+  function prepareImage(file) {
+    return new Promise(function (res, rej) {
+      var img = new Image();
+      var url = URL.createObjectURL(file);
+      img.onload = function () {
+        var MAX = 1600, w = img.naturalWidth, h = img.naturalHeight;
+        if (Math.max(w, h) > MAX) { var k = MAX / Math.max(w, h); w = Math.round(w * k); h = Math.round(h * k); }
+        var cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        cv.getContext('2d').drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        var types = ['image/webp', 'image/jpeg'];
+        (function next(i) {
+          if (i >= types.length) return rej(new Error('مش قادر أضغط الصورة'));
+          cv.toBlob(function (b) {
+            if (!b) return next(i + 1);
+            if (b.type !== types[i]) return next(i + 1);
+            res({ blob: b, w: w, h: h, type: b.type, name: b.type === 'image/webp' ? 'webp' : 'jpg' });
+          }, types[i], 0.82);
+        })(0);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); rej(new Error('الملف ده مش صورة صالحة')); };
+      img.src = url;
+    });
+  }
+  function kb(n) { return Math.round(n / 1024) + ' كيلو'; }
+
+  function todayISO() { return new Date().toISOString().slice(0, 10); }
+  function slugOk(s) { return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s); }
+  function words(s) { return String(s || '').trim().split(/\s+/).filter(Boolean).length; }
+
+  var toastTimer = null;
+  function toast(msg, kind) {
+    var t = $('#toast');
+    t.innerHTML = '<div class="' + (kind || '') + '">' + esc(msg) + '</div>';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.innerHTML = ''; }, 6000);
+  }
+
+  /* ---------------- GitHub ---------------- */
+  function token() { return localStorage.getItem(TOKEN_KEY) || ''; }
+
+  function gh(path, opts) {
+    opts = opts || {};
+    var headers = {
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+    if (token()) headers['Authorization'] = 'Bearer ' + token();
+    if (opts.body) headers['Content-Type'] = 'application/json';
+    if (opts.headers) for (var k in opts.headers) headers[k] = opts.headers[k];
+    return fetch('https://api.github.com' + path, {
+      method: opts.method || 'GET',
+      headers: headers,
+      body: opts.body,
+      cache: 'no-store'
+    }).then(function (r) {
+      if (!r.ok) {
+        return r.text().then(function (txt) {
+          var m = '';
+          try { m = (JSON.parse(txt) || {}).message || ''; } catch (e) { m = txt.slice(0, 120); }
+          var err = new Error(m || ('HTTP ' + r.status));
+          err.status = r.status;
+          throw err;
+        });
+      }
+      if (r.status === 204) return null;
+      return r.json();
+    });
+  }
+
+  function repoPath(p) { return '/repos/' + OWNER + '/' + REPO + '/contents/' + p; }
+
+  function getFile(path) {
+    return gh(repoPath(path) + '?ref=' + BRANCH).then(function (j) {
+      return { path: path, sha: j.sha, content: b64d(j.content || '') };
+    }).catch(function (e) {
+      if (e.status === 404) return null;
+      throw e;
+    });
+  }
+
+  function listSources() {
+    return gh('/repos/' + OWNER + '/' + REPO + '/contents/content/articles?ref=' + BRANCH)
+      .catch(function (e) { if (e.status === 404) return []; throw e; })
+      .then(function (files) {
+        if (!Array.isArray(files)) return [];
+        var names = files.filter(function (f) { return /\.json$/.test(f.name); });
+        return Promise.all(names.map(function (f) {
+          return getFile(f.path).then(function (file) {
+            if (!file) return null;
+            try {
+              var a = JSON.parse(file.content);
+              a._path = file.path;
+              a._sha = file.sha;
+              return a;
+            } catch (e) { return null; }
+          });
+        })).then(function (list) { return list.filter(Boolean); });
+      });
+  }
+
+  /* commit many files in one atomic commit; content === null deletes the path */
+  function commitFiles(files, message) {
+    var headSha, headTree;
+    return gh('/repos/' + OWNER + '/' + REPO + '/git/ref/heads/' + BRANCH)
+      .then(function (ref) {
+        headSha = ref.object.sha;
+        return gh('/repos/' + OWNER + '/' + REPO + '/git/commits/' + headSha);
+      })
+      .then(function (head) {
+        headTree = head.tree.sha;
+        return Promise.all(files.map(function (f) {
+          if (f.content === null) return Promise.resolve({ path: f.path, mode: '100644', type: 'blob', sha: null });
+          return gh('/repos/' + OWNER + '/' + REPO + '/git/blobs', {
+            method: 'POST',
+            body: JSON.stringify({ content: f.b64 != null ? f.b64 : b64u(f.content), encoding: 'base64' })
+          }).then(function (blob) {
+            return { path: f.path, mode: '100644', type: 'blob', sha: blob.sha };
+          });
+        }));
+      })
+      .then(function (tree) {
+        return gh('/repos/' + OWNER + '/' + REPO + '/git/trees', {
+          method: 'POST',
+          body: JSON.stringify({ base_tree: headTree, tree: tree })
+        });
+      })
+      .then(function (t) {
+        return gh('/repos/' + OWNER + '/' + REPO + '/git/commits', {
+          method: 'POST',
+          body: JSON.stringify({ message: message, parents: [headSha], tree: t.sha })
+        });
+      })
+      .then(function (c) {
+        return gh('/repos/' + OWNER + '/' + REPO + '/git/refs/heads/' + BRANCH, {
+          method: 'PATCH',
+          body: JSON.stringify({ sha: c.sha, force: false })
+        }).then(function () { return c.sha; });
+      });
+  }
+
+  /* ---------------- site design (single source of truth) ---------------- */
+  var ASSETS = null;
+  function assets() {
+    if (ASSETS) return Promise.resolve(ASSETS);
+    return fetch('/index.html', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('مش قادر أقرا تصميم الموقع (index.html)');
+      return r.text();
+    }).then(function (html) {
+      var css = html.match(/<style>([\s\S]*?)<\/style>/);
+      var head = html.match(/<header class="top">[\s\S]*?<\/header>/);
+      var foot = html.match(/<footer>[\s\S]*?<\/footer>/);
+      if (!css || !head || !foot) throw new Error('تصميم الموقع اتغيّر: مش لاقي الستايل أو الهيدر أو الفوتر');
+      ASSETS = {
+        css: css[1].replace(/url\((['"]?)fonts\//g, 'url($1/fonts/'),
+        header: head[0]
+          .replace(/href="#top"/g, 'href="/"')
+          .replace(/href="#([A-Za-z][\w-]*)"/g, 'href="/#$1"')
+          .replace(/href="en\/"/g, 'href="/en/"'),
+        footer: foot[0].replace(/href="#([A-Za-z][\w-]*)"/g, 'href="/#$1"')
+      };
+      return ASSETS;
+    });
+  }
+
+  /* ---------------- body renderer ---------------- */
+  function inline(t) {
+    var s = esc(t);
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>');
+    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
+    return s;
+  }
+
+  function renderBody(text) {
+    var lines = String(text || '').replace(/\r/g, '').split('\n');
+    var out = [], p = [], list = null;
+    function closeP() { if (p.length) { out.push('<p>' + p.join(' ') + '</p>'); p = []; } }
+    function closeL() {
+      if (list) {
+        out.push('<' + list.tag + '>' + list.items.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</' + list.tag + '>');
+        list = null;
+      }
+    }
+    lines.forEach(function (raw) {
+      var line = raw.trim(), m;
+      if (!line) { closeP(); closeL(); return; }
+      if ((m = line.match(/^#{1,3}\s+(.*)$/))) {
+        closeP(); closeL();
+        var lvl = line.indexOf('### ') === 0 ? 'h3' : 'h2';
+        out.push('<' + lvl + '>' + inline(m[1]) + '</' + lvl + '>');
+        return;
+      }
+      if ((m = line.match(/^[-*•]\s+(.*)$/))) {
+        closeP();
+        if (!list || list.tag !== 'ul') { closeL(); list = { tag: 'ul', items: [] }; }
+        list.items.push(inline(m[1]));
+        return;
+      }
+      if ((m = line.match(/^\d+[.)]\s+(.*)$/))) {
+        closeP();
+        if (!list || list.tag !== 'ol') { closeL(); list = { tag: 'ol', items: [] }; }
+        list.items.push(inline(m[1]));
+        return;
+      }
+      if (line.charAt(0) === '>') {
+        closeP(); closeL();
+        out.push('<blockquote><p>' + inline(line.replace(/^>\s?/, '')) + '</p></blockquote>');
+        return;
+      }
+      closeL();
+      p.push(inline(line));
+    });
+    closeP(); closeL();
+    return out.join('\n');
+  }
+
+  /* ---------------- page templates ---------------- */
+  function effectiveTitle(a) {
+    var t = (a.seoTitle || '').trim();
+    return t ? t : ((a.title || '').trim() + ' | مصطفى محمد');
+  }
+
+  var ARTICLE_CSS = [
+    '.art{padding:clamp(26px,4.5vw,52px) 0}',
+    '.crumbs{font-size:14px;color:var(--mut);margin-bottom:18px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}',
+    '.crumbs a{color:var(--mut)}.crumbs a:hover{color:var(--acc)}',
+    '.crumbs span{opacity:.6}',
+    '.art-head{max-width:76ch}',
+    '.art-head h1{font-size:clamp(26px,4.4vw,42px);line-height:1.35;margin-bottom:14px}',
+    '.art-meta{display:flex;flex-wrap:wrap;gap:14px;color:var(--mut);font-size:14px;margin-bottom:8px}',
+    '.art-body{max-width:74ch;font-size:18px;line-height:2;color:#dbe3f7;margin-top:26px}',
+    '.art-body p{margin:0 0 22px}',
+    '.art-body h2{font-size:clamp(22px,3vw,29px);margin:38px 0 14px;color:var(--tx)}',
+    '.art-body h3{font-size:20px;margin:28px 0 10px;color:var(--tx)}',
+    '.art-body ul,.art-body ol{margin:0 0 22px;padding-inline-start:26px}',
+    '.art-body li{margin-bottom:10px}',
+    '.art-body a{color:var(--acc);text-decoration:underline}',
+    '.art-body strong{color:var(--tx)}',
+    '.art-body blockquote{border-inline-start:3px solid var(--acc);padding-inline-start:18px;color:var(--mut);margin:0 0 22px}',
+    '.art-cta{background:linear-gradient(135deg,#14224d,#0d3b33);border:1px solid var(--line);border-radius:20px;padding:clamp(24px,4vw,38px);margin-top:44px;text-align:center}',
+    '.art-cta p{color:var(--mut);margin:8px auto 18px;max-width:52ch}',
+    '.art-cta .cta{justify-content:center;display:flex;flex-wrap:wrap;gap:12px}',
+    '.rel{margin-top:52px}',
+    '.rel h2{font-size:clamp(20px,2.6vw,26px);margin-bottom:18px}',
+    '.rel ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}',
+    '.rel li a{display:block;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:border-color .2s,transform .2s}',
+    '.rel li a:hover{border-color:var(--acc);transform:translateY(-3px);text-decoration:none}',
+    '.rel li a{display:flex;gap:14px;align-items:flex-start}',
+    '.rel-thumb{width:104px;height:78px;object-fit:cover;border-radius:10px;flex:0 0 auto}',
+    '.rel-txt{min-width:0}',
+    '.rel li b{display:block;font-size:16px;line-height:1.5;margin-bottom:4px}',
+    '.rel li span{color:var(--mut);font-size:13px}',
+    '.back{display:inline-flex;margin-top:34px;color:var(--mut);font-size:15px}',
+    '.back:hover{color:var(--acc)}',
+    '.art-cover{margin:0 0 30px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}',
+    '.art-cover img{width:100%;height:auto;display:block}',
+    '@media(max-width:640px){.art-body{font-size:17px;line-height:1.95}.art-cover{border-radius:14px;margin-bottom:24px}}'
+  ].join('\n');
+
+  var BURGER = '(function(){var b=document.getElementById("menu-btn"),n=document.getElementById("site-nav");if(!b||!n)return;function set(o){n.classList.toggle("open",o);b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?b.dataset.close:b.dataset.open)}b.addEventListener("click",function(){set(!n.classList.contains("open"))});n.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&n.classList.contains("open")){set(false);b.focus()}});})();(function(){var h=document.querySelector("header.top");if(!h)return;function s(){h.classList.toggle("scrolled",window.scrollY>8)}s();window.addEventListener("scroll",s,{passive:true});})();';
+
+  function pageShell(o, A) {
+    return '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+      '<title>' + esc(o.title) + '</title>\n' +
+      '<meta name="description" content="' + esc(o.description) + '">\n' +
+      '<meta name="author" content="مصطفى محمد مصطفى">\n' +
+      '<meta name="robots" content="index, follow, max-image-preview:large">\n' +
+      '<meta name="theme-color" content="#0a0f1f">\n' +
+      '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n' +
+      '<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">\n' +
+      '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n' +
+      '<link rel="canonical" href="' + o.url + '">\n' +
+      '<meta property="og:type" content="' + (o.ogType || 'website') + '">\n' +
+      '<meta property="og:locale" content="ar_AR">\n' +
+      '<meta property="og:title" content="' + esc(o.title) + '">\n' +
+      '<meta property="og:description" content="' + esc(o.description) + '">\n' +
+      '<meta property="og:url" content="' + o.url + '">\n' +
+      '<meta property="og:site_name" content="مصطفى محمد">\n' +
+      '<meta property="og:image" content="' + (o.image || (SITE + '/img/og-ar.jpg')) + '">\n' +
+      '<meta property="og:image:type" content="' + (o.imageType || 'image/jpeg') + '">\n' +
+      '<meta property="og:image:width" content="' + (o.imageW || 1200) + '">\n' +
+      '<meta property="og:image:height" content="' + (o.imageH || 630) + '">\n' +
+      '<meta property="og:image:alt" content="' + esc(o.imageAlt || 'مصطفى محمد، أخصائي SEO') + '">\n' +
+      '<meta name="twitter:card" content="summary_large_image">\n' +
+      '<meta name="twitter:title" content="' + esc(o.title) + '">\n' +
+      '<meta name="twitter:description" content="' + esc(o.description) + '">\n' +
+      '<meta name="twitter:image" content="' + (o.image || (SITE + '/img/og-ar.jpg')) + '">\n' +
+      '<link rel="preload" href="/fonts/cairo-ar.woff2" as="font" type="font/woff2" crossorigin>\n' +
+      (o.headExtra || '') +
+      (o.ld ? '<script type="application/ld+json">' + o.ld + '</script>\n' : '') +
+      '<style>\n' + A.css + '\n' + ARTICLE_CSS + '\n</style>\n</head>\n<body>\n' +
+      '<a class="skip" href="#main">تخطي إلى المحتوى</a>\n' +
+      A.header + '\n' +
+      '<main id="main">\n' + o.main + '\n</main>\n' +
+      A.footer + '\n' +
+      '<script>' + BURGER + '</script>\n</body>\n</html>\n';
+  }
+
+  function articleHtml(a, all, A) {
+    var url = SITE + '/blog/' + a.slug + '/';
+    var date = a.date || todayISO();
+    var desc = a.description || '';
+    var body = renderBody(a.body || '');
+    var coverSrc = a._coverDataUrl || (a.cover ? a.cover : '');
+    var coverUrl = a.cover ? SITE + a.cover : (SITE + '/img/og-ar.jpg');
+    var coverType = a.cover ? (/\.webp$/.test(a.cover) ? 'image/webp' : 'image/jpeg') : 'image/jpeg';
+    var coverW = a.coverW || 1200, coverH = a.coverH || 630;
+    var rt = Math.max(1, Math.round(words(a.body) / 200));
+    var rel = all.filter(function (x) { return x.slug !== a.slug && x.status === 'published'; })
+      .sort(function (x, y) { return String(y.date || '').localeCompare(String(x.date || '')); })
+      .slice(0, 3);
+
+    var graph = [{
+      '@type': 'Article',
+      '@id': url + '#article',
+      'headline': a.title,
+      'description': desc,
+      'inLanguage': 'ar',
+      'mainEntityOfPage': { '@type': 'WebPage', '@id': url },
+      'datePublished': date,
+      'dateModified': (a.updated || date).slice(0, 10),
+      'author': { '@type': 'Person', '@id': SITE + '/#person', 'name': 'مصطفى محمد مصطفى', 'url': SITE + '/' },
+      'publisher': { '@type': 'Person', '@id': SITE + '/#person', 'name': 'مصطفى محمد مصطفى', 'url': SITE + '/' },
+      'image': { '@type': 'ImageObject', 'url': coverUrl, 'width': coverW, 'height': coverH },
+      'articleSection': 'SEO'
+    }];
+    if (a.keyword) graph[0].keywords = [a.keyword];
+    graph.push({
+      '@type': 'BreadcrumbList',
+      '@id': url + '#breadcrumbs',
+      'itemListElement': [
+        { '@type': 'ListItem', 'position': 1, 'name': 'الرئيسية', 'item': SITE + '/' },
+        { '@type': 'ListItem', 'position': 2, 'name': 'المقالات', 'item': SITE + '/blog/' },
+        { '@type': 'ListItem', 'position': 3, 'name': a.title, 'item': url }
+      ]
+    });
+
+    var main =
+      '<article class="art"><div class="wrap">\n' +
+      '<nav class="crumbs" aria-label="مسار التنقل"><a href="/">الرئيسية</a><span>/</span><a href="/blog/">المقالات</a><span>/</span><span>' + esc(a.title) + '</span></nav>\n' +
+      '<header class="art-head">\n<h1>' + esc(a.title) + '</h1>\n' +
+      '<div class="art-meta"><span>' + esc(date) + '</span><span>·</span><span>قراءة ' + rt + ' دقايق</span></div>\n' +
+      (desc ? '<p class="lede">' + esc(desc) + '</p>\n' : '') +
+      '</header>\n' +
+      (coverSrc ? '<figure class="art-cover"><img src="' + esc(coverSrc) + '" alt="' + esc(a.coverAlt || a.title) + '" width="' + coverW + '" height="' + coverH + '"></figure>\n' : '') +
+      '<div class="art-body">\n' + body + '\n</div>\n' +
+      '<div class="art-cta">\n<h2>عندك متجر أو موقع محتاج سيو؟</h2>\n' +
+      '<p>ابعتلي تفاصيل المشروع، وأرجعلك بفحص سريع وخطة واضحة.</p>\n' +
+      '<div class="cta"><a class="btn btn-p" href="https://wa.me/201274190355" rel="noopener">كلّمني على واتساب</a>' +
+      '<a class="btn btn-o" href="/">شوف باقي الشغل</a></div>\n</div>\n' +
+      (rel.length ? '<section class="rel"><h2>مقالات تانية</h2><ul>' + rel.map(function (r) {
+        return '<li><a href="/blog/' + r.slug + '/"><b>' + esc(r.title) + '</b><span>' + esc(r.date || '') + '</span></a></li>';
+      }).join('') + '</ul></section>\n' : '') +
+      '<a class="back" href="/blog/">→ كل المقالات</a>\n' +
+      '</div></article>';
+
+    return pageShell({
+      title: effectiveTitle(a),
+      description: desc,
+      url: url,
+      ogType: 'article',
+      image: coverUrl,
+      imageType: coverType,
+      imageW: coverW,
+      imageH: coverH,
+      imageAlt: a.coverAlt || a.title,
+      ld: JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }),
+      main: main
+    }, A);
+  }
+
+  function blogIndexHtml(all, A) {
+    var pub = all.filter(function (x) { return x.status === 'published'; })
+      .sort(function (x, y) { return String(y.date || '').localeCompare(String(x.date || '')); });
+    var main =
+      '<section class="art"><div class="wrap">\n' +
+      '<nav class="crumbs" aria-label="مسار التنقل"><a href="/">الرئيسية</a><span>/</span><span>المقالات</span></nav>\n' +
+      '<header class="art-head">\n<h1>مقالات عن SEO للمتاجر والمواقع</h1>\n' +
+      '<p class="lede">شرح عملي من الشغل الفعلي: سيو المتاجر، السيو التقني، المحتوى، والقياس.</p>\n</header>\n' +
+      (pub.length
+        ? '<section class="rel" style="margin-top:34px"><h2 class="sr">كل المقالات</h2><ul>' + pub.map(function (a) {
+            return '<li><a href="/blog/' + a.slug + '/">' +
+              (a.cover ? '<img class="rel-thumb" src="' + esc(a.cover) + '" alt="' + esc(a.coverAlt || '') + '" width="' + (a.coverW || 1600) + '" height="' + (a.coverH || 900) + '" loading="lazy">' : '') +
+              '<span class="rel-txt"><b>' + esc(a.title) + '</b><span>' + esc(a.description || '') + '</span></span></a></li>';
+          }).join('') + '</ul></section>\n'
+        : '<p class="lede" style="margin-top:26px">لسه مفيش مقالات منشورة.</p>\n') +
+      '<a class="back" href="/">→ رجوع للصفحة الرئيسية</a>\n' +
+      '</div></section>';
+    return pageShell({
+      title: 'مقالات SEO | مصطفى محمد',
+      description: 'مقالات عن تحسين محركات البحث للمتاجر الإلكترونية ومواقع الخدمات على سلة وزد ووردبريس.',
+      url: SITE + '/blog/',
+      ld: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        '@id': SITE + '/blog/#page',
+        'url': SITE + '/blog/',
+        'name': 'مقالات SEO | مصطفى محمد',
+        'inLanguage': 'ar',
+        'isPartOf': { '@id': SITE + '/#website' },
+        'mainEntity': { '@id': SITE + '/#person' }
+      }),
+      main: main
+    }, A);
+  }
+
+  var SM_START = '<!-- articles:start -->';
+  var SM_END = '<!-- articles:end -->';
+
+  function sitemapXml(existing, all) {
+    var pub = all.filter(function (x) { return x.status === 'published'; })
+      .sort(function (x, y) { return String(y.date || '').localeCompare(String(x.date || '')); });
+    var head, tail;
+    if (existing) {
+      var i = existing.indexOf(SM_START), j = existing.indexOf(SM_END);
+      if (i >= 0 && j > i) {
+        head = existing.slice(0, i);
+        tail = existing.slice(j + SM_END.length);
+      } else {
+        var k = existing.lastIndexOf('</urlset>');
+        if (k < 0) throw new Error('sitemap.xml مش سليم');
+        head = existing.slice(0, k);
+        tail = existing.slice(k);
+      }
+    } else {
+      head = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
+      tail = '</urlset>\n';
+    }
+    if (head && !/\n$/.test(head)) head += '\n';
+    var lastmod = pub.length ? pub[0].date : todayISO();
+    var lines = ['<url><loc>' + SITE + '/blog/</loc><lastmod>' + lastmod + '</lastmod></url>'];
+    pub.forEach(function (a) {
+      lines.push('<url><loc>' + SITE + '/blog/' + a.slug + '/</loc><lastmod>' + (a.date || todayISO()) + '</lastmod></url>');
+    });
+    if (tail && tail.charAt(0) !== '\n') tail = '\n' + tail;
+    return head + SM_START + '\n' + lines.join('\n') + '\n' + SM_END + tail;
+  }
+
+  /* ---------------- state ---------------- */
+  var S = { articles: [], local: {}, editing: null, A: null, busy: false };
+
+  function loadLocal() {
+    try { S.local = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}') || {}; }
+    catch (e) { S.local = {}; }
+  }
+  function saveLocal() {
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(S.local)); } catch (e) {}
+  }
+  function allArticles() {
+    var bySlug = {};
+    S.articles.forEach(function (a) { bySlug[a.slug] = a; });
+    Object.keys(S.local).forEach(function (k) {
+      if (!bySlug[k]) bySlug[k] = Object.assign({}, S.local[k], { _local: true });
+    });
+    return Object.keys(bySlug).map(function (k) { return bySlug[k]; });
+  }
+  function byDateDesc(a, b) { return String(b.date || '').localeCompare(String(a.date || '')); }
+
+  function show(view) {
+    ['gate', 'list', 'edit', 'settings'].forEach(function (v) {
+      var el = $('#view-' + v);
+      if (el) el.classList.toggle('hide', v !== view);
+    });
+  }
+
+  /* ---------------- connection ---------------- */
+  function checkConn() {
+    return gh('/repos/' + OWNER + '/' + REPO).then(function (r) {
+      var canWrite = !!(r.permissions && r.permissions.push);
+      $('#conn-dot').classList.add('on');
+      return canWrite;
+    });
+  }
+
+  /* ---------------- list ---------------- */
+  function renderList() {
+    var list = allArticles().sort(byDateDesc);
+    var pubCount = list.filter(function (a) { return a.status === 'published' && !a._local; }).length;
+    $('#list-sub').textContent = list.length
+      ? (list.length + ' مقال · ' + pubCount + ' منشور على الموقع')
+      : 'مفيش مقالات لسه';
+    $('#empty').classList.toggle('hide', list.length > 0);
+    var rows = $('#rows');
+    rows.innerHTML = list.map(function (a) {
+      var badge = a._local
+        ? '<span class="badge draft">مسودة على المتصفح</span>'
+        : (a.status === 'published' ? '<span class="badge pub">منشور</span>' : '<span class="badge draft">مسودة</span>');
+      return '<div class="row" data-slug="' + esc(a.slug) + '">' +
+        '<div><div class="t">' + esc(a.title || '(بدون عنوان)') + '</div>' +
+        '<div class="m">' + badge + '<code>/blog/' + esc(a.slug) + '/</code><span>' + esc(a.date || '') + '</span></div></div>' +
+        '<div class="acts">' +
+        (a._local ? '' : '<a class="btn btn-o btn-sm" href="/blog/' + esc(a.slug) + '/" target="_blank" rel="noopener">فتح</a>') +
+        '<button type="button" class="btn btn-o btn-sm" data-act="edit">تعديل</button>' +
+        (a._local ? '<button type="button" class="btn btn-danger btn-sm" data-act="discard">حذف المسودة</button>'
+                  : '<button type="button" class="btn btn-danger btn-sm" data-act="unpublish">إلغاء النشر</button>') +
+        '</div></div>';
+    }).join('');
+  }
+
+  function refresh() {
+    return listSources().then(function (list) {
+      S.articles = list;
+      renderList();
+    }).catch(function (e) {
+      toast('مشكلة في القراءة من جيت هاب: ' + e.message, 'err');
+    });
+  }
+
+  /* ---------------- editor ---------------- */
+  function emptyArticle() {
+    return { title: '', seoTitle: '', slug: '', description: '', keyword: '', body: '', date: todayISO(), status: 'draft', cover: '', coverAlt: '', coverW: 0, coverH: 0 };
+  }
+
+  function openEditor(a) {
+    S.editing = a ? Object.assign({}, a) : emptyArticle();
+    $('#edit-title').textContent = a ? 'تعديل: ' + (a.title || '') : 'مقال جديد';
+    $('#f-title').value = S.editing.title || '';
+    $('#f-seo-title').value = S.editing.seoTitle || '';
+    $('#f-slug').value = S.editing.slug || '';
+    $('#f-desc').value = S.editing.description || '';
+    $('#f-keyword').value = S.editing.keyword || '';
+    $('#f-body').value = S.editing.body || '';
+    $('#f-cover-alt').value = S.editing.coverAlt || '';
+    $('#f-cover').value = '';
+    renderCoverThumb();
+    $('#f-date').value = S.editing.date || todayISO();
+    $('#save-state').textContent = '';
+    show('edit');
+    updateChecks();
+    updatePreview();
+    $('#f-title').focus();
+  }
+
+  function readForm() {
+    return {
+      title: $('#f-title').value.trim(),
+      seoTitle: $('#f-seo-title').value.trim(),
+      slug: $('#f-slug').value.trim().toLowerCase(),
+      description: $('#f-desc').value.trim(),
+      keyword: $('#f-keyword').value.trim(),
+      body: $('#f-body').value,
+      date: $('#f-date').value || todayISO(),
+      status: 'published',
+      cover: S.editing.cover || '',
+      coverAlt: $('#f-cover-alt').value.trim(),
+      coverW: S.editing.coverW || 0,
+      coverH: S.editing.coverH || 0,
+      _coverDataUrl: S.editing._coverDataUrl || '',
+      _coverBlob: S.editing._coverBlob || null,
+      _coverExt: S.editing._coverExt || ''
+    };
+  }
+
+  function slugTaken(slug) {
+    return allArticles().some(function (a) {
+      return a.slug === slug && !(S.editing && S.editing.slug === slug);
+    });
+  }
+
+  function problems(a) {
+    var out = [];
+    if (!a.title) out.push('العنوان مطلوب');
+    if (!a.slug) out.push('رابط الصفحة (slug) مطلوب');
+    else if (!slugOk(a.slug)) out.push('الرابط لازم حروف إنجليزية صغيرة وأرقام وشرطات بس');
+    else if (slugTaken(a.slug)) out.push('الرابط ده مستخدم في مقال تاني');
+    if (!a.description) out.push('وصف السيو مطلوب');
+    if (!a.keyword) out.push('الكلمة المفتاحية مطلوبة');
+    if (words(a.body) < 30) out.push('نص المقال قصير جدًا');
+    if ((a._coverBlob || a.cover) && !a.coverAlt) out.push('النص البديل للصورة (alt) مطلوب');
+    return out;
+  }
+
+  function updateChecks() {
+    var a = readForm();
+    var et = effectiveTitle(a), tl = et.length, dl = a.description.length;
+    var bodyHas = a.body.indexOf(a.keyword) >= 0;
+    var items = [
+      { ok: tl >= 30 && tl <= 65, t: 'طول عنوان السيو ' + tl + ' حرف (المناسب 30–65)' },
+      { ok: dl >= 120 && dl <= 160, t: 'طول الوصف ' + dl + ' حرف (المناسب 120–160)' },
+      { ok: !!a.keyword && et.indexOf(a.keyword) >= 0, t: 'الكلمة المفتاحية موجودة في عنوان السيو' },
+      { ok: !!a.keyword && a.description.indexOf(a.keyword) >= 0, t: 'الكلمة المفتاحية موجودة في الوصف' },
+      { ok: !!a.keyword && bodyHas, t: 'الكلمة المفتاحية موجودة في نص المقال' },
+      { ok: !!a.slug && slugOk(a.slug) && !slugTaken(a.slug), t: 'الرابط صالح ومش مستخدم' },
+      { ok: !(a._coverBlob || a.cover) || !!a.coverAlt, t: (a._coverBlob || a.cover) ? 'فيه نص بديل للصورة' : 'مفيش صورة غلاف (اختياري)' }
+    ];
+    $('#checks').innerHTML = items.map(function (i) {
+      return '<li class="' + (i.ok ? 'ok' : 'no') + '"><span class="ic">' + (i.ok ? '✓' : '!') + '</span><span>' + esc(i.t) + '</span></li>';
+    }).join('');
+    var c = $('#c-desc');
+    c.textContent = dl + ' / 160';
+    c.classList.toggle('warn', dl > 160 || (dl > 0 && dl < 120));
+    var ct = $('#c-title');
+    if (ct) {
+      ct.textContent = tl + ' / 65';
+      ct.classList.toggle('warn', tl > 65 || (tl > 0 && tl < 30));
+    }
+    $('#h-slug').classList.toggle('err', !!a.slug && !slugOk(a.slug));
+  }
+
+  function renderSerp(a) {
+    var et = effectiveTitle(a);
+    var t = $('#serp-t'), u = $('#serp-u'), d = $('#serp-d');
+    if (!t) return;
+    var thumb = $('#serp-thumb');
+    var src = a._coverDataUrl || a.cover || '';
+    if (thumb) {
+      if (src) { thumb.src = src; thumb.classList.remove('hide'); }
+      else { thumb.removeAttribute('src'); thumb.classList.add('hide'); }
+    }
+    var oi = $('#og-img'), ot = $('#og-title'), od = $('#og-desc');
+    if (ot) {
+      ot.textContent = effectiveTitle(a) || 'عنوان المقال';
+      od.textContent = a.description || 'وصف السيو هيظهر هنا.';
+      oi.innerHTML = src ? '<img src="' + esc(src) + '" alt="">' : '<span>مفيش صورة غلاف</span>';
+    }
+    t.textContent = et || 'عنوان المقال';
+    t.classList.toggle('serp-empty', !et);
+    var url = SITE.replace(/^https?:\/\//, '') + ' › blog › ' + (a.slug || 'رابط-الصفحة');
+    u.textContent = url;
+    d.textContent = a.description || 'وصف السيو هيظهر هنا.';
+    d.classList.toggle('serp-empty', !a.description);
+  }
+
+  function renderCoverThumb() {
+    var box = $('#cover-thumb');
+    if (!box) return;
+    var src = S.editing._coverDataUrl || S.editing.cover || '';
+    box.innerHTML = src
+      ? '<img src="' + esc(src) + '" alt="' + esc(S.editing.coverAlt || '') + '">'
+      : '<span>مفيش صورة</span>';
+    $('#cover-remove').classList.toggle('hide', !src);
+    $('#alt-req').style.visibility = src ? 'visible' : 'hidden';
+  }
+
+  function handleCoverFile(file) {
+    if (!file) return;
+    $('#cover-info').textContent = 'بضغط الصورة…';
+    prepareImage(file).then(function (out) {
+      var fr = new FileReader();
+      fr.onload = function () {
+        S.editing._coverDataUrl = String(fr.result);
+        S.editing._coverBlob = out.blob;
+        S.editing._coverExt = out.name;
+        S.editing.coverW = out.w;
+        S.editing.coverH = out.h;
+        S.editing.coverAlt = $('#f-cover-alt').value.trim() || S.editing.coverAlt || '';
+        renderCoverThumb();
+        $('#cover-info').textContent = 'الصورة: ' + kb(file.size) + ' ← ' + kb(out.blob.size) +
+          ' بعد الضغط · ' + out.w + '×' + out.h + ' · ' + (out.name === 'webp' ? 'WebP' : 'JPEG');
+        updateChecks(); updatePreview();
+      };
+      fr.readAsDataURL(out.blob);
+    }).catch(function (e) {
+      $('#cover-info').textContent = 'مشكلة في الصورة: ' + e.message;
+    });
+  }
+
+  var pvTimer = null;
+  function updatePreview() {
+    clearTimeout(pvTimer);
+    pvTimer = setTimeout(function () {
+      var a = readForm();
+      renderSerp(a);
+      var ready = S.A ? Promise.resolve(S.A) : assets();
+      ready.then(function (A) {
+        S.A = A;
+        var all = allArticles().filter(function (x) { return x.slug !== a.slug; });
+        all.push(a);
+        $('#preview').srcdoc = articleHtml(a, all, A);
+      }).catch(function (e) {
+        console.warn('preview failed', e && e.message);
+      });
+    }, 350);
+  }
+
+  /* ---------------- publish ---------------- */
+  function setBusy(on, label) {
+    S.busy = on;
+    $$('#view-edit .btn').forEach(function (b) { b.disabled = on; });
+    if (on && label) toast(label);
+  }
+
+  function publishCurrent() {
+    if (S.busy) return;
+    var a = readForm();
+    var p = problems(a);
+    if (p.length) { toast(p[0], 'err'); return; }
+    var oldSlug = S.editing && S.editing.slug && S.editing.slug !== a.slug ? S.editing.slug : null;
+    var oldCover = S.editing && S.editing.cover ? S.editing.cover : '';
+    setBusy(true, 'جاري النشر…');
+    var A, existing, coverPath = a.cover || '', coverB64 = null;
+
+    var prepCover = Promise.resolve();
+    if (a._coverBlob) {
+      coverPath = 'img/articles/' + a.slug + '-cover.' + (a._coverExt || 'webp');
+      prepCover = blobToB64(a._coverBlob).then(function (b64) { coverB64 = b64; });
+    }
+
+    prepCover
+      .then(function () { return assets(); })
+      .then(function (x) { A = x; return getFile('sitemap.xml'); })
+      .then(function (sm) {
+        existing = sm ? sm.content : null;
+        var rec = {
+          title: a.title, seoTitle: a.seoTitle, slug: a.slug, description: a.description,
+          keyword: a.keyword, body: a.body, date: a.date, status: 'published',
+          cover: coverPath, coverAlt: a.coverAlt || '',
+          coverW: a.coverW || 0, coverH: a.coverH || 0,
+          updated: new Date().toISOString()
+        };
+        if (a._coverBlob) { rec.coverW = a.coverW || 1600; rec.coverH = a.coverH || 900; }
+        var all = allArticles().filter(function (x) { return x.slug !== a.slug && x.slug !== oldSlug; });
+        all.push(rec);
+        var files = [
+          { path: 'content/articles/' + a.slug + '.json', content: JSON.stringify(rec, null, 2) + '\n' },
+          { path: 'blog/' + a.slug + '/index.html', content: articleHtml(rec, all, A) },
+          { path: 'blog/index.html', content: blogIndexHtml(all, A) },
+          { path: 'sitemap.xml', content: sitemapXml(existing, all) }
+        ];
+        if (coverB64) files.push({ path: coverPath, b64: coverB64 });
+        if (oldCover && oldCover !== coverPath) files.push({ path: oldCover.replace(/^\//, ''), content: null });
+        if (oldSlug) {
+          files.push({ path: 'content/articles/' + oldSlug + '.json', content: null });
+          files.push({ path: 'blog/' + oldSlug + '/index.html', content: null });
+        }
+        return commitFiles(files, 'نشر مقال: ' + a.title);
+      })
+      .then(function () {
+        delete S.local[a.slug];
+        saveLocal();
+        return refresh();
+      })
+      .then(function () {
+        setBusy(false);
+        var url = SITE + '/blog/' + a.slug + '/';
+        toast('اتنشر ✓ الصفحة هتظهر خلال دقيقة تقريبًا: ' + url, 'ok');
+        show('list');
+      })
+      .catch(function (e) {
+        setBusy(false);
+        toast('النشر فشل: ' + e.message, 'err');
+      });
+  }
+
+  function saveDraft() {
+    var a = readForm();
+    if (!a.slug) { toast('اكتب رابط الصفحة الأول عشان أقدر أحفظ', 'err'); return; }
+    a.status = 'draft';
+    S.local[a.slug] = a;
+    saveLocal();
+    toast('اتحفظت مسودة على المتصفح ده ✓', 'ok');
+    refresh();
+  }
+
+  function unpublish(slug) {
+    if (!confirm('إلغاء نشر "' + slug + '"؟ الصفحة هتتشال من الموقع.')) return;
+    var A, existing;
+    assets().then(function (x) { A = x; return getFile('sitemap.xml'); })
+      .then(function (sm) {
+        existing = sm ? sm.content : null;
+        var all = allArticles().filter(function (x) { return x.slug !== slug; });
+        var gone = allArticles().filter(function (x) { return x.slug === slug; })[0];
+        var files = [
+          { path: 'content/articles/' + slug + '.json', content: null },
+          { path: 'blog/' + slug + '/index.html', content: null },
+          { path: 'blog/index.html', content: blogIndexHtml(all, A) },
+          { path: 'sitemap.xml', content: sitemapXml(existing, all) }
+        ];
+        if (gone && gone.cover) files.push({ path: String(gone.cover).replace(/^\//, ''), content: null });
+        return commitFiles(files, 'إلغاء نشر مقال: ' + slug);
+      })
+      .then(function () { toast('اتشال من الموقع ✓', 'ok'); return refresh(); })
+      .catch(function (e) { toast('فشل: ' + e.message, 'err'); });
+  }
+
+  function rebuildAll() {
+    if (S.busy) return;
+    var pub = S.articles.filter(function (a) { return a.status === 'published'; });
+    if (!pub.length) { toast('مفيش مقالات منشورة', 'err'); return; }
+    if (!confirm('إعادة بناء ' + pub.length + ' صفحة بنفس التصميم الحالي للموقع؟')) return;
+    S.busy = true;
+    var A, existing;
+    assets().then(function (x) { A = x; return getFile('sitemap.xml'); })
+      .then(function (sm) {
+        existing = sm ? sm.content : null;
+        var files = pub.map(function (a) {
+          return { path: 'blog/' + a.slug + '/index.html', content: articleHtml(a, pub, A) };
+        });
+        files.push({ path: 'blog/index.html', content: blogIndexHtml(pub, A) });
+        files.push({ path: 'sitemap.xml', content: sitemapXml(existing, pub) });
+        return commitFiles(files, 'إعادة بناء صفحات المقالات');
+      })
+      .then(function () { S.busy = false; toast('اتعملت ✓', 'ok'); })
+      .catch(function (e) { S.busy = false; toast('فشل: ' + e.message, 'err'); });
+  }
+
+  /* ---------------- events ---------------- */
+  function wire() {
+    $('#btn-new').addEventListener('click', function () {
+      if (!token()) { show('gate'); return; }
+      openEditor(null);
+    });
+    $('#btn-settings').addEventListener('click', function () {
+      $('#s-token').value = token();
+      $('#s-msg').textContent = '';
+      show('settings');
+    });
+    $('#btn-back').addEventListener('click', function () { show('list'); refresh(); });
+    $('#btn-back2').addEventListener('click', function () { show('list'); });
+    $('#btn-refresh').addEventListener('click', function () { refresh(); });
+    $('#btn-rebuild').addEventListener('click', rebuildAll);
+    $('#btn-publish').addEventListener('click', publishCurrent);
+    $('#btn-save-draft').addEventListener('click', saveDraft);
+    $('#btn-preview').addEventListener('click', function () { updatePreview(); });
+
+    $('#pv-desk').addEventListener('click', function () {
+      $('#prev-frame').classList.remove('mob');
+      $('#pv-desk').setAttribute('aria-pressed', 'true');
+      $('#pv-mob').setAttribute('aria-pressed', 'false');
+    });
+    $('#pv-mob').addEventListener('click', function () {
+      $('#prev-frame').classList.add('mob');
+      $('#pv-mob').setAttribute('aria-pressed', 'true');
+      $('#pv-desk').setAttribute('aria-pressed', 'false');
+    });
+
+    ['#f-title', '#f-seo-title', '#f-slug', '#f-desc', '#f-keyword', '#f-body', '#f-date'].forEach(function (sel) {
+      $(sel).addEventListener('input', function () {
+        updateChecks();
+        updatePreview();
+      });
+    });
+
+    $('#f-cover').addEventListener('change', function (e) {
+      handleCoverFile(e.target.files && e.target.files[0]);
+    });
+    $('#cover-remove').addEventListener('click', function () {
+      S.editing._coverBlob = null;
+      S.editing._coverDataUrl = '';
+      S.editing._coverExt = '';
+      S.editing.cover = '';
+      S.editing.coverW = 0;
+      S.editing.coverH = 0;
+      $('#f-cover').value = '';
+      $('#cover-info').textContent = 'اتشالت. لو رفعتها تاني، بتتصغّر وبتتحوّل WebP قبل النشر.';
+      renderCoverThumb(); updateChecks(); updatePreview();
+    });
+    $('#f-cover-alt').addEventListener('input', function () {
+      S.editing.coverAlt = $('#f-cover-alt').value.trim();
+      renderCoverThumb(); updateChecks();
+    });
+
+    $('#f-title').addEventListener('blur', function () {
+      var t = $('#f-title').value.trim();
+      if (!$('#f-slug').value && /^[\x20-\x7E]+$/.test(t)) {
+        $('#f-slug').value = t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+        updateChecks(); updatePreview();
+      }
+    });
+
+    $('#rows').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-act]');
+      if (!btn) return;
+      var row = btn.closest('.row');
+      var slug = row.getAttribute('data-slug');
+      var act = btn.getAttribute('data-act');
+      if (act === 'edit') {
+        var a = allArticles().filter(function (x) { return x.slug === slug; })[0];
+        if (a) openEditor(a);
+      } else if (act === 'unpublish') {
+        unpublish(slug);
+      } else if (act === 'discard') {
+        if (confirm('حذف المسودة من المتصفح؟')) { delete S.local[slug]; saveLocal(); refresh(); }
+      }
+    });
+
+    function saveToken(v) {
+      localStorage.setItem(TOKEN_KEY, v.trim());
+      return checkConn().then(function (canWrite) {
+        if (!canWrite) throw new Error('التوكن شغال بس مالوش صلاحية كتابة على المستودع');
+        return true;
+      });
+    }
+
+    $('#gate-save').addEventListener('click', function () {
+      var v = $('#gate-token').value.trim();
+      if (!v) { $('#gate-msg').textContent = 'الصق التوكن الأول'; return; }
+      $('#gate-msg').textContent = 'بختبر الاتصال…';
+      saveToken(v).then(function () {
+        $('#gate-msg').textContent = '';
+        show('list');
+        return refresh();
+      }).catch(function (e) {
+        localStorage.removeItem(TOKEN_KEY);
+        $('#gate-msg').textContent = 'مشكلة: ' + e.message;
+      });
+    });
+    $('#gate-help').addEventListener('click', function () { show('settings'); });
+
+    $('#s-save').addEventListener('click', function () {
+      var v = $('#s-token').value.trim();
+      if (!v) { $('#s-msg').textContent = 'الصق التوكن الأول'; return; }
+      $('#s-msg').textContent = 'بختبر الاتصال…';
+      saveToken(v).then(function () {
+        $('#s-msg').textContent = 'الاتصال شغال ✓';
+        toast('الاتصال شغال ✓', 'ok');
+      }).catch(function (e) {
+        $('#s-msg').textContent = 'مشكلة: ' + e.message;
+      });
+    });
+    $('#s-clear').addEventListener('click', function () {
+      localStorage.removeItem(TOKEN_KEY);
+      $('#s-token').value = '';
+      $('#conn-dot').classList.remove('on');
+      $('#s-msg').textContent = 'اتحذف من المتصفح';
+    });
+  }
+
+  /* ---------------- boot ---------------- */
+  function boot() {
+    wire();
+    loadLocal();
+    assets().then(function (A) { S.A = A; }).catch(function (e) { toast(e.message, 'err'); });
+    if (!token()) { show('gate'); return; }
+    checkConn().then(function (canWrite) {
+      show('list');
+      if (!canWrite) toast('التوكن مالوش صلاحية كتابة على المستودع', 'err');
+      return refresh();
+    }).catch(function (e) {
+      if (e.status === 401) { show('gate'); return; }
+      show('list');
+      refresh();
+    });
+  }
+
+  /* internal hooks: used to render pages outside the editor (build checks) */
+  window.MSEO = { articleHtml: articleHtml, blogIndexHtml: blogIndexHtml, sitemapXml: sitemapXml, assets: assets, renderBody: renderBody, effectiveTitle: effectiveTitle };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة تحكم المقالات | مصطفى محمد</title>
+<meta name="theme-color" content="#0a0f1f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/admin/style.css">
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <div class="brand"><span class="dot" id="conn-dot" aria-hidden="true"></span>لوحة تحكم <b>المقالات</b></div>
+  <div class="top-r">
+    <a class="btn btn-ghost btn-sm" href="/" target="_blank" rel="noopener">الموقع ↗</a>
+    <button type="button" class="btn btn-o btn-sm" id="btn-settings">الإعدادات</button>
+    <button type="button" class="btn btn-p btn-sm" id="btn-new">+ مقال جديد</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+
+  <!-- ===== connection banner ===== -->
+  <div id="gate" class="card hide" style="max-width:640px;margin:40px auto">
+    <h2>اربط اللوحة بحساب جيت هاب</h2>
+    <p class="sub">عشان اللوحة تنشر على الموقع لازم توكن من حسابك على جيت هاب. بيتخزن في المتصفح ده بس، ومش بيتبعت لأي حد.</p>
+    <div class="field">
+      <label for="gate-token">التوكن (GitHub token)</label>
+      <input type="password" id="gate-token" dir="ltr" autocomplete="off" placeholder="github_pat_...">
+      <p class="hint">الصق التوكن هنا. لو معندكش، فيه خطوات في تبويب الإعدادات.</p>
+    </div>
+    <div class="form-actions" style="border:0;padding:0;margin-top:6px">
+      <button type="button" class="btn btn-p" id="gate-save">حفظ واختبار الاتصال</button>
+      <button type="button" class="btn btn-o" id="gate-help">إزاي أعمل توكن؟</button>
+    </div>
+    <div id="gate-msg" class="hint" style="margin-top:12px"></div>
+  </div>
+
+  <!-- ===== list view ===== -->
+  <section id="view-list" class="hide">
+    <div class="list-head">
+      <div>
+        <h1>المقالات</h1>
+        <p class="sub" id="list-sub">—</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn btn-o btn-sm" id="btn-refresh">تحديث</button>
+        <button type="button" class="btn btn-o btn-sm" id="btn-rebuild">إعادة بناء كل الصفحات</button>
+      </div>
+    </div>
+    <div class="rows" id="rows"></div>
+    <div class="empty hide" id="empty">
+      مفيش مقالات لسه. اضغط <b>+ مقال جديد</b> واكتب أول مقال.
+    </div>
+  </section>
+
+  <!-- ===== editor view ===== -->
+  <section id="view-edit" class="hide">
+    <div class="list-head">
+      <div>
+        <h1 id="edit-title">مقال جديد</h1>
+        <p class="sub">الحقول المعلَّمة بـ <span class="req">*</span> مطلوبة. الباقي بيتحسب لوحده.</p>
+      </div>
+      <button type="button" class="btn btn-o btn-sm" id="btn-back">→ رجوع للمقالات</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="field">
+          <label for="f-title">عنوان المقال (H1) <span class="req">*</span></label>
+          <input type="text" id="f-title" placeholder="مثال: إزاي تحسّن سيو متجر سلة من الصفر">
+          <p class="hint">ده العنوان اللي القارئ بيشوفه فوق الصفحة.</p>
+        </div>
+
+        <div class="field">
+          <label for="f-seo-title">عنوان السيو (title tag)
+            <span class="counter" id="c-title">0 / 65</span>
+          </label>
+          <input type="text" id="f-seo-title" placeholder="مثال: سيو متجر سلة: دليل عملي من الصفر | مصطفى محمد">
+          <p class="hint" id="h-seo-title">ده العنوان اللي بيظهر في جوجل. يبدأ بالكلمة المفتاحية أو نية البحث، طوله 30 إلى 65 حرف. لو سيبته فاضي، هيستخدم عنوان المقال.</p>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="f-slug">رابط الصفحة (slug) <span class="req">*</span></label>
+            <input type="text" id="f-slug" dir="ltr" placeholder="salla-seo-guide">
+            <p class="hint" id="h-slug">حروف إنجليزية صغيرة وأرقام وشرطات، من غير مسافات.</p>
+          </div>
+          <div class="field">
+            <label for="f-date">تاريخ النشر</label>
+            <input type="date" id="f-date">
+            <p class="hint">لو سيبته فاضي، هيتحسب تاريخ اليوم.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-desc">وصف السيو (meta description) <span class="req">*</span>
+            <span class="counter" id="c-desc">0 / 160</span>
+          </label>
+          <textarea id="f-desc" rows="2" placeholder="جملة أو جملتين بتلخّص المقال وتخلي الناس تدوس من نتائج جوجل."></textarea>
+          <p class="hint" id="h-desc">الطول المناسب 120 إلى 160 حرف.</p>
+        </div>
+
+        <div class="field">
+          <label for="f-cover">صورة الغلاف</label>
+          <div class="cover-box">
+            <div class="cover-thumb" id="cover-thumb"><span>مفيش صورة</span></div>
+            <div class="cover-side">
+              <input type="file" id="f-cover" accept="image/*">
+              <p class="hint" id="cover-info">اختيارية. لو رفعتها، بتتصغّر لـ 1600 بكسل وبتتحوّل WebP قبل النشر.</p>
+              <button type="button" class="btn btn-ghost btn-sm hide" id="cover-remove">شيل الصورة</button>
+            </div>
+          </div>
+          <div class="field" style="margin:12px 0 0">
+            <label for="f-cover-alt">نص بديل للصورة (alt) <span class="req" id="alt-req" style="visibility:hidden">*</span></label>
+            <input type="text" id="f-cover-alt" placeholder="وصف قصير للصورة، مثال: صفحة منتج في متجر سلة على الموبايل">
+            <p class="hint">مطلوب لو فيه صورة. جوجل بيستخدمه وقارئ الشاشة بيقراه.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-keyword">الكلمة المفتاحية <span class="req">*</span></label>
+          <input type="text" id="f-keyword" placeholder="مثال: سيو متجر سلة">
+          <p class="hint">الكلمة اللي المقال مستهدفها. بتتحط في الـ Schema وبتتستخدم في فحص السيو تحت.</p>
+        </div>
+
+        <div class="field">
+          <label for="f-body">نص المقال <span class="req">*</span></label>
+          <textarea id="f-body" dir="auto" placeholder="الصق نص المقال هنا.&#10;&#10;سيب سطر فاضي بين كل فقرة والتانية.&#10;## عنوان فرعي&#10;- نقطة في قائمة"></textarea>
+          <p class="hint">
+            سطر فاضي بين الفقرات = فقرة جديدة ·
+            <code class="mono">##</code> عنوان فرعي ·
+            <code class="mono">###</code> عنوان أصغر ·
+            <code class="mono">-</code> قائمة نقط ·
+            <code class="mono">**نص**</code> عريض
+          </p>
+        </div>
+
+        <div class="card" style="background:#0c1428;padding:14px 16px;margin-bottom:4px">
+          <h2 style="font-size:14px;margin-bottom:8px">فحص سيو سريع</h2>
+          <ul class="checks" id="checks"></ul>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-p" id="btn-publish">نشر على الموقع</button>
+          <button type="button" class="btn btn-o" id="btn-save-draft">حفظ مسودة</button>
+          <button type="button" class="btn btn-ghost" id="btn-preview">تحديث المعاينة</button>
+        </div>
+        <p class="hint" id="save-state" style="margin-top:10px"></p>
+      </div>
+
+      <div class="card">
+        <div class="prev-head">
+          <h2>المعاينة</h2>
+          <div class="seg" role="group" aria-label="حجم المعاينة">
+            <button type="button" id="pv-desk" aria-pressed="true">كمبيوتر</button>
+            <button type="button" id="pv-mob" aria-pressed="false">موبايل</button>
+          </div>
+        </div>
+        <div class="serp-wrap">
+          <span class="serp-label">شكل النتيجة في جوجل</span>
+          <div class="serp" id="serp">
+            <div class="serp-head"><img id="serp-thumb" class="serp-thumb hide" alt=""><span class="serp-site">mostafa-mohamed-seo.github.io</span></div>
+            <div class="serp-t" id="serp-t"></div>
+            <div class="serp-u" id="serp-u"></div>
+            <div class="serp-d" id="serp-d"></div>
+          </div>
+        </div>
+        <div class="serp-wrap">
+          <span class="serp-label">شكل المشاركة على واتساب ولينكدإن</span>
+          <div class="og-card">
+            <div class="og-img" id="og-img"><span>مفيش صورة غلاف</span></div>
+            <div class="og-body">
+              <div class="og-site">mostafa-mohamed-seo.github.io</div>
+              <div class="og-title" id="og-title"></div>
+              <div class="og-desc" id="og-desc"></div>
+            </div>
+          </div>
+        </div>
+        <p class="sub" style="margin-bottom:10px">تحت: نفس الصفحة اللي هتتنشر بالظبط، بنفس تصميم الموقع.</p>
+        <div class="prev-frame" id="prev-frame">
+          <iframe id="preview" title="معاينة المقال" sandbox="allow-same-origin"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== settings view ===== -->
+  <section id="view-settings" class="hide">
+    <div class="list-head">
+      <div><h1>الإعدادات</h1><p class="sub">الاتصال بجيت هاب وإزاي تعمل توكن.</p></div>
+      <button type="button" class="btn btn-o btn-sm" id="btn-back2">→ رجوع</button>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h2>الاتصال</h2>
+        <p class="sub">التوكن بيتخزن في المتصفح ده بس (localStorage). مفيش سيرفر بيشوفه.</p>
+        <div class="field">
+          <label for="s-token">GitHub token</label>
+          <input type="password" id="s-token" dir="ltr" autocomplete="off" placeholder="github_pat_...">
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-p" id="s-save">حفظ واختبار</button>
+          <button type="button" class="btn btn-danger" id="s-clear">حذف التوكن من المتصفح</button>
+        </div>
+        <p class="hint" id="s-msg" style="margin-top:10px"></p>
+      </div>
+      <div class="card">
+        <h2>إزاي تعمل التوكن (مرة واحدة)</h2>
+        <p class="sub">دقيقتين، ومحتاج حساب جيت هاب اللي عليه الموقع بس.</p>
+        <ol class="steps">
+          <li>افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
+          <li>في <b>Token name</b> اكتب: <span class="mono">portfolio admin</span></li>
+          <li>في <b>Expiration</b> اختار <span class="mono">1 year</span></li>
+          <li>في <b>Repository access</b> اختار <span class="mono">Only select repositories</span> واختار <span class="mono">mostafa-mohamed-seo.github.io</span></li>
+          <li>في <b>Permissions</b> → <b>Repository permissions</b> دوّر على <b>Contents</b> واختار <span class="mono">Read and write</span></li>
+          <li>اضغط <b>Generate token</b> وانسخ التوكن (بيظهر مرة واحدة)</li>
+          <li>ارجع هنا، الصقه في خانة التوكن، واضغط <b>حفظ واختبار</b></li>
+        </ol>
+        <div class="note" style="margin-top:14px">التوكن بيدي صلاحية الكتابة على المستودع ده بس. لو ضاع أو انتهى، الموقع والمقالات المنشورة بتفضل زي ما هي، وبس اللوحة بتطلب توكن جديد.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" aria-live="polite"></div>
+
+<script src="/admin/app.js"></script>
+</body>
+</html>
