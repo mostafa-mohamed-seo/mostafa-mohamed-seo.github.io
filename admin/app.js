@@ -484,7 +484,7 @@
       '<nav class="crumbs" aria-label="مسار التنقل"><a href="/">الرئيسية</a><span>/</span><span>المقالات</span></nav>\n' +
       '<header class="art-head">\n<h1>مقالات عن SEO للمتاجر والمواقع</h1>\n' +
       '<p class="lede">شرح عملي من الشغل الفعلي: سيو المتاجر، السيو التقني، المحتوى، والقياس.</p>\n' +
-      '</header>\n<nav class="article-categories" aria-label="تصنيفات المقالات / Article categories"><h2>تصنيفات المقالات <span lang="en" dir="ltr">Article categories</span></h2><ul><li><a class="btn btn-o" href="/salla/"><span>سلة</span><span lang="en" dir="ltr">Salla</span></a></li></ul></nav>\n' +
+      '</header>\n<nav class="article-categories" aria-label="تصنيفات المقالات / Article categories"><h2>تصنيفات المقالات <span lang="en" dir="ltr">Article categories</span></h2><ul><li><a class="btn btn-o" href="/salla/"><span class="category-mark"><img src="/img/brands/salla-icon.png" width="20" height="20" alt="" decoding="async"></span><span>سلة</span><span lang="en" dir="ltr">Salla</span></a></li></ul></nav>\n' +
       (pub.length
         ? '<section class="rel" style="margin-top:34px"><h2 class="sr">كل المقالات</h2><ul>' + pub.map(function (a) {
             return '<li><a href="/blog/' + a.slug + '/">' +
@@ -539,7 +539,7 @@
         }]
       }),
       main: main
-    }, Object.assign({}, A, { css: A.css + '\n.article-categories{display:block;margin-top:24px;max-width:100%}\n.article-categories h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:21px;margin-bottom:12px}\n.article-categories h2 span[lang=en]{font-size:14px;font-weight:500;color:var(--mut)}\n.article-categories ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none}\n.article-categories a{gap:12px;border-color:var(--acc)}\n.article-categories a span[lang=en]{font-size:14px;color:var(--mut)}\n' }));
+    }, Object.assign({}, A, { css: A.css + '\n.article-categories{display:block;margin-top:24px;max-width:100%}\n.article-categories h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:21px;margin-bottom:12px}\n.article-categories h2 span[lang=en]{font-size:14px;font-weight:500;color:var(--mut)}\n.article-categories ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none}\n.article-categories a{gap:12px;border-color:var(--acc)}\n.article-categories .category-mark{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;background:#fff;border-radius:7px}\n.article-categories .category-mark img{display:block;width:20px;height:20px;object-fit:contain}\n.article-categories a span[lang=en]{font-size:14px;color:var(--mut)}\n' }));
   }
 
   // The category page stays static and crawlable; only its article list is regenerated.
