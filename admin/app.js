@@ -483,7 +483,8 @@
       '<section class="art"><div class="wrap">\n' +
       '<nav class="crumbs" aria-label="مسار التنقل"><a href="/">الرئيسية</a><span>/</span><span>المقالات</span></nav>\n' +
       '<header class="art-head">\n<h1>مقالات عن SEO للمتاجر والمواقع</h1>\n' +
-      '<p class="lede">شرح عملي من الشغل الفعلي: سيو المتاجر، السيو التقني، المحتوى، والقياس.</p>\n</header>\n' +
+      '<p class="lede">شرح عملي من الشغل الفعلي: سيو المتاجر، السيو التقني، المحتوى، والقياس.</p>\n' +
+      '<p class="lede" style="margin-top:18px"><a class="btn btn-o" href="/salla/">مشاكل سلة الشائعة وحلولها ←</a></p>\n</header>\n' +
       (pub.length
         ? '<section class="rel" style="margin-top:34px"><h2 class="sr">كل المقالات</h2><ul>' + pub.map(function (a) {
             return '<li><a href="/blog/' + a.slug + '/">' +
