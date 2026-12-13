@@ -256,6 +256,12 @@ header.top.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .art-cover{margin:0 0 30px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
 .art-cover img{width:100%;height:auto;display:block}
 @media(max-width:640px){.art-body{font-size:17px;line-height:1.95}.art-cover{border-radius:14px;margin-bottom:24px}}
+.article-categories{display:block;margin-top:24px;max-width:100%}
+.article-categories h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:21px;margin-bottom:12px}
+.article-categories h2 span[lang=en]{font-size:14px;font-weight:500;color:var(--mut)}
+.article-categories ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
+.article-categories a{gap:12px;border-color:var(--acc)}
+.article-categories a span[lang=en]{font-size:14px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -266,7 +272,7 @@ header.top.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.4)}
 <header class="top"><div class="wrap">
 <a class="brand" href="/" aria-label="مصطفى محمد، الصفحة الرئيسية">مصطفى <b>محمد</b></a>
 <nav id="site-nav" aria-label="التنقل الرئيسي"><ul>
-<li><a href="/#services">الخدمات</a></li><li><a href="/#results">النتائج</a></li><li><a href="/#method">المنهجية</a></li><li><a href="/#experience">الخبرة</a></li><li><a href="/#tools">الأدوات</a></li><li><a href="/salla/">سلة</a></li><li><a href="/#faq">أسئلة</a></li><li class="nav-wa"><a href="https://wa.me/201274190355" rel="noopener">واتساب</a></li></ul></nav>
+<li><a href="/#services">الخدمات</a></li><li><a href="/#results">النتائج</a></li><li><a href="/#method">المنهجية</a></li><li><a href="/#experience">الخبرة</a></li><li><a href="/#tools">الأدوات</a></li><li><a href="/blog/" aria-current="page">المقالات</a></li><li><a href="/#faq">أسئلة</a></li><li class="nav-wa"><a href="https://wa.me/201274190355" rel="noopener">واتساب</a></li></ul></nav>
 <div class="top-r"><a class="lang" href="/en/" hreflang="en" lang="en" aria-label="Read this site in English">English</a><a class="btn btn-p btn-sm" href="https://wa.me/201274190355" rel="noopener">واتساب</a><button type="button" class="burger" id="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="فتح القائمة" data-open="فتح القائمة" data-close="إغلاق القائمة"><span></span></button></div>
 </div></header>
 <main id="main">
@@ -275,8 +281,8 @@ header.top.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.4)}
 <header class="art-head">
 <h1>مقالات عن SEO للمتاجر والمواقع</h1>
 <p class="lede">شرح عملي من الشغل الفعلي: سيو المتاجر، السيو التقني، المحتوى، والقياس.</p>
-<p class="lede" style="margin-top:18px"><a class="btn btn-o" href="/salla/">مشاكل سلة الشائعة وحلولها ←</a></p>
 </header>
+<nav class="article-categories" aria-label="تصنيفات المقالات / Article categories"><h2>تصنيفات المقالات <span lang="en" dir="ltr">Article categories</span></h2><ul><li><a class="btn btn-o" href="/salla/"><span>سلة</span><span lang="en" dir="ltr">Salla</span></a></li></ul></nav>
 <section class="rel" style="margin-top:34px"><h2 class="sr">كل المقالات</h2><ul><li><a href="/blog/salla-seo-guide/"><img class="rel-thumb" src="/img/articles/salla-seo-guide-cover.webp" alt="غلاف المقال: تحسين متجر سلة لمحركات البحث، دليل عملي خطوة بخطوة" width="1600" height="840" loading="lazy"><span class="rel-txt"><b>تحسين متجر سلة لمحركات البحث: دليل عملي خطوة بخطوة</b><span class="rel-desc">تحسين متجر سلة من لوحة التحكم نفسها: العنوان والوصف والرابط لكل منتج وتصنيف، وملف robots، وخريطة الموقع، وما لا تفعله سلة بدلًا عنك.</span><span class="rel-date">2026-12-12</span></span></a></li><li><a href="/blog/why-my-store-not-showing-in-google/"><img class="rel-thumb" src="/img/articles/why-my-store-not-showing-in-google-cover.webp" alt="غلاف المقال: لماذا لا يظهر متجري في جوجل، تسعة أسباب وحلولها" width="1600" height="840" loading="lazy"><span class="rel-txt"><b>لماذا لا يظهر متجري في جوجل؟ ٩ أسباب وحل كل واحد</b><span class="rel-desc">متجرك يعمل ولا يظهر في جوجل؟ أسباب الفهرسة التسعة الشائعة، وكيف تفحص كل سبب في Search Console، ومتى تكون المشكلة في الترتيب لا الفهرسة.</span><span class="rel-date">2026-12-12</span></span></a></li><li><a href="/blog/ecommerce-seo-expert/"><img class="rel-thumb" src="/img/articles/ecommerce-seo-expert-cover.webp" alt="غلاف المقال: خبير سيو للمتاجر الإلكترونية، كيف أرفع ظهور متجرك في جوجل" width="1600" height="840" loading="lazy"><span class="rel-txt"><b>خبير سيو للمتاجر الإلكترونية: كيف أرفع ظهور متجرك في جوجل</b><span class="rel-desc">خبير سيو للمتاجر الإلكترونية: طريقة عملي في رفع ظهور متاجر سلة وزد وشوبيفاي وووردبريس، وما الذي يتغير فعلًا في متجرك في جوجل.</span><span class="rel-date">2026-12-12</span></span></a></li></ul></section>
 <a class="back" href="/">→ رجوع للصفحة الرئيسية</a>
 </div></section>

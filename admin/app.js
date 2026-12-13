@@ -484,7 +484,7 @@
       '<nav class="crumbs" aria-label="مسار التنقل"><a href="/">الرئيسية</a><span>/</span><span>المقالات</span></nav>\n' +
       '<header class="art-head">\n<h1>مقالات عن SEO للمتاجر والمواقع</h1>\n' +
       '<p class="lede">شرح عملي من الشغل الفعلي: سيو المتاجر، السيو التقني، المحتوى، والقياس.</p>\n' +
-      '<p class="lede" style="margin-top:18px"><a class="btn btn-o" href="/salla/">مشاكل سلة الشائعة وحلولها ←</a></p>\n</header>\n' +
+      '</header>\n<nav class="article-categories" aria-label="تصنيفات المقالات / Article categories"><h2>تصنيفات المقالات <span lang="en" dir="ltr">Article categories</span></h2><ul><li><a class="btn btn-o" href="/salla/"><span>سلة</span><span lang="en" dir="ltr">Salla</span></a></li></ul></nav>\n' +
       (pub.length
         ? '<section class="rel" style="margin-top:34px"><h2 class="sr">كل المقالات</h2><ul>' + pub.map(function (a) {
             return '<li><a href="/blog/' + a.slug + '/">' +
@@ -539,7 +539,36 @@
         }]
       }),
       main: main
-    }, A);
+    }, Object.assign({}, A, { css: A.css + '\n.article-categories{display:block;margin-top:24px;max-width:100%}\n.article-categories h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:21px;margin-bottom:12px}\n.article-categories h2 span[lang=en]{font-size:14px;font-weight:500;color:var(--mut)}\n.article-categories ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none}\n.article-categories a{gap:12px;border-color:var(--acc)}\n.article-categories a span[lang=en]{font-size:14px;color:var(--mut)}\n' }));
+  }
+
+  // The category page stays static and crawlable; only its article list is regenerated.
+  function sallaHubHtml(existing, all) {
+    var start = '<!-- salla-articles:start -->', end = '<!-- salla-articles:end -->';
+    var i = existing.indexOf(start), j = existing.indexOf(end);
+    if (i < 0 || j <= i) throw new Error('مش لاقي قائمة تصنيف سلة');
+    var pub = all.filter(function (a) { return a.status === 'published' && a.category === 'salla'; })
+      .sort(function (x, y) { return String(y.date || '').localeCompare(String(x.date || '')); });
+    var list = pub.map(function (a) {
+      return '<li><a class="hub-guide" href="/blog/' + esc(a.slug) + '/"><h3>' + esc(a.title) + '</h3><p>' + esc(a.description || '') + '</p><span aria-hidden="true">اقرأ الدليل ←</span></a></li>';
+    }).join('\n') || '<li>لا توجد مقالات منشورة في تصنيف سلة حاليًا.</li>';
+    var out = existing.slice(0, i + start.length) + '\n' + list + '\n' + existing.slice(j);
+    return out.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, function (_, open, text, close) {
+      var schema = JSON.parse(text);
+      schema['@graph'].filter(function (n) { return n['@type'] === 'ItemList'; })[0].itemListElement = pub.map(function (a, position) {
+        return { '@type': 'ListItem', position: position + 1, name: a.title, url: SITE + '/blog/' + a.slug + '/' };
+      });
+      return open + JSON.stringify(schema).replace(/</g, '\\u003c') + close;
+    });
+  }
+
+  function commitWithCategories(files, all, message) {
+    return getFile('salla/index.html').then(function (hub) {
+      if (!hub) throw new Error('صفحة تصنيف سلة مش موجودة');
+      var next = sallaHubHtml(hub.content, all);
+      if (hub.content !== next) files.push({ path: 'salla/index.html', content: next });
+      return commitFiles(files, message);
+    });
   }
 
   var SM_START = '<!-- articles:start -->';
@@ -656,6 +685,7 @@
     $('#f-seo-title').value = S.editing.seoTitle || '';
     $('#f-slug').value = S.editing.slug || '';
     $('#f-desc').value = S.editing.description || '';
+    $('#f-category').value = S.editing.category || '';
     $('#f-keyword').value = S.editing.keyword || '';
     $('#f-keywords').value = (S.editing.keywords || []).join('، ');
     $('#f-body').value = S.editing.body || '';
@@ -677,6 +707,7 @@
       seoTitle: $('#f-seo-title').value.trim(),
       slug: $('#f-slug').value.trim().toLowerCase(),
       description: $('#f-desc').value.trim(),
+      category: $('#f-category').value === 'salla' ? 'salla' : '',
       keyword: $('#f-keyword').value.trim(),
       keywords: $('#f-keywords').value.split(/[،,\n]/).map(function (x) { return x.trim(); }).filter(Boolean),
       body: $('#f-body').value,
@@ -879,7 +910,7 @@
         existing = sm ? sm.content : null;
         var rec = {
           title: a.title, seoTitle: a.seoTitle, slug: a.slug, description: a.description,
-          keyword: a.keyword, body: a.body, date: a.date, status: 'published',
+          keyword: a.keyword, body: a.body, date: a.date, status: 'published', category: a.category,
           cover: coverPath, coverAlt: a.coverAlt || '',
           coverW: a.coverW || 0, coverH: a.coverH || 0,
           updated: new Date().toISOString()
@@ -899,7 +930,7 @@
           files.push({ path: 'content/articles/' + oldSlug + '.json', content: null });
           files.push({ path: 'blog/' + oldSlug + '/index.html', content: null });
         }
-        return commitFiles(files, 'نشر مقال: ' + a.title);
+        return commitWithCategories(files, all, 'نشر مقال: ' + a.title);
       })
       .then(function () {
         delete S.local[a.slug];
@@ -943,7 +974,7 @@
           { path: 'sitemap.xml', content: sitemapXml(existing, all) }
         ];
         if (gone && gone.cover) files.push({ path: String(gone.cover).replace(/^\//, ''), content: null });
-        return commitFiles(files, 'إلغاء نشر مقال: ' + slug);
+        return commitWithCategories(files, all, 'إلغاء نشر مقال: ' + slug);
       })
       .then(function () { toast('اتشال من الموقع ✓', 'ok'); return refresh(); })
       .catch(function (e) { toast('فشل: ' + e.message, 'err'); });
@@ -964,7 +995,7 @@
         });
         files.push({ path: 'blog/index.html', content: blogIndexHtml(pub, A) });
         files.push({ path: 'sitemap.xml', content: sitemapXml(existing, pub) });
-        return commitFiles(files, 'إعادة بناء صفحات المقالات');
+        return commitWithCategories(files, pub, 'إعادة بناء صفحات المقالات');
       })
       .then(function () { S.busy = false; toast('اتعملت ✓', 'ok'); })
       .catch(function (e) { S.busy = false; toast('فشل: ' + e.message, 'err'); });
@@ -1110,7 +1141,7 @@
   }
 
   /* internal hooks: used to render pages outside the editor (build checks) */
-  window.MSEO = { articleHtml: articleHtml, blogIndexHtml: blogIndexHtml, sitemapXml: sitemapXml, assets: assets, renderBody: renderBody, effectiveTitle: effectiveTitle };
+  window.MSEO = { sallaHubHtml: sallaHubHtml, articleHtml: articleHtml, blogIndexHtml: blogIndexHtml, sitemapXml: sitemapXml, assets: assets, renderBody: renderBody, effectiveTitle: effectiveTitle };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
