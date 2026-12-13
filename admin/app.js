@@ -302,6 +302,7 @@
     '.back:hover{color:var(--acc)}',
     '.art-cover{margin:0 0 30px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}',
     '.art-cover img{width:100%;height:auto;display:block}',
+    '.cluster-summary{text-align:start}.cluster-summary h2{margin-top:0}.cluster-summary p{margin-inline:0;max-width:none}.cluster-summary p:last-child{margin-bottom:0}.cluster-service{margin-top:22px}.cluster-service a{color:var(--acc);text-decoration:underline;text-underline-offset:4px}',
     '@media(max-width:640px){.art-body{font-size:17px;line-height:1.95}.art-cover{border-radius:14px;margin-bottom:24px}}'
   ].join('\n');
 
@@ -361,6 +362,8 @@
     // og/twitter image: some networks (X, LinkedIn) reject WebP, so a JPEG sibling wins when present
     var socialUrl = a.coverJpg ? SITE + a.coverJpg : coverUrl;
     var socialType = a.coverJpg ? 'image/jpeg' : coverType;
+    var cluster = a.category === 'salla' && a.howTo && Array.isArray(a.howTo.steps) && a.howTo.steps.length;
+    var updated = (a.updated || date).slice(0, 10);
     var rt = Math.max(1, Math.round(words(a.body) / 200));
     var waRef = String(a.title || '').split(':')[0].trim();
     var waMsg = waRef
@@ -381,12 +384,12 @@
       'inLanguage': 'ar',
       'mainEntityOfPage': { '@type': 'WebPage', '@id': url },
       'datePublished': date,
-      'dateModified': (a.updated || date).slice(0, 10),
+      'dateModified': updated,
       'author': { '@id': SITE + '/#person' },
       'publisher': { '@id': SITE + '/#person' },
       'about': [{ '@id': SITE + '/#service' }],
       'image': { '@type': 'ImageObject', 'url': coverUrl, 'width': coverW, 'height': coverH },
-      'articleSection': 'SEO',
+      'articleSection': a.category === 'salla' ? 'سلة' : 'SEO',
       'isPartOf': { '@id': SITE + '/blog/#blog' }
     }];
     var kws = (a.keywords && a.keywords.length) ? a.keywords.slice() : [];
@@ -427,35 +430,43 @@
         })
       });
     }
+    if (cluster) {
+      graph[0].about = [{ '@type': 'Thing', name: 'سلة' }];
+      if (a.keyword) graph[0].about.push({ '@type': 'Thing', name: a.keyword });
+      graph.push({ '@type': 'HowTo', '@id': url + '#howto', name: a.howTo.name, inLanguage: 'ar',
+        step: a.howTo.steps.map(function (text, i) { return { '@type': 'HowToStep', position: i + 1, text: text }; }) });
+    }
     graph.push({
       '@type': 'BreadcrumbList',
       '@id': url + '#breadcrumbs',
       'itemListElement': [
         { '@type': 'ListItem', 'position': 1, 'name': 'الرئيسية', 'item': SITE + '/' },
         { '@type': 'ListItem', 'position': 2, 'name': 'المقالات', 'item': SITE + '/blog/' },
-        { '@type': 'ListItem', 'position': 3, 'name': a.title, 'item': url }
+        cluster ? { '@type': 'ListItem', position: 3, name: 'سلة', item: SITE + '/salla/' } : { '@type': 'ListItem', position: 3, name: a.title, item: url }
       ]
     });
 
     var main =
       '<article class="art"><div class="wrap">\n' +
-      '<nav class="crumbs" aria-label="مسار التنقل"><a href="/">الرئيسية</a><span>/</span><a href="/blog/">المقالات</a><span>/</span><span>' + esc(a.title) + '</span></nav>\n' +
+      '<nav class="crumbs" aria-label="مسار التنقل"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/blog/">المقالات</a><span aria-hidden="true">/</span>' + (cluster ? '<a href="/salla/">سلة</a>' : '<span>' + esc(a.title) + '</span>') + '</nav>\n' +
       '<header class="art-head">\n<h1>' + esc(a.title) + '</h1>\n' +
-      '<div class="art-meta"><span>' + esc(date) + '</span><span>·</span><span>قراءة ' + rt + ' دقايق</span></div>\n' +
-      (desc ? '<p class="lede">' + esc(desc) + '</p>\n' : '') +
+      (cluster ? '<div class="art-meta"><span>بقلم <a href="/">مصطفى محمد مصطفى</a></span><span>آخر تحديث: <time dir="ltr" datetime="' + esc(updated) + '">' + esc(updated) + '</time></span></div>\n' : '<div class="art-meta"><span>' + esc(date) + '</span><span>·</span><span>قراءة ' + rt + ' دقايق</span></div>\n') +
+      (desc && !cluster ? '<p class="lede">' + esc(desc) + '</p>\n' : '') +
       '</header>\n' +
       (coverSrc ? '<figure class="art-cover"><img src="' + esc(coverSrc) + '" alt="' + esc(a.coverAlt || a.title) + '" width="' + coverW + '" height="' + coverH + '"></figure>\n' : '') +
       '<div class="art-body">\n' + body + '\n</div>\n' +
       (a.faq && a.faq.length
-        ? '<section class="art-faq"><h2>أسئلة شائعة</h2>' + a.faq.map(function (f) {
+        ? '<section class="art-faq" id="faq"><h2>أسئلة شائعة</h2>' + a.faq.map(function (f) {
             return '<details><summary>' + esc(f.q) + '</summary><p>' + esc(f.a) + '</p></details>';
           }).join('') + '</section>\n'
         : '') +
+      (cluster && a.summary && a.cta ? '<section class="art-body art-cta cluster-summary"><h2>خلاصة عملية</h2>' + renderBody(a.summary + '\n\n' + a.cta) + '</section>\n' :
       '<div class="art-cta">\n<h2>هل لديك متجر أو موقع يحتاج إلى سيو؟</h2>\n' +
       '<p>أرسل تفاصيل المشروع، وأعود إليك بفحص سريع وخطة واضحة.</p>\n' +
       '<div class="cta">' + waBtn +
-      '<a class="btn btn-o" href="/">شاهد باقي الأعمال</a></div>\n</div>\n' +
-      (rel.length ? '<section class="rel"><h2>مقالات تانية</h2><ul>' + rel.map(function (r) {
+      '<a class="btn btn-o" href="/">شاهد باقي الأعمال</a></div>\n</div>\n') +
+      (cluster ? '<p class="cluster-service"><a href="/seo-services/">خدمات سيو للمتاجر الإلكترونية ومواقع الخدمات</a></p>\n' : '') +
+      (rel.length ? '<section class="rel"><h2>مقالات ذات صلة</h2><ul>' + rel.map(function (r) {
         return '<li><a href="/blog/' + r.slug + '/"><b>' + esc(r.title) + '</b><span>' + esc(r.date || '') + '</span></a></li>';
       }).join('') + '</ul></section>\n' : '') +
       '<a class="back" href="/blog/">→ كل المقالات</a>\n' +
@@ -553,6 +564,10 @@
       return '<li><a class="hub-guide" href="/blog/' + esc(a.slug) + '/"><h3>' + esc(a.title) + '</h3><p>' + esc(a.description || '') + '</p><span aria-hidden="true">اقرأ الدليل ←</span></a></li>';
     }).join('\n') || '<li>لا توجد مقالات منشورة في تصنيف سلة حاليًا.</li>';
     var out = existing.slice(0, i + start.length) + '\n' + list + '\n' + existing.slice(j);
+    out = out.replace(/(<h3 data-salla-topic="([a-z0-9-]+)">)([\s\S]*?)(<\/h3>)/g, function (_, open, slug, inner, close) {
+      var label = inner.replace(/^<a href="[^"]*">([\s\S]*?)<\/a>$/, '$1');
+      return open + (pub.some(function (r) { return r.slug === slug; }) ? '<a href="/blog/' + esc(slug) + '/">' + label + '</a>' : label) + close;
+    });
     return out.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, function (_, open, text, close) {
       var schema = JSON.parse(text);
       schema['@graph'].filter(function (n) { return n['@type'] === 'ItemList'; })[0].itemListElement = pub.map(function (a, position) {
@@ -719,6 +734,9 @@
       coverW: S.editing.coverW || 0,
       coverH: S.editing.coverH || 0,
       coverJpg: S.editing.coverJpg || '',
+      howTo: S.editing.howTo || null,
+      summary: S.editing.summary || '',
+      cta: S.editing.cta || '',
       _coverDataUrl: S.editing._coverDataUrl || '',
       _coverBlob: S.editing._coverBlob || null,
       _coverExt: S.editing._coverExt || ''
@@ -910,11 +928,24 @@
         existing = sm ? sm.content : null;
         var rec = {
           title: a.title, seoTitle: a.seoTitle, slug: a.slug, description: a.description,
-          keyword: a.keyword, body: a.body, date: a.date, status: 'published', category: a.category,
+          keyword: a.keyword, keywords: a.keywords, body: a.body, date: a.date, status: 'published', category: a.category,
+          faq: a.faq, summary: a.summary, cta: a.cta,
           cover: coverPath, coverAlt: a.coverAlt || '',
           coverW: a.coverW || 0, coverH: a.coverH || 0,
           updated: new Date().toISOString()
         };
+        if (a.howTo) {
+          var lines = String(a.body || '').split(/\r?\n/), i = lines.indexOf('## ' + a.howTo.name);
+          var steps = [];
+          if (i >= 0) {
+            for (var k = i + 1; k < lines.length && !/^## /.test(lines[k]); k++) {
+              var step = lines[k].trim().match(/^\d+[.)]\s+(.+)$/);
+              if (step) steps.push(step[1]);
+            }
+          }
+          if (steps.length) rec.howTo = { name: a.howTo.name, steps: steps };
+        }
+        if (a.coverJpg && !a._coverBlob) rec.coverJpg = a.coverJpg;
         if (a._coverBlob) { rec.coverW = a.coverW || 1600; rec.coverH = a.coverH || 900; }
         var all = allArticles().filter(function (x) { return x.slug !== a.slug && x.slug !== oldSlug; });
         all.push(rec);
@@ -1141,7 +1172,7 @@
   }
 
   /* internal hooks: used to render pages outside the editor (build checks) */
-  window.MSEO = { sallaHubHtml: sallaHubHtml, articleHtml: articleHtml, blogIndexHtml: blogIndexHtml, sitemapXml: sitemapXml, assets: assets, renderBody: renderBody, effectiveTitle: effectiveTitle };
+  window.MSEO = { pageShell: pageShell, sallaHubHtml: sallaHubHtml, articleHtml: articleHtml, blogIndexHtml: blogIndexHtml, sitemapXml: sitemapXml, assets: assets, renderBody: renderBody, effectiveTitle: effectiveTitle };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
