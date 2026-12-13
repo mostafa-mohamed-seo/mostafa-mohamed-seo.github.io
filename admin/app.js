@@ -261,6 +261,30 @@
   }
 
   var ARTICLE_CSS = [
+    '.blog-filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}',
+    '.blog-filters a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:6px 16px;border-radius:100px;border:1px solid var(--line);background:var(--s1);color:var(--tx);font-size:14.5px;font-weight:700;line-height:1.3;white-space:nowrap}',
+    '.blog-filters a:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}',
+    '.blog-filters a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:var(--acc-d)}',
+    '.blog-filters a[aria-current=page]:hover{color:var(--acc-d)}',
+    '.blog-hub{margin:10px 0 0;color:var(--mut);font-size:14px}',
+    '.blog-hub a{color:var(--acc);font-weight:700}',
+    'section.blog-library{padding:0;margin-block-start:26px}',
+    '.blog-library h2{font-size:clamp(22px,3vw,29px);margin-block-end:16px}',
+    '.blog-grid{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}',
+    '.blog-item{min-width:0;display:flex}',
+    '.blog-card{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--s1);transition:border-color .2s}',
+    '.blog-card:hover,.blog-card:focus-visible{border-color:var(--acc);text-decoration:none}',
+    '.blog-cover{width:100%;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden;background:#121c30;border-block-end:1px solid var(--line)}',
+    '.blog-cover img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}',
+    '.blog-card-body{min-width:0;flex:1;display:flex;flex-direction:column;gap:8px;padding:16px 18px}',
+    '.blog-card h3{margin:0;font-size:clamp(17px,1.55vw,20px);line-height:1.55;overflow-wrap:break-word}',
+    '.blog-card p{color:var(--mut);font-size:14px;line-height:1.8;margin:0 0 5px}',
+    '.blog-card-more{margin-block-start:auto;color:var(--acc);font-size:14px;font-weight:700}',
+    '@media(max-width:1100px){.blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}',
+    '@media(max-width:639px){.blog-grid{grid-template-columns:1fr;gap:16px}.blog-card-body{padding:15px 16px}}',
+    '.art-cat{margin:22px 0 0;color:var(--mut);font-size:14.5px}',
+    '.art-cat a{color:var(--acc);font-weight:700}',
+    '@media(max-width:639px){.blog-filters{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:7px;margin:14px 0 22px;padding-bottom:2px}.blog-filters::-webkit-scrollbar{display:none}.blog-filters a{flex:0 0 auto;min-height:38px;padding:5px 13px;font-size:13.5px}}',
     '.art{padding:clamp(26px,4.5vw,52px) 0}',
     '.crumbs{font-size:14px;color:var(--mut);margin-bottom:18px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}',
     '.crumbs a{color:var(--mut)}.crumbs a:hover{color:var(--acc)}',
@@ -466,6 +490,7 @@
       '<div class="cta">' + waBtn +
       '<a class="btn btn-o" href="/">شاهد باقي الأعمال</a></div>\n</div>\n') +
       (cluster ? '<p class="cluster-service"><a href="/seo-services/">خدمات سيو للمتاجر الإلكترونية ومواقع الخدمات</a></p>\n' : '') +
+      catLine(a) +
       (rel.length ? '<section class="rel"><h2>مقالات ذات صلة</h2><ul>' + rel.map(function (r) {
         return '<li><a href="/blog/' + r.slug + '/"><b>' + esc(r.title) + '</b><span>' + esc(r.date || '') + '</span></a></li>';
       }).join('') + '</ul></section>\n' : '') +
@@ -487,6 +512,106 @@
     }, A);
   }
 
+  var BLOG_CATS = [
+    { slug: 'salla', name: 'سلة', nameEn: 'Salla',
+      title: 'مقالات سلة | مصطفى محمد',
+      description: 'مقالات عملية عن إدارة متجر سلة: بوالص الشحن، شركات الشحن، الفروع والمستودعات، وتفعيل طرق الدفع.',
+      h1: 'مقالات سلة',
+      lede: 'شرح عملي لإعدادات سلة التي توقف عمل المتجر فعليًا: الشحن، المخزون، والدفع.' },
+    { slug: 'ecommerce-seo', name: 'سيو المتاجر', nameEn: 'E-commerce SEO',
+      title: 'مقالات سيو المتاجر | مصطفى محمد',
+      description: 'مقالات عن سيو المتاجر الإلكترونية: ظهور المتجر في جوجل، السيو التقني، والمحتوى الذي يجيب على أسئلة المشترين.',
+      h1: 'مقالات سيو المتاجر',
+      lede: 'ما يجعل المتجر يظهر في جوجل ويبيع: الأساسيات التقنية، بنية الصفحات، والمحتوى.' }
+  ];
+
+  function catBySlug(slug) {
+    for (var i = 0; i < BLOG_CATS.length; i++) if (BLOG_CATS[i].slug === slug) return BLOG_CATS[i];
+    return null;
+  }
+  function articleCats(a) {
+    var list = (Array.isArray(a.categories) && a.categories.length) ? a.categories : (a.category ? [a.category] : []);
+    return BLOG_CATS.filter(function (c) { return list.indexOf(c.slug) >= 0; })
+      .map(function (c) { return c.slug; });
+  }
+  function chipsHtml(active) {
+    return '<nav class="blog-filters" aria-label="تصنيفات المقالات">' +
+      '<a href="/blog/"' + (active ? '' : ' aria-current="page"') + '>كل المقالات</a>' +
+      BLOG_CATS.map(function (c) {
+        return '<a href="/blog/category/' + c.slug + '/"' + (active === c.slug ? ' aria-current="page"' : '') + '>' + esc(c.name) + '</a>';
+      }).join('') + '</nav>';
+  }
+  function blogGrid(pub) {
+    return '<ul class="blog-grid" role="list">' + pub.map(function (a) {
+      return '<li class="blog-item"><a class="blog-card" href="/blog/' + esc(a.slug) + '/">' +
+        (a.cover ? '<div class="blog-cover"><img src="' + esc(a.cover) + '" alt="' + esc(a.coverAlt || '') + '" width="' + (a.coverW || 1600) + '" height="' + (a.coverH || 900) + '" loading="lazy" decoding="async"></div>' : '') +
+        '<div class="blog-card-body"><h3>' + esc(a.title) + '</h3><p>' + esc(a.description || '') + '</p><span class="blog-card-more" aria-hidden="true">اقرأ المقال ←</span></div></a></li>';
+    }).join('') + '</ul>';
+  }
+  function catLine(a) {
+    var cats = articleCats(a);
+    if (!cats.length) return '';
+    return '<p class="art-cat"><span>التصنيف:</span> ' + cats.map(function (slug) {
+      var c = catBySlug(slug);
+      return '<a href="/blog/category/' + c.slug + '/">' + esc(c.name) + '</a>';
+    }).join(' · ') + '</p>\n';
+  }
+  function categoryHtml(cat, all, A) {
+    var pub = all.filter(function (x) { return x.status === 'published' && articleCats(x).indexOf(cat.slug) >= 0; })
+      .sort(function (x, y) { return String(y.date || '').localeCompare(String(x.date || '')); });
+    var url = SITE + '/blog/category/' + cat.slug + '/';
+    var main =
+      '<section class="art"><div class="wrap">\n' +
+      '<nav class="crumbs" aria-label="مسار التنقل"><a href="/">الرئيسية</a><span>/</span><a href="/blog/">المقالات</a><span>/</span><span>' + esc(cat.name) + '</span></nav>\n' +
+      '<header class="art-head">\n<h1>' + esc(cat.h1) + '</h1>\n<p class="lede">' + esc(cat.lede) + '</p>\n</header>\n' +
+      chipsHtml(cat.slug) + '\n' +
+      (cat.slug === 'salla' ? '<p class="blog-hub">لدليل سلة الكامل صفحة مستقلة: <a href="/salla/">صفحة سلة</a>.</p>\n' : '') +
+      (pub.length
+        ? '<section class="blog-library" aria-label="' + esc(cat.h1) + '">' + blogGrid(pub) + '</section>\n'
+        : '<p class="lede" style="margin-top:26px">لا توجد مقالات في هذا التصنيف بعد.</p>\n') +
+      '<a class="back" href="/blog/">→ كل المقالات</a>\n' +
+      '</div></section>';
+    return pageShell({
+      title: cat.title,
+      description: cat.description,
+      url: url,
+      ld: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [{
+          '@type': 'CollectionPage',
+          '@id': url + '#page',
+          'url': url,
+          'name': cat.title,
+          'description': cat.description,
+          'inLanguage': 'ar',
+          'isPartOf': { '@id': SITE + '/#website' },
+          'mainEntity': { '@id': url + '#blog' },
+          'breadcrumb': { '@id': url + '#breadcrumbs' }
+        }, {
+          '@type': 'Blog',
+          '@id': url + '#blog',
+          'url': url,
+          'name': cat.h1,
+          'description': cat.description,
+          'inLanguage': 'ar',
+          'isPartOf': { '@id': SITE + '/#website' },
+          'blogPost': pub.map(function (a) {
+            return { '@type': 'BlogPosting', 'headline': a.title, 'url': SITE + '/blog/' + a.slug + '/', 'datePublished': a.date || '' };
+          })
+        }, {
+          '@type': 'BreadcrumbList',
+          '@id': url + '#breadcrumbs',
+          'itemListElement': [
+            { '@type': 'ListItem', 'position': 1, 'name': 'الرئيسية', 'item': SITE + '/' },
+            { '@type': 'ListItem', 'position': 2, 'name': 'المقالات', 'item': SITE + '/blog/' },
+            { '@type': 'ListItem', 'position': 3, 'name': cat.name, 'item': url }
+          ]
+        }]
+      }),
+      main: main
+    }, A);
+  }
+
   function blogIndexHtml(all, A) {
     var pub = all.filter(function (x) { return x.status === 'published'; })
       .sort(function (x, y) { return String(y.date || '').localeCompare(String(x.date || '')); });
@@ -495,7 +620,8 @@
       '<nav class="crumbs" aria-label="مسار التنقل"><a href="/">الرئيسية</a><span>/</span><span>المقالات</span></nav>\n' +
       '<header class="art-head">\n<h1>مقالات عن SEO للمتاجر والمواقع</h1>\n' +
       '<p class="lede">شرح عملي من الشغل الفعلي: سيو المتاجر، السيو التقني، المحتوى، والقياس.</p>\n' +
-      '</header>\n<nav class="article-categories" aria-label="تصنيفات المقالات / Article categories"><h2>تصنيفات المقالات <span lang="en" dir="ltr">Article categories</span></h2><ul><li><a class="btn btn-o" href="/salla/"><span class="category-mark"><img src="/img/brands/salla-icon.png" width="20" height="20" alt="" decoding="async"></span><span>سلة</span><span lang="en" dir="ltr">Salla</span></a></li></ul></nav>\n' +
+      '</header>\n' + chipsHtml('') + '\n' +
+      '<p class="blog-hub">لدليل سلة الكامل صفحة مستقلة: <a href="/salla/">صفحة سلة</a>.</p>\n' +
       (pub.length
         ? '<section class="blog-library" aria-labelledby="blog-list-heading"><h2 id="blog-list-heading">كل المقالات</h2><ul class="blog-grid" role="list">' + pub.map(function (a) {
             return '<li class="blog-item"><a class="blog-card" href="/blog/' + esc(a.slug) + '/">' +
@@ -611,6 +737,11 @@
     if (head && !/\n$/.test(head)) head += '\n';
     var lastmod = pub.length ? pub[0].date : todayISO();
     var lines = ['<url><loc>' + SITE + '/blog/</loc><lastmod>' + lastmod + '</lastmod></url>'];
+    BLOG_CATS.forEach(function (c) {
+      var items = pub.filter(function (a) { return articleCats(a).indexOf(c.slug) >= 0; });
+      var lm = items.length ? (items[0].date || lastmod) : lastmod;
+      lines.push('<url><loc>' + SITE + '/blog/category/' + c.slug + '/</loc><lastmod>' + lm + '</lastmod></url>');
+    });
     pub.forEach(function (a) {
       lines.push('<url><loc>' + SITE + '/blog/' + a.slug + '/</loc><lastmod>' + (a.date || todayISO()) + '</lastmod></url>');
     });
@@ -722,7 +853,8 @@
       seoTitle: $('#f-seo-title').value.trim(),
       slug: $('#f-slug').value.trim().toLowerCase(),
       description: $('#f-desc').value.trim(),
-      category: $('#f-category').value === 'salla' ? 'salla' : '',
+      category: $('#f-category').value || '',
+      categories: ($('#f-category').value ? [$('#f-category').value] : []),
       keyword: $('#f-keyword').value.trim(),
       keywords: $('#f-keywords').value.split(/[،,\n]/).map(function (x) { return x.trim(); }).filter(Boolean),
       body: $('#f-body').value,
@@ -928,7 +1060,7 @@
         existing = sm ? sm.content : null;
         var rec = {
           title: a.title, seoTitle: a.seoTitle, slug: a.slug, description: a.description,
-          keyword: a.keyword, keywords: a.keywords, body: a.body, date: a.date, status: 'published', category: a.category,
+          keyword: a.keyword, keywords: a.keywords, body: a.body, date: a.date, status: 'published', category: a.category, categories: a.categories,
           faq: a.faq, summary: a.summary, cta: a.cta,
           cover: coverPath, coverAlt: a.coverAlt || '',
           coverW: a.coverW || 0, coverH: a.coverH || 0,
@@ -1172,7 +1304,7 @@
   }
 
   /* internal hooks: used to render pages outside the editor (build checks) */
-  window.MSEO = { pageShell: pageShell, sallaHubHtml: sallaHubHtml, articleHtml: articleHtml, blogIndexHtml: blogIndexHtml, sitemapXml: sitemapXml, assets: assets, renderBody: renderBody, effectiveTitle: effectiveTitle };
+  window.MSEO = { pageShell: pageShell, sallaHubHtml: sallaHubHtml, articleHtml: articleHtml, blogIndexHtml: blogIndexHtml, categoryHtml: categoryHtml, BLOG_CATS: BLOG_CATS, articleCats: articleCats, sitemapXml: sitemapXml, assets: assets, renderBody: renderBody, effectiveTitle: effectiveTitle };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

@@ -206,6 +206,30 @@ header.top.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.4)}
  .rv.in.card,.rv.in.steps,.rv.in.job{transition:opacity .6s ease,transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 }
 
+.blog-filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.blog-filters a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:6px 16px;border-radius:100px;border:1px solid var(--line);background:var(--s1);color:var(--tx);font-size:14.5px;font-weight:700;line-height:1.3;white-space:nowrap}
+.blog-filters a:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}
+.blog-filters a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:var(--acc-d)}
+.blog-filters a[aria-current=page]:hover{color:var(--acc-d)}
+.blog-hub{margin:10px 0 0;color:var(--mut);font-size:14px}
+.blog-hub a{color:var(--acc);font-weight:700}
+section.blog-library{padding:0;margin-block-start:26px}
+.blog-library h2{font-size:clamp(22px,3vw,29px);margin-block-end:16px}
+.blog-grid{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.blog-item{min-width:0;display:flex}
+.blog-card{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--s1);transition:border-color .2s}
+.blog-card:hover,.blog-card:focus-visible{border-color:var(--acc);text-decoration:none}
+.blog-cover{width:100%;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden;background:#121c30;border-block-end:1px solid var(--line)}
+.blog-cover img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}
+.blog-card-body{min-width:0;flex:1;display:flex;flex-direction:column;gap:8px;padding:16px 18px}
+.blog-card h3{margin:0;font-size:clamp(17px,1.55vw,20px);line-height:1.55;overflow-wrap:break-word}
+.blog-card p{color:var(--mut);font-size:14px;line-height:1.8;margin:0 0 5px}
+.blog-card-more{margin-block-start:auto;color:var(--acc);font-size:14px;font-weight:700}
+@media(max-width:1100px){.blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:639px){.blog-grid{grid-template-columns:1fr;gap:16px}.blog-card-body{padding:15px 16px}}
+.art-cat{margin:22px 0 0;color:var(--mut);font-size:14.5px}
+.art-cat a{color:var(--acc);font-weight:700}
+@media(max-width:639px){.blog-filters{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:7px;margin:14px 0 22px;padding-bottom:2px}.blog-filters::-webkit-scrollbar{display:none}.blog-filters a{flex:0 0 auto;min-height:38px;padding:5px 13px;font-size:13.5px}}
 .art{padding:clamp(26px,4.5vw,52px) 0}
 .crumbs{font-size:14px;color:var(--mut);margin-bottom:18px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .crumbs a{color:var(--mut)}.crumbs a:hover{color:var(--acc)}
@@ -304,6 +328,7 @@ header.top.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.4)}
 <p>أرسل تفاصيل المشروع، وأعود إليك بفحص سريع وخطة واضحة.</p>
 <div class="cta"><a class="btn btn-p btn-wa" href="https://wa.me/201274190355?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B1%D8%A3%D9%8A%D8%AA%20%D9%85%D9%82%D8%A7%D9%84%20%D8%AA%D9%88%D8%AB%D9%8A%D9%82%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%B3%D9%84%D8%A9%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A7%D9%84%D9%85%D8%B2%D9%8A%D8%AF" target="_blank" rel="noopener" aria-label="تواصل معنا الآن على واتساب بخصوص توثيق متجر سلة">تواصل معنا الآن</a><a class="btn btn-o" href="/">شاهد باقي الأعمال</a></div>
 </div>
+<p class="art-cat"><span>التصنيف:</span> <a href="/blog/category/salla/">سلة</a></p>
 <section class="rel"><h2>مقالات ذات صلة</h2><ul><li><a href="/blog/salla-shipping-labels/"><b>بوليصة الشحن للمتاجر: معناها وتكلفتها وطريقة إصدارها في سلة</b><span>2026-12-13</span></a></li><li><a href="/blog/salla-shipping-companies/"><b>شركات الشحن للمتاجر: كيف تختار الأنسب وتضبطها في سلة؟</b><span>2026-12-13</span></a></li><li><a href="/blog/salla-branches-warehouses/"><b>المستودعات في المتاجر الإلكترونية: دورها وتجهيز الطلبات في سلة</b><span>2026-12-13</span></a></li></ul></section>
 <a class="back" href="/blog/">→ كل المقالات</a>
 </div></article>
