@@ -223,7 +223,8 @@ header.top.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.4)}
  .rv.in{opacity:1;transform:none}
  .rv.in.card,.rv.in.steps,.rv.in.job{transition:opacity .6s ease,transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 }
-.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 8px;padding:0;list-style:none}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 8px;padding:0;list-style:none}
+.m-grp{color:var(--tx);font-size:16px;font-weight:700;margin:26px 0 0}
 .metrics li{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:2px}
 .metrics .m-k{color:var(--mut);font-size:13.5px;font-weight:600}
 .metrics .m-v{color:var(--tx);font-size:clamp(22px,2.2vw,28px);font-weight:800;line-height:1.2}
@@ -270,14 +271,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section id="results" class="alt"><div class="wrap">
 <div class="head"><span class="eyebrow">Results</span><h2>Proof from Search Console and GA4</h2><p>Screenshots from Google Search Console and GA4 for projects I worked on, with 28-day, 3-month and 6-month comparisons. Tap any image to enlarge it.</p></div>
-<ul class="metrics" aria-label="Selected figures from Search Console reports">
+<h3 class="m-grp">Project 1</h3>
+<ul class="metrics" aria-label="Figures for project 1 from Search Console reports">
 <li><span class="m-k">Last 6 months</span><span class="m-v">18.6K</span><span class="m-u">clicks</span><span class="m-s">2.91M impressions · 0.6% CTR · avg position 6.9</span></li>
 <li><span class="m-k">Last 3 months</span><span class="m-v">11.7K</span><span class="m-u">clicks</span><span class="m-s">1.82M impressions · 0.6% CTR · avg position 6.6</span></li>
+</ul>
+<h3 class="m-grp">Project 2</h3>
+<ul class="metrics" aria-label="Figures for project 2 from Search Console reports">
+<li><span class="m-k">Last 3 months</span><span class="m-v">1.47K</span><span class="m-u">clicks</span><span class="m-s">56K impressions · 2.6% CTR · avg position 6.5</span></li>
 <li><span class="m-k">Last 28 days</span><span class="m-v">375</span><span class="m-u">clicks</span><span class="m-s">33.2K impressions · 1.1% CTR · avg position 6.7</span></li>
 <li><span class="m-k">Last 7 days</span><span class="m-v">128</span><span class="m-u">clicks</span><span class="m-s">9.39K impressions · 1.4% CTR · avg position 6.6</span></li>
-<li><span class="m-k">Last 3 days</span><span class="m-v">1,470</span><span class="m-u">clicks</span><span class="m-s">56K impressions · 2.6% CTR · avg position 6.5</span></li>
 </ul>
-<p class="m-note">Figures come from separate reports over different time ranges and are not comparable to one another.</p>
+<p class="m-note">Each period covers a different length of time, so the figures are not comparable with one another.</p>
 <div class="tabs" role="group" aria-label="Filter screenshots">
 <button class="tab" type="button" data-g="all" aria-pressed="true">All</button>
 <button class="tab" type="button" data-g="d28" aria-pressed="false">Last 28 days</button>
