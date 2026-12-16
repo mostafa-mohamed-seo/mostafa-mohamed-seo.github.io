@@ -92,7 +92,7 @@ section.alt{background:linear-gradient(180deg,var(--s1),transparent 100%);border
 .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
 .tab{font:inherit;font-size:15px;background:var(--s1);color:var(--tx);border:1px solid var(--line);padding:6px 18px;border-radius:99px;cursor:pointer;min-height:40px}
 .tab[aria-pressed=true]{background:var(--acc);color:var(--acc-d);border-color:var(--acc);font-weight:700}
-.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;list-style:none}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:16px;list-style:none}
 .shot[hidden]{display:none}
 .shot a{display:block;background:var(--s1);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .shot a:hover{border-color:var(--acc)}
@@ -115,7 +115,7 @@ section.alt{background:linear-gradient(180deg,var(--s1),transparent 100%);border
 .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .trust .card h3{color:var(--acc)}
 .head.center{text-align:center;margin-inline:auto}
-.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
 .quote{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:clamp(26px,3.5vw,40px);text-align:center;margin:0}
 .quote .qm{display:block;font-size:64px;line-height:.6;color:var(--acc);font-weight:800;font-family:serif;margin-bottom:18px}
 .quote blockquote{margin:0}
@@ -164,7 +164,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
  header.top nav a{padding:14px 12px;font-size:17px;min-height:48px;display:flex;align-items:center}
  .nav-wa{display:block}
  .nav-wa a{background:var(--acc);color:var(--acc-d)!important;font-weight:700;justify-content:center;margin-top:8px}
- .top-r .btn-sm{display:none}
+ .top-r .btn-sm{display:inline-flex;min-height:40px;padding:0 14px;font-size:15px}.top-r .lang{font-size:15px}@media(max-width:480px){.top-r .lang{font-size:0;padding:0 2px}.top-r .lang::after{content:"EN";font-size:14px}}@media(max-width:359px){.top-r .lang{display:none}.brand{font-size:16px}}
 }
 
 html{scroll-behavior:smooth;--s:1}
@@ -296,6 +296,11 @@ section.blog-library{padding:0;margin-block-start:26px}
 <nav class="blog-filters" aria-label="تصنيفات المقالات"><a href="/blog/">كل المقالات</a><a href="/blog/category/salla/" aria-current="page">سلة</a><a href="/blog/category/ecommerce-seo/">سيو المتاجر</a></nav>
 <p class="blog-hub">لدليل سلة الكامل صفحة مستقلة: <a href="/salla/">صفحة سلة</a>.</p>
 <section class="blog-library" aria-label="مقالات سلة"><ul class="blog-grid" role="list"><li class="blog-item"><a class="blog-card" href="/blog/salla-cash-on-delivery/"><div class="blog-cover"><img src="/img/articles/salla-cash-on-delivery-editorial.webp" alt="رسم توضيحي للدفع عند الاستلام يبيّن طردًا وورقة نقدية عند التسليم" width="1200" height="440" loading="lazy" decoding="async"></div><div class="blog-card-body"><h3>الدفع عند الاستلام في سلة: التفعيل والشروط ومتابعة التحصيل</h3><p>دليل تفعيل الدفع عند الاستلام في سلة: الحد الأدنى والأقصى لقيمة الطلب، والمنتجات المستثناة، وتفعيل الخدمة لكل شركة شحن، ومتابعة المبالغ المحصّلة.</p><span class="blog-card-more" aria-hidden="true">اقرأ المقال ←</span></div></a></li><li class="blog-item"><a class="blog-card" href="/blog/salla-shipping-labels/"><div class="blog-cover"><img src="/img/articles/salla-shipping-labels-editorial.webp" alt="رسم توضيحي لبوليصة الشحن يبيّن ملصق الطرد وموضع رمز التتبع" width="1200" height="440" loading="lazy" decoding="async"></div><div class="blog-card-body"><h3>بوليصة الشحن للمتاجر: معناها وتكلفتها وطريقة إصدارها في سلة</h3><p>ما هي بوليصة الشحن وما الفرق بينها وبين رسوم التوصيل؟ تعرّف على طريقة احتساب تكلفتها وإصدارها في سلة وفحص التتبع عند تأخر الشحنة.</p><span class="blog-card-more" aria-hidden="true">اقرأ المقال ←</span></div></a></li><li class="blog-item"><a class="blog-card" href="/blog/salla-shipping-companies/"><div class="blog-cover"><img src="/img/articles/salla-shipping-companies-editorial.webp" alt="رسم توضيحي لشركات الشحن يربط نقطة إرسال بخيارين للتوصيل" width="1200" height="440" loading="lazy" decoding="async"></div><div class="blog-card-body"><h3>شركات الشحن للمتاجر: كيف تختار الأنسب وتضبطها في سلة؟</h3><p>قارن شركات الشحن بحسب تغطية المدن والرسوم والخدمات مثل الدفع عند الاستلام، ثم اضبط ظهور كل شركة حسب الفرع والمدينة في متجرك على سلة.</p><span class="blog-card-more" aria-hidden="true">اقرأ المقال ←</span></div></a></li><li class="blog-item"><a class="blog-card" href="/blog/salla-branches-warehouses/"><div class="blog-cover"><img src="/img/articles/salla-branches-warehouses-editorial.webp" alt="رسم توضيحي لدور المستودعات يبيّن رفوف المخزون ومكان تجهيز الطرود" width="1200" height="440" loading="lazy" decoding="async"></div><div class="blog-card-body"><h3>المستودعات في المتاجر الإلكترونية: دورها وتجهيز الطلبات في سلة</h3><p>تعرّف على دور المستودعات في تخزين المنتجات وتجهيز الطلبات، وكيف تضبط مواقعها والمخزون ومدة التجهيز وتتحقق من موقع شحن الطلب في سلة.</p><span class="blog-card-more" aria-hidden="true">اقرأ المقال ←</span></div></a></li><li class="blog-item"><a class="blog-card" href="/blog/salla-payment-methods-activation/"><div class="blog-cover"><img src="/img/articles/salla-payment-methods-activation-editorial.webp" alt="رسم توضيحي لتوثيق متجر سلة يبيّن وثيقة سجل تجاري وبطاقة دفع عليها علامة اعتماد" width="1200" height="440" loading="lazy" decoding="async"></div><div class="blog-card-body"><h3>توثيق متجر سلة: وثيقة العمل الحر أو سجل تجاري لمتجر إلكتروني، وكيف تفعّل طرق الدفع</h3><p>توثيق متجر سلة خطوة بخطوة: وثيقة العمل الحر أو سجل تجاري لمتجر إلكتروني، وما تحتاجه لتفعيل طرق الدفع وبواباتها، والاسم الذي يظهر للعميل.</p><span class="blog-card-more" aria-hidden="true">اقرأ المقال ←</span></div></a></li><li class="blog-item"><a class="blog-card" href="/blog/salla-seo-guide/"><div class="blog-cover"><img src="/img/articles/salla-seo-guide-cover.webp" alt="غلاف المقال: تحسين متجر سلة لمحركات البحث، دليل عملي خطوة بخطوة" width="1600" height="840" loading="lazy" decoding="async"></div><div class="blog-card-body"><h3>تحسين متجر سلة لمحركات البحث: دليل عملي خطوة بخطوة</h3><p>تحسين متجر سلة من لوحة التحكم نفسها: العنوان والوصف والرابط لكل منتج وتصنيف، وملف robots، وخريطة الموقع، وما لا تفعله سلة بدلًا عنك.</p><span class="blog-card-more" aria-hidden="true">اقرأ المقال ←</span></div></a></li></ul></section>
+<div class="art-cta">
+<h2>متجرك على سلة ولا يظهر في جوجل؟</h2>
+<p>أرسل رابط المتجر أو الموقع، وأرد عليك بأقرب نقطة تبدأ منها.</p>
+<div class="cta"><a class="btn btn-p btn-wa" href="https://wa.me/201274190355?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%B9%D9%84%D9%89%20%D8%B3%D9%84%D8%A9%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%81%D9%8A%20%D8%B8%D9%87%D9%88%D8%B1%D9%87%20%D9%81%D9%8A%20%D8%AC%D9%88%D8%AC%D9%84" target="_blank" rel="noopener" aria-label="تواصل معنا الآن على واتساب">تواصل معنا الآن</a><a class="btn btn-o" href="/seo-services/">خدمات سيو للمتاجر والمواقع</a></div>
+</div>
 <a class="back" href="/blog/">→ كل المقالات</a>
 </div></section>
 </main>

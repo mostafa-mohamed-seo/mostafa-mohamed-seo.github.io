@@ -92,7 +92,7 @@ section.alt{background:linear-gradient(180deg,var(--s1),transparent 100%);border
 .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
 .tab{font:inherit;font-size:15px;background:var(--s1);color:var(--tx);border:1px solid var(--line);padding:6px 18px;border-radius:99px;cursor:pointer;min-height:40px}
 .tab[aria-pressed=true]{background:var(--acc);color:var(--acc-d);border-color:var(--acc);font-weight:700}
-.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;list-style:none}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:16px;list-style:none}
 .shot[hidden]{display:none}
 .shot a{display:block;background:var(--s1);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .shot a:hover{border-color:var(--acc)}
@@ -115,7 +115,7 @@ section.alt{background:linear-gradient(180deg,var(--s1),transparent 100%);border
 .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .trust .card h3{color:var(--acc)}
 .head.center{text-align:center;margin-inline:auto}
-.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
 .quote{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:clamp(26px,3.5vw,40px);text-align:center;margin:0}
 .quote .qm{display:block;font-size:64px;line-height:.6;color:var(--acc);font-weight:800;font-family:serif;margin-bottom:18px}
 .quote blockquote{margin:0}
@@ -164,7 +164,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
  header.top nav a{padding:14px 12px;font-size:17px;min-height:48px;display:flex;align-items:center}
  .nav-wa{display:block}
  .nav-wa a{background:var(--acc);color:var(--acc-d)!important;font-weight:700;justify-content:center;margin-top:8px}
- .top-r .btn-sm{display:none}
+ .top-r .btn-sm{display:inline-flex;min-height:40px;padding:0 14px;font-size:15px}.top-r .lang{font-size:15px}@media(max-width:480px){.top-r .lang{font-size:0;padding:0 2px}.top-r .lang::after{content:"EN";font-size:14px}}@media(max-width:359px){.top-r .lang{display:none}.brand{font-size:16px}}
 }
 
 html{scroll-behavior:smooth;--s:1}
@@ -312,7 +312,11 @@ section.blog-library{padding:0;margin-block-start:26px}
 <section class="art-faq" id="faq"><h2>أسئلة شائعة</h2><details><summary>هل يجب إدخال خط العرض والطول يدويًا لإضافة فرع؟</summary><p>لا يلزم ذلك إذا حددت الموقع من الخريطة. ثبّت الدبوس في الموضع الصحيح واستخدم خيارات العنوان التي تظهر في حسابك وسوقك.</p></details><details><summary>متى يبدأ وقت تجهيز الطلب في الفرع؟</summary><p>يبدأ بعد تغيير حالة الطلب إلى «قيد التنفيذ»، وفق توثيق سلة لإعداد الفرع. مدة التجهيز ليست مدة الشحن للعميل.</p></details><details><summary>هل الفرع الافتراضي هو الذي يجهّز كل طلب؟</summary><p>لا. تحقّق من موقع الشحن في الطلب؛ توجيه الطلبات قد يتأثر بتحديد المستودع حسب المدينة أو بإعدادات نطاقات التغطية.</p></details><details><summary>هل يمكن اختيار فرع آخر للشحن؟</summary><p>نعم، عندما يظهر خيار التعديل في قسم الشحن داخل الطلب. تأكد من توفر الكمية في الفرع البديل قبل التعديل.</p></details><details><summary>ما الفرق بين المستودع وموقع تجهيز الطلب؟</summary><p>المستودع موقع لحفظ المخزون ويمكن تجهيز الطلبات منه. أما موقع تجهيز الطلب فهو الفرع أو المستودع الذي يتولى طلبًا بعينه؛ تحقّق منه في قسم الشحن داخل الطلب على سلة.</p></details></section>
 <section class="art-body art-cta cluster-summary"><h2>خلاصة عملية</h2><p>اضبط الموقع والمدة وساعات العمل، ثم طابق كميات المنتج مع الفرع المسجّل في طلب فعلي. صحّح سبب الإسناد قبل تغيير الإعداد الافتراضي.</p>
 <p>إذا أردت مساعدة في تحديد موضع الخلل، يمكنك <a href="/#contact" rel="noopener">التواصل معي</a> بوصف الإعداد الذي تستخدمه، من دون إرسال بيانات العميل.</p></section>
-<p class="cluster-service"><a href="/seo-services/">خدمات سيو للمتاجر الإلكترونية ومواقع الخدمات</a></p>
+<div class="art-cta">
+<h2>هل لديك متجر أو موقع يحتاج إلى سيو؟</h2>
+<p>أرسل تفاصيل المشروع، وأعود إليك بفحص سريع وخطة واضحة.</p>
+<div class="cta"><a class="btn btn-p btn-wa" href="https://wa.me/201274190355?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B1%D8%A3%D9%8A%D8%AA%20%D9%85%D9%82%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%88%D8%AF%D8%B9%D8%A7%D8%AA%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AC%D8%B1%20%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%81%D9%8A%20%D9%85%D8%AA%D8%AC%D8%B1%D9%8A" target="_blank" rel="noopener" aria-label="تواصل معنا الآن على واتساب بخصوص المستودعات في المتاجر الإلكترونية">تواصل معنا الآن</a><a class="btn btn-o" href="/seo-services/#stores">خدمات سيو لمتاجر سلة وزد</a></div>
+</div>
 <p class="art-cat"><span>التصنيف:</span> <a href="/blog/category/salla/">سلة</a></p>
 <section class="rel"><h2>مقالات ذات صلة</h2><ul><li><a href="/blog/salla-shipping-labels/"><b>بوليصة الشحن للمتاجر: معناها وتكلفتها وطريقة إصدارها في سلة</b><span>2026-12-13</span></a></li><li><a href="/blog/salla-shipping-companies/"><b>شركات الشحن للمتاجر: كيف تختار الأنسب وتضبطها في سلة؟</b><span>2026-12-13</span></a></li><li><a href="/blog/salla-payment-methods-activation/"><b>توثيق متجر سلة: وثيقة العمل الحر أو سجل تجاري لمتجر إلكتروني، وكيف تفعّل طرق الدفع</b><span>2026-12-13</span></a></li></ul></section>
 <a class="back" href="/blog/">→ كل المقالات</a>

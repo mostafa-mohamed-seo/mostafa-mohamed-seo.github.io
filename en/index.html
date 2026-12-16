@@ -100,7 +100,7 @@ section.alt{background:linear-gradient(180deg,var(--s1),transparent 100%);border
 .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
 .tab{font:inherit;font-size:15px;background:var(--s1);color:var(--tx);border:1px solid var(--line);padding:6px 18px;border-radius:99px;cursor:pointer;min-height:40px}
 .tab[aria-pressed=true]{background:var(--acc);color:var(--acc-d);border-color:var(--acc);font-weight:700}
-.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;list-style:none}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:16px;list-style:none}
 .shot[hidden]{display:none}
 .shot a{display:block;background:var(--s1);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .shot a:hover{border-color:var(--acc)}
@@ -123,7 +123,7 @@ section.alt{background:linear-gradient(180deg,var(--s1),transparent 100%);border
 .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .trust .card h3{color:var(--acc)}
 .head.center{text-align:center;margin-inline:auto}
-.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
 .quote{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:clamp(26px,3.5vw,40px);text-align:center;margin:0}
 .quote .qm{display:block;font-size:64px;line-height:.6;color:var(--acc);font-weight:800;font-family:serif;margin-bottom:18px}
 .quote blockquote{margin:0}
@@ -182,7 +182,7 @@ body{line-height:1.7}
  header.top nav a{padding:14px 12px;font-size:17px;min-height:48px;display:flex;align-items:center}
  .nav-wa{display:block}
  .nav-wa a{background:var(--acc);color:var(--acc-d)!important;font-weight:700;justify-content:center;margin-top:8px}
- .top-r .btn-sm{display:none}
+ .top-r .btn-sm{display:inline-flex;min-height:40px;padding:0 14px;font-size:15px}.top-r .lang{font-size:15px}@media(max-width:480px){.top-r .lang{font-size:0;padding:0 2px}.top-r .lang::after{content:"EN";font-size:14px}}@media(max-width:359px){.top-r .lang{display:none}.brand{font-size:16px}}
 }
 
 html{scroll-behavior:smooth;--s:1}

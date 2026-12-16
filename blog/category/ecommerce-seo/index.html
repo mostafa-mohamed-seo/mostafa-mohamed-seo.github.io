@@ -92,7 +92,7 @@ section.alt{background:linear-gradient(180deg,var(--s1),transparent 100%);border
 .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
 .tab{font:inherit;font-size:15px;background:var(--s1);color:var(--tx);border:1px solid var(--line);padding:6px 18px;border-radius:99px;cursor:pointer;min-height:40px}
 .tab[aria-pressed=true]{background:var(--acc);color:var(--acc-d);border-color:var(--acc);font-weight:700}
-.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;list-style:none}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:16px;list-style:none}
 .shot[hidden]{display:none}
 .shot a{display:block;background:var(--s1);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .shot a:hover{border-color:var(--acc)}
@@ -115,7 +115,7 @@ section.alt{background:linear-gradient(180deg,var(--s1),transparent 100%);border
 .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .trust .card h3{color:var(--acc)}
 .head.center{text-align:center;margin-inline:auto}
-.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
 .quote{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:clamp(26px,3.5vw,40px);text-align:center;margin:0}
 .quote .qm{display:block;font-size:64px;line-height:.6;color:var(--acc);font-weight:800;font-family:serif;margin-bottom:18px}
 .quote blockquote{margin:0}
@@ -164,7 +164,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
  header.top nav a{padding:14px 12px;font-size:17px;min-height:48px;display:flex;align-items:center}
  .nav-wa{display:block}
  .nav-wa a{background:var(--acc);color:var(--acc-d)!important;font-weight:700;justify-content:center;margin-top:8px}
- .top-r .btn-sm{display:none}
+ .top-r .btn-sm{display:inline-flex;min-height:40px;padding:0 14px;font-size:15px}.top-r .lang{font-size:15px}@media(max-width:480px){.top-r .lang{font-size:0;padding:0 2px}.top-r .lang::after{content:"EN";font-size:14px}}@media(max-width:359px){.top-r .lang{display:none}.brand{font-size:16px}}
 }
 
 html{scroll-behavior:smooth;--s:1}
@@ -295,6 +295,11 @@ section.blog-library{padding:0;margin-block-start:26px}
 </header>
 <nav class="blog-filters" aria-label="تصنيفات المقالات"><a href="/blog/">كل المقالات</a><a href="/blog/category/salla/">سلة</a><a href="/blog/category/ecommerce-seo/" aria-current="page">سيو المتاجر</a></nav>
 <section class="blog-library" aria-label="مقالات سيو المتاجر"><ul class="blog-grid" role="list"><li class="blog-item"><a class="blog-card" href="/blog/aeo-geo-search-visibility/"><div class="blog-cover"><img src="/img/articles/aeo-geo-search-visibility-editorial.webp" alt="رسم توضيحي لإجابة ذكاء اصطناعي في البحث مع روابط لصفحات الموقع" width="1200" height="440" loading="lazy" decoding="async"></div><div class="blog-card-body"><h3>AEO وGEO: الظهور في الذكاء الاصطناعي وهل يختلف عن السيو</h3><p>ما معنى AEO وGEO؟ وكيف تعمل ميزات الذكاء الاصطناعي في بحث جوجل؟ شرح من دوكيومنتيشن جوجل نفسها، وما لا تحتاجه، وكيف تقيس الظهور.</p><span class="blog-card-more" aria-hidden="true">اقرأ المقال ←</span></div></a></li><li class="blog-item"><a class="blog-card" href="/blog/ecommerce-seo-expert/"><div class="blog-cover"><img src="/img/articles/ecommerce-seo-expert-cover.webp" alt="غلاف المقال: خبير سيو للمتاجر الإلكترونية، كيف أرفع ظهور متجرك في جوجل" width="1600" height="840" loading="lazy" decoding="async"></div><div class="blog-card-body"><h3>خبير سيو للمتاجر الإلكترونية: كيف أرفع ظهور متجرك في جوجل</h3><p>خبير سيو للمتاجر الإلكترونية: طريقة عملي في رفع ظهور متاجر سلة وزد وشوبيفاي وووردبريس، وما الذي يتغير فعلًا في متجرك في جوجل.</p><span class="blog-card-more" aria-hidden="true">اقرأ المقال ←</span></div></a></li><li class="blog-item"><a class="blog-card" href="/blog/salla-seo-guide/"><div class="blog-cover"><img src="/img/articles/salla-seo-guide-cover.webp" alt="غلاف المقال: تحسين متجر سلة لمحركات البحث، دليل عملي خطوة بخطوة" width="1600" height="840" loading="lazy" decoding="async"></div><div class="blog-card-body"><h3>تحسين متجر سلة لمحركات البحث: دليل عملي خطوة بخطوة</h3><p>تحسين متجر سلة من لوحة التحكم نفسها: العنوان والوصف والرابط لكل منتج وتصنيف، وملف robots، وخريطة الموقع، وما لا تفعله سلة بدلًا عنك.</p><span class="blog-card-more" aria-hidden="true">اقرأ المقال ←</span></div></a></li><li class="blog-item"><a class="blog-card" href="/blog/why-my-store-not-showing-in-google/"><div class="blog-cover"><img src="/img/articles/why-my-store-not-showing-in-google-cover.webp" alt="غلاف المقال: لماذا لا يظهر متجري في جوجل، تسعة أسباب وحلولها" width="1600" height="840" loading="lazy" decoding="async"></div><div class="blog-card-body"><h3>لماذا لا يظهر متجري في جوجل؟ ٩ أسباب وحل كل واحد</h3><p>متجرك يعمل ولا يظهر في جوجل؟ أسباب الفهرسة التسعة الشائعة، وكيف تفحص كل سبب في Search Console، ومتى تكون المشكلة في الترتيب لا الفهرسة.</p><span class="blog-card-more" aria-hidden="true">اقرأ المقال ←</span></div></a></li></ul></section>
+<div class="art-cta">
+<h2>هل لديك متجر أو موقع يحتاج إلى سيو؟</h2>
+<p>أرسل رابط المتجر أو الموقع، وأرد عليك بأقرب نقطة تبدأ منها.</p>
+<div class="cta"><a class="btn btn-p btn-wa" href="https://wa.me/201274190355?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B1%D8%A3%D9%8A%D8%AA%20%D9%85%D9%82%D8%A7%D9%84%D8%A7%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A7%D9%84%D9%85%D8%B2%D9%8A%D8%AF%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B3%D9%8A%D9%88" target="_blank" rel="noopener" aria-label="تواصل معنا الآن على واتساب">تواصل معنا الآن</a><a class="btn btn-o" href="/seo-services/">خدمات سيو للمتاجر والمواقع</a></div>
+</div>
 <a class="back" href="/blog/">→ كل المقالات</a>
 </div></section>
 </main>

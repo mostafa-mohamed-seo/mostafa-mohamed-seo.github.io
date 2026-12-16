@@ -100,7 +100,7 @@ section.alt{background:linear-gradient(180deg,var(--s1),transparent 100%);border
 .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
 .tab{font:inherit;font-size:15px;background:var(--s1);color:var(--tx);border:1px solid var(--line);padding:6px 18px;border-radius:99px;cursor:pointer;min-height:40px}
 .tab[aria-pressed=true]{background:var(--acc);color:var(--acc-d);border-color:var(--acc);font-weight:700}
-.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;list-style:none}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:16px;list-style:none}
 .shot[hidden]{display:none}
 .shot a{display:block;background:var(--s1);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .shot a:hover{border-color:var(--acc)}
@@ -123,7 +123,7 @@ section.alt{background:linear-gradient(180deg,var(--s1),transparent 100%);border
 .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .trust .card h3{color:var(--acc)}
 .head.center{text-align:center;margin-inline:auto}
-.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
 .quote{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:clamp(26px,3.5vw,40px);text-align:center;margin:0}
 .quote .qm{display:block;font-size:64px;line-height:.6;color:var(--acc);font-weight:800;font-family:serif;margin-bottom:18px}
 .quote blockquote{margin:0}
@@ -172,7 +172,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
  header.top nav a{padding:14px 12px;font-size:17px;min-height:48px;display:flex;align-items:center}
  .nav-wa{display:block}
  .nav-wa a{background:var(--acc);color:var(--acc-d)!important;font-weight:700;justify-content:center;margin-top:8px}
- .top-r .btn-sm{display:none}
+ .top-r .btn-sm{display:inline-flex;min-height:40px;padding:0 14px;font-size:15px}.top-r .lang{font-size:15px}@media(max-width:480px){.top-r .lang{font-size:0;padding:0 2px}.top-r .lang::after{content:"EN";font-size:14px}}@media(max-width:359px){.top-r .lang{display:none}.brand{font-size:16px}}
 }
 
 html{scroll-behavior:smooth;--s:1}
@@ -256,7 +256,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <li><article class="card"><div class="ic">6</div><h3>Schema Markup</h3><p>إضافة البيانات المنظمة وربطها عبر Google Tag Manager.</p></article></li>
 <li><article class="card"><div class="ic">7</div><h3>التقارير والقياس</h3><p>ربط ومتابعة Search Console وGA4 وGTM، وتقارير شهرية مفصلة بـ Excel.</p></article></li>
 <li><article class="card"><div class="ic">8</div><h3>بناء متاجر ومواقع</h3><p>إنشاء متاجر إلكترونية ومواقع خدمية على سلة وزد وشوبيفاي ووردبريس.</p></article></li>
-</ul></div></section>
+</ul>
+<p style="color:var(--mut);margin-top:20px">متجرك على سلة؟ ابدأ من <a href="/salla/" style="color:var(--acc);font-weight:700">أدلة سلة</a>، وعلى زد؟ صفحة <a href="/zid/" style="color:var(--acc);font-weight:700">سيو متجر زد</a>. وللخدمة كاملة اقرأ <a href="/seo-services/" style="color:var(--acc);font-weight:700">خدمات السيو</a>.</p>
+</div></section>
 
 <section id="results" class="alt"><div class="wrap">
 <div class="head"><span class="eyebrow">النتائج</span><h2>لقطات حقيقية من أدوات القياس</h2><p>لقطات من Google Search Console وGA4 لمشاريع عملت عليها، بمقارنات 28 يوم و3 شهور و6 شهور. اضغط على أي صورة لتكبيرها.</p></div>

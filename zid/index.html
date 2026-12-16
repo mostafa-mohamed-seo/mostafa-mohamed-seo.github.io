@@ -92,7 +92,7 @@ section.alt{background:linear-gradient(180deg,var(--s1),transparent 100%);border
 .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
 .tab{font:inherit;font-size:15px;background:var(--s1);color:var(--tx);border:1px solid var(--line);padding:6px 18px;border-radius:99px;cursor:pointer;min-height:40px}
 .tab[aria-pressed=true]{background:var(--acc);color:var(--acc-d);border-color:var(--acc);font-weight:700}
-.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;list-style:none}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:16px;list-style:none}
 .shot[hidden]{display:none}
 .shot a{display:block;background:var(--s1);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .shot a:hover{border-color:var(--acc)}
@@ -115,7 +115,7 @@ section.alt{background:linear-gradient(180deg,var(--s1),transparent 100%);border
 .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .trust .card h3{color:var(--acc)}
 .head.center{text-align:center;margin-inline:auto}
-.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
 .quote{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:clamp(26px,3.5vw,40px);text-align:center;margin:0}
 .quote .qm{display:block;font-size:64px;line-height:.6;color:var(--acc);font-weight:800;font-family:serif;margin-bottom:18px}
 .quote blockquote{margin:0}
@@ -164,7 +164,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
  header.top nav a{padding:14px 12px;font-size:17px;min-height:48px;display:flex;align-items:center}
  .nav-wa{display:block}
  .nav-wa a{background:var(--acc);color:var(--acc-d)!important;font-weight:700;justify-content:center;margin-top:8px}
- .top-r .btn-sm{display:none}
+ .top-r .btn-sm{display:inline-flex;min-height:40px;padding:0 14px;font-size:15px}.top-r .lang{font-size:15px}@media(max-width:480px){.top-r .lang{font-size:0;padding:0 2px}.top-r .lang::after{content:"EN";font-size:14px}}@media(max-width:359px){.top-r .lang{display:none}.brand{font-size:16px}}
 }
 
 html{scroll-behavior:smooth;--s:1}
@@ -302,9 +302,9 @@ header.top.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.4)}
 @media(max-width:760px){.about-grid{grid-template-columns:1fr}}
 .seo-service code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--s2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;direction:ltr;display:inline-block;unicode-bidi:isolate}
 .checklist .lead-p{font-size:15px;margin-top:6px;color:var(--mut)}
-.cols-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.cols-2{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
 @media(min-width:761px){.cols-2{grid-template-columns:repeat(2,1fr)}}
-.cols-3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.cols-3{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
 @media(min-width:901px){.cols-3{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -497,6 +497,7 @@ header.top.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.4)}
 <details><summary>هل تضمن المركز الأول في جوجل؟</summary><p>لا. لا يمكن ضمان ترتيب محدد أو موعد ثابت، وأي وعد بذلك غير صحيح. ما أضمنه: خط أساس واضح، وعمل مرتب بحسب الأثر، وقياس صادق لما تغيّر وما لم يتغيّر.</p></details>
 </div></section>
 
+<section class="service-block" id="guides" aria-labelledby="guides-h"><div class="wrap"><div class="head"><span class="eyebrow">اقرأ بعدها</span><h2 id="guides-h">مقالات تكمّل هذه الصفحة</h2><p>إن كانت المشكلة في الفهرسة أو في اختيار الكلمات، هذان المقالان يشرحان الخطوة التالية بالتفصيل.</p></div><div class="service-examples"><div class="card"><ul class="service-links"><li><a href="/blog/why-my-store-not-showing-in-google/">لماذا لا يظهر متجري في جوجل؟ ٩ أسباب وحل كل واحد</a></li><li><a href="/blog/ecommerce-seo-expert/">خبير سيو للمتاجر الإلكترونية: كيف أرفع ظهور متجرك في جوجل</a></li></ul></div></div></div></section>
 <section class="service-block" aria-labelledby="service-contact"><div class="wrap"><div class="service-contact card"><span class="eyebrow">الخطوة التالية</span><h2 id="service-contact">أرسل رابط متجرك، وأرد عليك بما يستحق العمل أولًا</h2><p>رسالة واحدة على واتساب فيها رابط المتجر والسوق الذي تبيع فيه. أفحص وأرد بملاحظات أولية، ثم نتفق على نطاق التنفيذ. لا التزام ولا صلاحيات في هذه الخطوة.</p>
 <div class="cta service-actions" style="justify-content:center"><a class="btn btn-p" href="https://wa.me/201274190355" rel="noopener">أرسل رابط متجرك على واتساب</a></div></div></div></section>
 </div>

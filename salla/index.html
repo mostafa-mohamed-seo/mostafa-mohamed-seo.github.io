@@ -90,7 +90,7 @@ section.alt{background:linear-gradient(180deg,var(--s1),transparent 100%);border
 .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
 .tab{font:inherit;font-size:15px;background:var(--s1);color:var(--tx);border:1px solid var(--line);padding:6px 18px;border-radius:99px;cursor:pointer;min-height:40px}
 .tab[aria-pressed=true]{background:var(--acc);color:var(--acc-d);border-color:var(--acc);font-weight:700}
-.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;list-style:none}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:16px;list-style:none}
 .shot[hidden]{display:none}
 .shot a{display:block;background:var(--s1);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .shot a:hover{border-color:var(--acc)}
@@ -113,7 +113,7 @@ section.alt{background:linear-gradient(180deg,var(--s1),transparent 100%);border
 .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .trust .card h3{color:var(--acc)}
 .head.center{text-align:center;margin-inline:auto}
-.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
 .quote{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:clamp(26px,3.5vw,40px);text-align:center;margin:0}
 .quote .qm{display:block;font-size:64px;line-height:.6;color:var(--acc);font-weight:800;font-family:serif;margin-bottom:18px}
 .quote blockquote{margin:0}
@@ -162,7 +162,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
  header.top nav a{padding:14px 12px;font-size:17px;min-height:48px;display:flex;align-items:center}
  .nav-wa{display:block}
  .nav-wa a{background:var(--acc);color:var(--acc-d)!important;font-weight:700;justify-content:center;margin-top:8px}
- .top-r .btn-sm{display:none}
+ .top-r .btn-sm{display:inline-flex;min-height:40px;padding:0 14px;font-size:15px}.top-r .lang{font-size:15px}@media(max-width:480px){.top-r .lang{font-size:0;padding:0 2px}.top-r .lang::after{content:"EN";font-size:14px}}@media(max-width:359px){.top-r .lang{display:none}.brand{font-size:16px}}
 }
 
 html{scroll-behavior:smooth;--s:1}
@@ -242,7 +242,7 @@ header.top.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .rel li b{display:block;font-size:16px;line-height:1.5;margin-bottom:4px}
 .rel li span{color:var(--mut);font-size:13px}
 /* larger article cards on the index */
-.rel ul{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.rel ul{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px}
 .rel li{display:flex}
 .rel li a{flex:1}
 .rel li a{display:block;padding:0;overflow:hidden}
@@ -293,7 +293,7 @@ header.top.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.4)}
 <header class="art-head">
 <span class="eyebrow">دليل لأصحاب متاجر سلة</span>
 <h1>مشاكل سلة الشائعة وحلولها</h1>
-<p class="lede">إذا كنت تدير متجرًا على سلة، ستجد هنا المقالات المنشورة الخاصة بالمنصة. ابدأ بأدلة بوليصة الشحن وشركات الشحن والمستودعات، أو اقرأ دليل تحسين ظهور متجرك في جوجل.</p>
+<p class="lede">أكثر ما يوقف متجر سلة يتكرر في مشكلات قليلة: بوليصة لا تُصدر، شركة شحن لا تظهر للعميل، طلب يُسند إلى فرع غير الذي يجهّزه، خيار دفع غائب، أو متجر يعمل ولا يظهر في جوجل. لكل مشكلة هنا دليل يشرح سببها والخطوة التي تحلّها من لوحة سلة.</p>
 </header>
 <section class="hub-block" aria-labelledby="guides"><h2 id="guides">مقالات سلة المنشورة</h2>
 <ul class="hub-guides" role="list">
@@ -316,7 +316,11 @@ header.top.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.4)}
 <li><span class="hub-number" aria-hidden="true">٥</span><div><h3>طرق الدفع</h3><p>ماذا تفحص إذا غابت وسيلة دفع أو لم تكتمل العملية؟</p></div></li>
 <li><span class="hub-number" aria-hidden="true">٦</span><div><h3>الأسواق المتعددة</h3><p>ما الذي تراجعه في إعدادات الشحن والدفع عند البيع في أكثر من سوق؟</p></div></li>
 </ol></section>
-<p class="back"><a href="/seo-services/">خدمات سيو لمتاجر سلة ومواقع الخدمات</a></p>
+<div class="art-cta">
+<h2>متجرك على سلة ولا يظهر في جوجل؟</h2>
+<p>أرسل رابط المتجر، وأرد عليك بأقرب نقطة تبدأ منها.</p>
+<div class="cta"><a class="btn btn-p btn-wa" href="https://wa.me/201274190355?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%B9%D9%84%D9%89%20%D8%B3%D9%84%D8%A9%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%81%D9%8A%20%D8%B8%D9%87%D9%88%D8%B1%D9%87%20%D9%81%D9%8A%20%D8%AC%D9%88%D8%AC%D9%84" target="_blank" rel="noopener" aria-label="تواصل معنا الآن على واتساب بخصوص متجر سلة">تواصل معنا الآن</a><a class="btn btn-o" href="/seo-services/">خدمات سيو للمتاجر الإلكترونية والمواقع</a></div>
+</div>
 <a class="back" href="/blog/">كل المقالات ←</a>
 </div></section>
 </main>
