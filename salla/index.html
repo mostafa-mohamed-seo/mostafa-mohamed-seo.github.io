@@ -154,10 +154,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .burger[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
 .burger[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
 .nav-wa{display:none}
-@media(max-width:860px){
+@media(max-width:1000px){
  .burger{display:inline-flex}
  header.top nav{display:none;position:absolute;top:64px;left:0;right:0;background:#0a0f1f;border-bottom:1px solid var(--line);padding:10px 22px 18px;box-shadow:0 18px 30px rgba(0,0,0,.45)}
- header.top nav.open{display:block}
+ header.top nav.open{display:block;max-height:calc(100vh - 64px);overflow-y:auto;overscroll-behavior:contain}
  header.top nav ul{flex-direction:column;gap:2px}
  header.top nav a{padding:14px 12px;font-size:17px;min-height:48px;display:flex;align-items:center}
  .nav-wa{display:block}
@@ -284,7 +284,7 @@ header.top.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.4)}
 <header class="top"><div class="wrap">
 <a class="brand" href="/" aria-label="مصطفى محمد، الصفحة الرئيسية">مصطفى <b>محمد</b></a>
 <nav id="site-nav" aria-label="التنقل الرئيسي"><ul>
-<li><a href="/#services">الخدمات</a></li><li><a href="/#results">النتائج</a></li><li><a href="/#method">المنهجية</a></li><li><a href="/#experience">الخبرة</a></li><li><a href="/#tools">الأدوات</a></li><li><a href="/blog/">المقالات</a></li><li><a href="/#faq">أسئلة</a></li><li class="nav-wa"><a href="https://wa.me/201274190355" rel="noopener">واتساب</a></li></ul></nav>
+<li><a href="/#services">الخدمات</a></li><li><a href="/salla/">سلة</a></li><li><a href="/zid/">زد</a></li><li><a href="/#results">النتائج</a></li><li><a href="/#method">المنهجية</a></li><li><a href="/#experience">الخبرة</a></li><li><a href="/#tools">الأدوات</a></li><li><a href="/blog/">المقالات</a></li><li><a href="/#faq">أسئلة</a></li><li class="nav-wa"><a href="https://wa.me/201274190355" rel="noopener">واتساب</a></li></ul></nav>
 <div class="top-r"><a class="lang" href="/en/" lang="en" aria-label="English homepage">English</a><a class="btn btn-p btn-sm" href="https://wa.me/201274190355" rel="noopener">واتساب</a><button type="button" class="burger" id="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="فتح القائمة" data-open="فتح القائمة" data-close="إغلاق القائمة"><span></span></button></div>
 </div></header>
 <main id="main">
