@@ -735,13 +735,7 @@
       tail = '</urlset>\n';
     }
     if (head && !/\n$/.test(head)) head += '\n';
-    var lastmod = pub.length ? pub[0].date : todayISO();
-    var lines = ['<url><loc>' + SITE + '/blog/</loc><lastmod>' + lastmod + '</lastmod></url>'];
-    BLOG_CATS.forEach(function (c) {
-      var items = pub.filter(function (a) { return articleCats(a).indexOf(c.slug) >= 0; });
-      var lm = items.length ? (items[0].date || lastmod) : lastmod;
-      lines.push('<url><loc>' + SITE + '/blog/category/' + c.slug + '/</loc><lastmod>' + lm + '</lastmod></url>');
-    });
+    var lines = [];
     pub.forEach(function (a) {
       lines.push('<url><loc>' + SITE + '/blog/' + a.slug + '/</loc><lastmod>' + (a.date || todayISO()) + '</lastmod></url>');
     });
@@ -1055,7 +1049,7 @@
 
     prepCover
       .then(function () { return assets(); })
-      .then(function (x) { A = x; return getFile('sitemap.xml'); })
+      .then(function (x) { A = x; return getFile('sitemap/articles.xml'); })
       .then(function (sm) {
         existing = sm ? sm.content : null;
         var rec = {
@@ -1085,7 +1079,7 @@
           { path: 'content/articles/' + a.slug + '.json', content: JSON.stringify(rec, null, 2) + '\n' },
           { path: 'blog/' + a.slug + '/index.html', content: articleHtml(rec, all, A) },
           { path: 'blog/index.html', content: blogIndexHtml(all, A) },
-          { path: 'sitemap.xml', content: sitemapXml(existing, all) }
+          { path: 'sitemap/articles.xml', content: sitemapXml(existing, all) }
         ];
         if (coverB64) files.push({ path: coverPath, b64: coverB64 });
         if (oldCover && oldCover !== coverPath) files.push({ path: oldCover.replace(/^\//, ''), content: null });
@@ -1125,7 +1119,7 @@
   function unpublish(slug) {
     if (!confirm('إلغاء نشر "' + slug + '"؟ الصفحة هتتشال من الموقع.')) return;
     var A, existing;
-    assets().then(function (x) { A = x; return getFile('sitemap.xml'); })
+    assets().then(function (x) { A = x; return getFile('sitemap/articles.xml'); })
       .then(function (sm) {
         existing = sm ? sm.content : null;
         var all = allArticles().filter(function (x) { return x.slug !== slug; });
@@ -1134,7 +1128,7 @@
           { path: 'content/articles/' + slug + '.json', content: null },
           { path: 'blog/' + slug + '/index.html', content: null },
           { path: 'blog/index.html', content: blogIndexHtml(all, A) },
-          { path: 'sitemap.xml', content: sitemapXml(existing, all) }
+          { path: 'sitemap/articles.xml', content: sitemapXml(existing, all) }
         ];
         if (gone && gone.cover) files.push({ path: String(gone.cover).replace(/^\//, ''), content: null });
         return commitWithCategories(files, all, 'إلغاء نشر مقال: ' + slug);
@@ -1150,14 +1144,14 @@
     if (!confirm('إعادة بناء ' + pub.length + ' صفحة بنفس التصميم الحالي للموقع؟')) return;
     S.busy = true;
     var A, existing;
-    assets().then(function (x) { A = x; return getFile('sitemap.xml'); })
+    assets().then(function (x) { A = x; return getFile('sitemap/articles.xml'); })
       .then(function (sm) {
         existing = sm ? sm.content : null;
         var files = pub.map(function (a) {
           return { path: 'blog/' + a.slug + '/index.html', content: articleHtml(a, pub, A) };
         });
         files.push({ path: 'blog/index.html', content: blogIndexHtml(pub, A) });
-        files.push({ path: 'sitemap.xml', content: sitemapXml(existing, pub) });
+        files.push({ path: 'sitemap/articles.xml', content: sitemapXml(existing, pub) });
         return commitWithCategories(files, pub, 'إعادة بناء صفحات المقالات');
       })
       .then(function () { S.busy = false; toast('اتعملت ✓', 'ok'); })
