@@ -393,7 +393,7 @@
     var waMsg = waRef
       ? 'السلام عليكم، رأيت مقال ' + waRef + ' على موقعك وأريد معرفة المزيد'
       : 'السلام عليكم، رأيت موقعك وأريد معرفة المزيد';
-    var waHref = 'https://wa.me/201274190355?text=' + encodeURIComponent(waMsg);
+    var waHref = 'https://wa.me/201036009578?text=' + encodeURIComponent(waMsg);
     var waAria = 'تواصل معنا الآن على واتساب' + (waRef ? ' بخصوص ' + waRef : '');
     var waBtn = '<a class="btn btn-p btn-wa" href="' + waHref + '" target="_blank" rel="noopener" aria-label="' + esc(waAria) + '">تواصل معنا الآن</a>';
     var rel = all.filter(function (x) { return x.slug !== a.slug && x.status === 'published'; })
