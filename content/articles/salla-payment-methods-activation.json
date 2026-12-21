@@ -58,5 +58,35 @@
   "updated": "2026-12-13T14:35:00.000Z",
   "categories": [
     "salla"
+  ],
+  "sources": [
+    {
+      "label": "مركز مساعدة سلة: متطلبات توثيق المتجر",
+      "url": "https://help.salla.sa/article/%D9%85%D8%AA%D8%B7%D9%84%D8%A8%D8%A7%D8%AA-%D8%AA%D9%88%D8%AB%D9%8A%D9%82-%D8%A7%D9%84%D9%85%D8%AA%D8%AC%D8%B1-%D9%81%D9%8A-%D8%B3%D9%84%D8%A9-%D9%88%D8%A3%D8%B3%D8%A8%D8%A7%D8%A8-%D8%B1%D9%81%D8%B6-%D8%A7%D9%84%D8%B7%D9%84%D8%A8/evrib312myg7282hjg7nlrje"
+    },
+    {
+      "label": "مركز مساعدة سلة: تفعيل طرق الدفع في المتجر",
+      "url": "https://help.salla.sa/article/1391408159"
+    },
+    {
+      "label": "البنك المركزي السعودي (ساما): آلية التعامل مع شركات مدفوعات التجارة الإلكترونية",
+      "url": "https://rulebook.sama.gov.sa/ar/%D8%A2%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84-%D9%85%D8%B9-%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A3%D9%88-%D8%AF%D8%B9%D9%85-%D8%B9%D9%85%D9%84%D9%8A%D8%A7%D8%AA-%D9%85%D8%AF%D9%81%D9%88%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9"
+    },
+    {
+      "label": "سلة: متطلبات وثيقة العمل الحر",
+      "url": "https://salla.com/tools/salla-guide/verification/individual"
+    },
+    {
+      "label": "سلة: متطلبات السجل التجاري",
+      "url": "https://salla.com/tools/salla-guide/verification/company"
+    },
+    {
+      "label": "مركز مساعدة سلة: التزامات التاجر",
+      "url": "https://help.salla.sa/article/106256457"
+    },
+    {
+      "label": "وزارة التجارة: وزارة التجارة: نظام مكافحة التستر",
+      "url": "https://mc.gov.sa/ar/mediacenter/News/Pages/04-10-21-02.aspx"
+    }
   ]
 }

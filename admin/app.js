@@ -294,6 +294,10 @@
     '.blog-cover img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}',
     '.blog-card-body{min-width:0;flex:1;display:flex;flex-direction:column;gap:8px;padding:16px 18px}',
     '.blog-card-meta{margin:0;color:var(--mut);font-size:13px;line-height:1.7}',
+    '.art-sources{margin-top:44px;border-top:1px solid var(--line);padding-top:24px}',
+    '.art-sources h2{font-size:clamp(20px,2.6vw,25px);margin-bottom:12px}',
+    '.art-sources ul{margin:0;padding-inline-start:20px;color:var(--mut);font-size:15px;line-height:1.95}',
+    '.art-sources a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}',
     '.blog-card h3{margin:0;font-size:clamp(17px,1.55vw,20px);line-height:1.55;overflow-wrap:break-word}',
     '.blog-card p{color:var(--mut);font-size:14px;line-height:1.8;margin:0 0 5px}',
     '.blog-card-more{margin-block-start:auto;color:var(--acc);font-size:14px;font-weight:700}',
@@ -497,6 +501,11 @@
       '</header>\n' +
       (coverSrc ? '<figure class="art-cover"><img src="' + esc(coverSrc) + '" alt="' + esc(a.coverAlt || a.title) + '" width="' + coverW + '" height="' + coverH + '"></figure>\n' : '') +
       '<div class="art-body">\n' + body + '\n</div>\n' +
+      (a.sources && a.sources.length
+        ? '<section class="art-sources"><h2>المصادر</h2><ul>' + a.sources.map(function (s) {
+            return '<li><a href="' + esc(s.url) + '" rel="noopener" target="_blank">' + esc(s.label) + '</a></li>';
+          }).join('') + '</ul></section>\n'
+        : '') +
       (a.faq && a.faq.length
         ? '<section class="art-faq" id="faq"><h2>أسئلة شائعة</h2>' + a.faq.map(function (f) {
             return '<details><summary><h3>' + esc(f.q) + '</h3></summary><p>' + esc(f.a) + '</p></details>';
@@ -1092,7 +1101,7 @@
       .then(function (sm) {
         existing = sm ? sm.content : null;
         var rec = {
-          title: a.title, seoTitle: a.seoTitle, slug: a.slug, description: a.description,
+          title: a.title, seoTitle: a.seoTitle, slug: a.slug, description: a.description, sources: a.sources,
           keyword: a.keyword, keywords: a.keywords, body: a.body, date: a.date, status: 'published', category: a.category, categories: a.categories,
           faq: a.faq, summary: a.summary, cta: a.cta,
           cover: coverPath, coverAlt: a.coverAlt || '',

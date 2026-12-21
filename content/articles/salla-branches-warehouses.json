@@ -57,5 +57,27 @@
   "updated": "2026-12-13T14:35:00.000Z",
   "categories": [
     "salla"
+  ],
+  "sources": [
+    {
+      "label": "مركز مساعدة سلة: إضافة وإدارة الفروع والمستودعات",
+      "url": "https://help.salla.sa/en/article/adding-and-managing-branches-and-warehouses/f0ik50tqs9hgdbf8xna21oqh"
+    },
+    {
+      "label": "مركز مساعدة سلة: كميات المنتج في الفروع",
+      "url": "https://help.salla.sa/article/12573261"
+    },
+    {
+      "label": "مركز مساعدة سلة: تعديل نقطة الشحن من الطلب",
+      "url": "https://help.salla.sa/article/-%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF%D8%A7%D8%AA-%D9%81%D8%B1%D9%88%D8%B9-%D9%88%D9%85%D8%B3%D8%AA%D9%88%D8%AF%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AA%D8%AC%D8%B1/wrjcbwz824hwdp7ra2bw2jdb"
+    },
+    {
+      "label": "مركز مساعدة سلة: تحديد المستودع حسب المدينة",
+      "url": "https://help.salla.sa/article/%D8%AA%D8%AE%D8%B5%D9%8A%D8%B5-%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF%D8%A7%D8%AA-%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%AD%D9%86-1/a3rs9t99nha3ebcr1noflpkp"
+    },
+    {
+      "label": "مركز مساعدة سلة: نطاقات التغطية",
+      "url": "https://help.salla.sa/article/%D9%85%D9%8A%D8%B2%D8%A9-%D9%86%D8%B7%D8%A7%D9%82-%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84-%D9%84%D9%84%D9%81%D8%B1%D9%88%D8%B9-%D9%88%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%88%D8%AF%D8%B9%D8%A7%D8%AA/w8eb3dtpoxlqa7m625gcaqo0"
+    }
   ]
 }
