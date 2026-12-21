@@ -255,6 +255,21 @@
   }
 
   /* ---------------- page templates ---------------- */
+
+  var AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  function arDate(iso) {
+    var d = new Date(String(iso || '').slice(0, 10) + 'T00:00:00');
+    if (isNaN(d.getTime())) return String(iso || '');
+    return d.getDate() + ' ' + AR_MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+  }
+  function cardMeta(a) {
+    var pub = String(a.date || '').slice(0, 10);
+    var upd = String(a.updated || pub).slice(0, 10);
+    var s = 'بقلم مصطفى محمد · نُشر في ' + arDate(pub);
+    if (upd && upd !== pub) s += ' · آخر تحديث ' + arDate(upd);
+    return '<p class="blog-card-meta">' + s + '</p>';
+  }
+
   function effectiveTitle(a) {
     var t = (a.seoTitle || '').trim();
     return t ? t : ((a.title || '').trim() + ' | مصطفى محمد');
@@ -278,6 +293,7 @@
     '.blog-cover{width:100%;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden;background:#121c30;border-block-end:1px solid var(--line)}',
     '.blog-cover img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}',
     '.blog-card-body{min-width:0;flex:1;display:flex;flex-direction:column;gap:8px;padding:16px 18px}',
+    '.blog-card-meta{margin:0;color:var(--mut);font-size:13px;line-height:1.7}',
     '.blog-card h3{margin:0;font-size:clamp(17px,1.55vw,20px);line-height:1.55;overflow-wrap:break-word}',
     '.blog-card p{color:var(--mut);font-size:14px;line-height:1.8;margin:0 0 5px}',
     '.blog-card-more{margin-block-start:auto;color:var(--acc);font-size:14px;font-weight:700}',
@@ -349,6 +365,7 @@
       '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n' +
       '<link rel="canonical" href="' + o.url + '">\n' +
       '<meta property="og:type" content="' + (o.ogType || 'website') + '">\n' +
+      (o.ogType === 'article' ? ('<meta property="article:published_time" content="' + esc(o.pubISO || '') + '">\n<meta property="article:modified_time" content="' + esc(o.modISO || '') + '">\n<meta property="article:author" content="مصطفى محمد">\n') : '') +
       '<meta property="og:locale" content="ar_AR">\n' +
       '<meta property="og:title" content="' + esc(o.title) + '">\n' +
       '<meta property="og:description" content="' + esc(o.description) + '">\n' +
@@ -475,14 +492,14 @@
       '<article class="art"><div class="wrap">\n' +
       '<nav class="crumbs" aria-label="مسار التنقل"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/blog/">المقالات</a><span aria-hidden="true">/</span>' + (cluster ? '<a href="/salla/">سلة</a>' : '<span>' + esc(a.title) + '</span>') + '</nav>\n' +
       '<header class="art-head">\n<h1>' + esc(a.title) + '</h1>\n' +
-      (cluster ? '<div class="art-meta"><span>بقلم <a href="/">مصطفى محمد</a></span><span>آخر تحديث: <time dir="ltr" datetime="' + esc(updated) + '">' + esc(updated) + '</time></span></div>\n' : '<div class="art-meta"><span>' + esc(date) + '</span><span>·</span><span>قراءة ' + rt + ' دقايق</span></div>\n') +
+      '<div class="art-meta"><span>بقلم <a href="/">مصطفى محمد</a></span><span>نُشر في <time dir="ltr" datetime="' + esc(date) + '">' + esc(arDate(date)) + '</time></span><span>آخر تحديث <time dir="ltr" datetime="' + esc(updated) + '">' + esc(arDate(updated)) + '</time></span><span>·</span><span>قراءة ' + rt + ' دقايق</span></div>\n' +
       (desc && !cluster ? '<p class="lede">' + esc(desc) + '</p>\n' : '') +
       '</header>\n' +
       (coverSrc ? '<figure class="art-cover"><img src="' + esc(coverSrc) + '" alt="' + esc(a.coverAlt || a.title) + '" width="' + coverW + '" height="' + coverH + '"></figure>\n' : '') +
       '<div class="art-body">\n' + body + '\n</div>\n' +
       (a.faq && a.faq.length
         ? '<section class="art-faq" id="faq"><h2>أسئلة شائعة</h2>' + a.faq.map(function (f) {
-            return '<details><summary>' + esc(f.q) + '</summary><p>' + esc(f.a) + '</p></details>';
+            return '<details><summary><h3>' + esc(f.q) + '</h3></summary><p>' + esc(f.a) + '</p></details>';
           }).join('') + '</section>\n'
         : '') +
       (cluster && a.summary && a.cta ? '<section class="art-body art-cta cluster-summary"><h2>خلاصة عملية</h2>' + renderBody(a.summary + '\n\n' + a.cta) + '</section>\n' :
@@ -503,6 +520,8 @@
       description: desc,
       url: url,
       ogType: 'article',
+      pubISO: String(date).slice(0, 10) + 'T00:00:00+00:00',
+      modISO: String(updated).slice(0, 10) + 'T00:00:00+00:00',
       image: socialUrl,
       imageType: socialType,
       imageW: coverW,
@@ -564,7 +583,7 @@
     return '<ul class="blog-grid" role="list">' + pub.map(function (a) {
       return '<li class="blog-item"><a class="blog-card" href="/blog/' + esc(a.slug) + '/">' +
         (a.cover ? '<div class="blog-cover"><img src="' + esc(a.cover) + '" alt="' + esc(a.coverAlt || '') + '" width="' + (a.coverW || 1600) + '" height="' + (a.coverH || 900) + '" loading="lazy" decoding="async"></div>' : '') +
-        '<div class="blog-card-body"><h3>' + esc(a.title) + '</h3><p>' + esc(a.description || '') + '</p><span class="blog-card-more" aria-hidden="true">اقرأ المقال ←</span></div></a></li>';
+        '<div class="blog-card-body"><h3>' + esc(a.title) + '</h3><p>' + esc(a.description || '') + '</p>' + cardMeta(a) + '<span class="blog-card-more" aria-hidden="true">اقرأ المقال ←</span></div></a></li>';
     }).join('') + '</ul>';
   }
   function catLine(a) {
@@ -646,7 +665,7 @@
         ? '<section class="blog-library" aria-labelledby="blog-list-heading"><h2 id="blog-list-heading">كل المقالات</h2><ul class="blog-grid" role="list">' + pub.map(function (a) {
             return '<li class="blog-item"><a class="blog-card" href="/blog/' + esc(a.slug) + '/">' +
               (a.cover ? '<div class="blog-cover"><img src="' + esc(a.cover) + '" alt="' + esc(a.coverAlt || '') + '" width="' + (a.coverW || 1600) + '" height="' + (a.coverH || 900) + '" loading="lazy" decoding="async"></div>' : '') +
-              '<div class="blog-card-body"><h3>' + esc(a.title) + '</h3><p>' + esc(a.description || '') + '</p><span class="blog-card-more" aria-hidden="true">اقرأ المقال ←</span></div></a></li>';
+              '<div class="blog-card-body"><h3>' + esc(a.title) + '</h3><p>' + esc(a.description || '') + '</p>' + cardMeta(a) + '<span class="blog-card-more" aria-hidden="true">اقرأ المقال ←</span></div></a></li>';
           }).join('') + '</ul></section>\n'
         : '<p class="lede" style="margin-top:26px">لا توجد مقالات منشورة بعد.</p>\n') +
       '<a class="back" href="/">→ رجوع للصفحة الرئيسية</a>\n' +
