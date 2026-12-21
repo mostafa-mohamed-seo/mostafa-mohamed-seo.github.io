@@ -1,4 +1,4 @@
-# مصطفى محمد مصطفى، أخصائي SEO
+# مصطفى محمد، أخصائي SEO
 
 > أخصائي SEO. خريج كلية الحاسبات والمعلومات (نظم المعلومات)، جامعة المنصورة، دفعة 2024. خبرة في السيو على مشاريع متاجر ومواقع خدمات.
 
@@ -18,7 +18,7 @@
 الموقع: https://mostafa-mohamed-seo.github.io/
 
 ## English
-# Mostafa Mohamed Mostafa, SEO Specialist
+# Mostafa Mohamed, SEO Specialist
 > SEO specialist. Graduate of the Faculty of Computers and Information (Information Systems), Mansoura University, class of 2024. SEO experience on e-commerce store and service website projects.
 - Markets: Saudi Arabia, UAE, Jordan, Kuwait, Qatar
 - Platforms: Salla, Zid, Shopify, WordPress (Elementor, Yoast SEO, Rank Math, WooCommerce)

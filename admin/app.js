@@ -338,7 +338,7 @@
       '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
       '<title>' + esc(o.title) + '</title>\n' +
       '<meta name="description" content="' + esc(o.description) + '">\n' +
-      '<meta name="author" content="مصطفى محمد مصطفى">\n' +
+      '<meta name="author" content="مصطفى محمد">\n' +
       '<meta name="robots" content="index, follow, max-image-preview:large">\n' +
       '<meta name="theme-color" content="#0a0f1f">\n' +
       '<!-- Google Tag Manager -->\n' +
@@ -423,7 +423,7 @@
     graph.push({
       '@type': 'Person',
       '@id': SITE + '/#person',
-      'name': 'مصطفى محمد مصطفى',
+      'name': 'مصطفى محمد',
       'alternateName': 'Mostafa Mohamed Mostafa',
       'jobTitle': 'أخصائي SEO',
       'url': SITE + '/',
@@ -475,7 +475,7 @@
       '<article class="art"><div class="wrap">\n' +
       '<nav class="crumbs" aria-label="مسار التنقل"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/blog/">المقالات</a><span aria-hidden="true">/</span>' + (cluster ? '<a href="/salla/">سلة</a>' : '<span>' + esc(a.title) + '</span>') + '</nav>\n' +
       '<header class="art-head">\n<h1>' + esc(a.title) + '</h1>\n' +
-      (cluster ? '<div class="art-meta"><span>بقلم <a href="/">مصطفى محمد مصطفى</a></span><span>آخر تحديث: <time dir="ltr" datetime="' + esc(updated) + '">' + esc(updated) + '</time></span></div>\n' : '<div class="art-meta"><span>' + esc(date) + '</span><span>·</span><span>قراءة ' + rt + ' دقايق</span></div>\n') +
+      (cluster ? '<div class="art-meta"><span>بقلم <a href="/">مصطفى محمد</a></span><span>آخر تحديث: <time dir="ltr" datetime="' + esc(updated) + '">' + esc(updated) + '</time></span></div>\n' : '<div class="art-meta"><span>' + esc(date) + '</span><span>·</span><span>قراءة ' + rt + ' دقايق</span></div>\n') +
       (desc && !cluster ? '<p class="lede">' + esc(desc) + '</p>\n' : '') +
       '</header>\n' +
       (coverSrc ? '<figure class="art-cover"><img src="' + esc(coverSrc) + '" alt="' + esc(a.coverAlt || a.title) + '" width="' + coverW + '" height="' + coverH + '"></figure>\n' : '') +
