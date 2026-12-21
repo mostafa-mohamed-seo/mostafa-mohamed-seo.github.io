@@ -277,11 +277,11 @@ header.top.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.4)}
 
 .track{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3.6vw,34px)}
 .track-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
-.track-head h2{margin:0;font-size:clamp(23px,3.1vw,31px)}
+.track-head h2,.track-head h3{margin:0;font-size:clamp(23px,3.1vw,31px)}
 .track-tag{background:rgba(61,220,151,.12);color:var(--acc);border:1px solid rgba(61,220,151,.35);border-radius:99px;padding:2px 14px;font-size:13px;font-weight:700;white-space:nowrap}
 .track-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;list-style:none;margin-top:18px}
 .track-grid>li{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:18px}
-.track-grid h3{font-size:16px;color:var(--acc);margin-bottom:8px}
+.track-grid h3,.track-grid h4{font-size:16px;color:var(--acc);margin-bottom:8px}
 .track-grid ul{padding-inline-start:18px;color:var(--mut);font-size:15px;line-height:1.8}
 .track-grid li li{margin-bottom:5px}
 .track-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
@@ -293,13 +293,14 @@ header.top.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .ex a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
 .checklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;list-style:none}
 .checklist>li{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:20px}
-.checklist h3{font-size:17px;margin-bottom:8px}
+.checklist h3,.checklist h4{font-size:17px;margin-bottom:8px}
 .checklist ul{padding-inline-start:18px;color:var(--mut);font-size:15px;line-height:1.8}
 .checklist li li{margin-bottom:5px}
 .about-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(20px,4vw,44px);align-items:start}
 .about-grid .card h3{margin-bottom:10px}
 .about-grid .card ul{padding-inline-start:18px;color:var(--mut);font-size:15px;line-height:1.85}
 @media(max-width:760px){.about-grid{grid-template-columns:1fr}}
+.faq summary h3,.art-faq summary h3{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit;display:inline}
 </style>
 </head>
 <body>
@@ -331,10 +332,10 @@ header.top.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.4)}
 
 <section class="service-block" id="stores" aria-labelledby="stores-h"><div class="wrap">
 <div class="track">
-<div class="track-head"><span class="track-tag">المسار الأول</span><h2 id="stores-h">سيو المتاجر الإلكترونية: سلة، زد، شوبيفاي، ووردبريس</h2></div>
+<div class="track-head"><span class="track-tag">المسار الأول</span><h3 id="stores-h">سيو المتاجر الإلكترونية: سلة، زد، شوبيفاي، ووردبريس</h3></div>
 <p class="lead-p">أعمل على المتجر القائم على منصته كما هو، دون ترحيل. أبدأ من الصفحات التي يُتوقع أن تجيب عن بحث شرائي، صفحة المنتج وصفحة التصنيف، ثم أوسّع العمل بحسب ما تظهره البيانات لا بحسب ما يبدو مهمًا من الخارج.</p>
 <ul class="track-grid">
-<li><h3>ما أفحصه</h3><ul>
+<li><h4>ما أفحصه</h4><ul>
 <li>صفحات المنتجات: العنوان والوصف والصور والنص البديل، وبيانات المنتج المنظمة (Product وOffer) عند توفّر ما يستحق عرضه.</li>
 <li>صفحات التصنيفات: هل فيها نص يوضح ما تحتويه، أم شبكة صور فقط؟ وهل تجيب عن الكلمة التي يبحث بها المتسوق؟</li>
 <li>التكرار: المنتج في أكثر من تصنيف، والمتغيّرات (مقاس، لون) التي تُنشئ صفحات شبه متطابقة، وصفحات الفلاتر والترقيم.</li>
@@ -343,7 +344,7 @@ header.top.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.4)}
 <li>سرعة القالب وتجربة الجوال، خصوصًا في التصنيفات المزدحمة بالصور.</li>
 <li>حدود المنصة: ما يمكن تعديله من لوحة سلة أو زد أو شوبيفاي أو ووردبريس، وما يحتاج تعديل قالب أو إضافة أو تدخلًا برمجيًا.</li>
 </ul></li>
-<li><h3>ما تستلمه</h3><ul>
+<li><h4>ما تستلمه</h4><ul>
 <li>تقرير فحص مكتوب، مرتب بحسب الأثر على الظهور لا بحسب سهولة الإصلاح.</li>
 <li>خريطة صفحات: أي تصنيف يستحق صفحة مستقلة، وأي منتج يحتاج وصفًا كاملًا، وأي صفحة يجب دمجها أو حذفها.</li>
 <li>عناوين وأوصاف جاهزة للصق في المنصة لكل صفحة ذات أولوية.</li>
@@ -353,7 +354,7 @@ header.top.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.4)}
 <li>خطة روابط داخلية ومقالات تدعم صفحات التصنيف بدل أن تنافسها.</li>
 <li>تقرير شهري يقارن النتائج بالخط الأساس.</li>
 </ul></li>
-<li><h3>كيف تُقاس النتائج</h3><ul>
+<li><h4>كيف تُقاس النتائج</h4><ul>
 <li>عدد صفحات المنتجات والتصنيفات المفهرسة، وسبب استبعاد الباقي.</li>
 <li>الظهور والنقرات لكل مجموعة صفحات على حدة (منتجات، تصنيفات، مقالات)، لا رقم إجمالي واحد يخفي التفاصيل.</li>
 <li>متوسط الموضع للاستعلامات الشرائية، ونسبة النقر في النتائج.</li>
@@ -366,10 +367,10 @@ header.top.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.4)}
 
 <section class="service-block alt" id="service-sites" aria-labelledby="sites-h"><div class="wrap">
 <div class="track">
-<div class="track-head"><span class="track-tag">المسار الثاني</span><h2 id="sites-h">سيو مواقع الخدمات والشركات</h2></div>
+<div class="track-head"><span class="track-tag">المسار الثاني</span><h3 id="sites-h">سيو مواقع الخدمات والشركات</h3></div>
 <p class="lead-p">موقع خدمات ناجح في البحث هو موقع يجيب عن سؤال واحد لكل صفحة: ما هذه الخدمة، لمن، كيف تسير، وكم تكلّف أو كيف تُسعّر. أكثر ما يضر هذه المواقع ليس نقص المحتوى، بل صفحة واحدة تحاول تغطية كل الخدمات، أو صفحة رئيسية تنافس صفحات الخدمات على الكلمة نفسها.</p>
 <ul class="track-grid">
-<li><h3>ما أفحصه</h3><ul>
+<li><h4>ما أفحصه</h4><ul>
 <li>صفحة لكل خدمة أم صفحة واحدة تجمع الكل، وهل تظهر أي خدمة في البحث أصلًا.</li>
 <li>تنافس الصفحات على الكلمة نفسها: الرئيسية مع صفحة الخدمة، أو خدمتان بصفحتين متشابهتين.</li>
 <li>أول شاشتين: هل يفهم الزائر ما تقدّمه ولمن، قبل أن يمرر.</li>
@@ -378,7 +379,7 @@ header.top.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.4)}
 <li>مسار التواصل: زر أو نموذج واضح، ورقم أو واتساب يعمل، وصفحة تواصل مفهرسة.</li>
 <li>البيانات المنظمة (Service وFAQ وBreadcrumb)، والسرعة وتجربة الجوال، والروابط الداخلية بين الخدمات والمقالات.</li>
 </ul></li>
-<li><h3>ما تستلمه</h3><ul>
+<li><h4>ما تستلمه</h4><ul>
 <li>خريطة صفحات الخدمات: العناوين والروابط وما تغطيه كل صفحة وما لا تغطيه.</li>
 <li>محتوى كل صفحة: مقدمة، ما تشمله الخدمة، كيف تسير، أسئلة شائعة، ودعوة واضحة للتواصل.</li>
 <li>إصلاحات تقنية للقالب أو الموقع مرتبة بحسب الأثر.</li>
@@ -386,7 +387,7 @@ header.top.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.4)}
 <li>خطة مقالات تدعم صفحات الخدمات بدل أن تسحب الظهور بعيدًا عنها.</li>
 <li>تقرير قياس شهري لكل صفحة خدمة على حدة.</li>
 </ul></li>
-<li><h3>كيف تُقاس النتائج</h3><ul>
+<li><h4>كيف تُقاس النتائج</h4><ul>
 <li>ظهور صفحات الخدمات على استعلامات فيها نية تعاقد، مثل اسم الخدمة مع المدينة أو السوق.</li>
 <li>متوسط الموضع والنقرات لكل صفحة خدمة، لا للموقع ككل.</li>
 <li>في GA4: عدد نماذج التواصل والمكالمات ومعدل التحويل من الزيارة العضوية، ومقارنتها قبل التنفيذ وبعده.</li>
@@ -459,15 +460,15 @@ header.top.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.4)}
 <div class="service-examples"><div class="card"><h3>أدلة عملية للمتاجر والمواقع</h3><ul class="service-links"><li><a href="/blog/salla-shipping-labels/">بوليصة الشحن للمتاجر: معناها وتكلفتها وطريقة إصدارها في سلة</a></li><li><a href="/blog/salla-shipping-companies/">شركات الشحن للمتاجر: كيف تختار الأنسب وتضبطها في سلة؟</a></li><li><a href="/blog/salla-branches-warehouses/">المستودعات في المتاجر الإلكترونية: دورها وتجهيز الطلبات في سلة</a></li><li><a href="/blog/ecommerce-seo-expert/">خبير سيو للمتاجر الإلكترونية: كيف أرفع ظهور متجرك في جوجل</a></li><li><a href="/blog/salla-seo-guide/">تحسين متجر سلة لمحركات البحث: دليل عملي خطوة بخطوة</a></li><li><a href="/blog/why-my-store-not-showing-in-google/">لماذا لا يظهر متجري في جوجل؟ ٩ أسباب وحل كل واحد</a></li><li><a href="/salla/">تصفّح تصنيف سلة</a></li><li><a href="/blog/">تصفّح فهرس المقالات</a></li></ul></div><div class="card"><h3>ملف الأعمال</h3><p>اطّلع على نماذج القياس في ملف الأعمال وطريقة عرضها.</p><a class="service-jump" href="/#results">شاهد نماذج من ملف الأعمال</a></div></div></div></section>
 
 <section class="service-block alt faq" id="faq" aria-labelledby="faq-heading"><div class="wrap"><div class="head"><span class="eyebrow">أسئلة شائعة</span><h2 id="faq-heading">أسئلة شائعة عن خدمات سيو</h2></div>
-<details><summary>ما الذي أحتاجه لبدء فحص موقعي؟</summary><p>أرسل رابط الموقع، والمنصة، والسوق المستهدف، والصفحات التي تريد تحسين ظهورها. وإذا احتجت إلى بيانات إضافية أوضح لك نوع الصلاحية المطلوبة وسببها قبل أن أطلبها.</p></details>
-<details><summary>هل تشمل الخدمة تحسين متجر قائم أم بناء متجر جديد فقط؟</summary><p>تحسين متجر قائم هو الحالة الأساسية. أراجع الصفحات والإعدادات الحالية على سلة وزد وشوبيفاي ووردبريس، وأحدد ما يستحق التعديل قبل اقتراح صفحات جديدة، لأن إصلاح صفحة قائمة أسرع أثرًا من إضافة صفحات لا يبحث عنها أحد.</p></details>
-<details><summary>ما الفرق بين سيو المتجر وسيو موقع الخدمات؟</summary><p>في المتجر يبدأ العمل من صفحات المنتجات والتصنيفات، لأن نية الزائر شرائية. في موقع الخدمات تكون الأولوية لصفحة تشرح كل خدمة بوضوح وتُظهر من يقدّمها وكيف تسير الخطوات، لأن الزائر لم يحسم قراره بعد ويقارن بين من يقدّم الخدمة.</p></details>
-<details><summary>كيف تقيس أثر تحسين محركات البحث؟</summary><p>أسجّل خط أساس قبل أي تعديل في Google Search Console: الصفحات المفهرسة، والظهور والنقرات لكل مجموعة صفحات، ومتوسط الموضع. ثم أقارن نفس المجموعات بعد التنفيذ، وأستخدم GA4 لقياس الزيارات العضوية والتحويلات عندما يكون التتبع مضبوطًا.</p></details>
-<details><summary>كم يستغرق ظهور النتائج؟</summary><p>يعتمد على حالة الموقع والمنافسة. غالبًا يتحرك الظهور والفهرسة أولًا بعد إصلاح المشكلات التقنية، ثم تتحسن نسبة النقر بعد تحسين العناوين، ثم يتغير الترتيب تدريجيًا. لذلك لا أحكم على تعديل من أسبوع واحد، وأقارن بعد أربعة أسابيع وبعد ثلاثة أشهر.</p></details>
-<details><summary>هل تضمن المركز الأول في جوجل؟</summary><p>لا. لا يمكن ضمان ترتيب محدد أو موعد ثابت، وأي وعد بذلك غير صحيح. ما أضمنه هو خط أساس واضح، وعمل مرتب بحسب الأثر، وقياس صادق لما تغيّر وما لم يتغيّر.</p></details>
-<details><summary>هل تعمل على قالب جاهز على سلة أو زد؟</summary><p>نعم. أعمل داخل حدود القالب: ما يمكن تعديله من لوحة المنصة أعدّله، وما يحتاج تعديل قالب أو إضافة أو تدخلًا برمجيًا أوضحه كملاحظة تنفيذية لمن ينفّذها. الخلفية البرمجية تساعدني في معرفة الفرق بين الاثنين قبل أن أطلب شيئًا غير ممكن.</p></details>
-<details><summary>هل تكتب المحتوى أم تعطي توصيات لفريقي؟</summary><p>الاثنان واردان. أستطيع كتابة العناوين والأوصاف ومحتوى صفحات الخدمات والتصنيفات، وأستطيع تسليم خطة محتوى وتعليمات تنفيذية لفريقك إن كان لديك فريق يكتب. الأهم أن يبقى المحتوى مطابقًا لما يبحث عنه العميل فعلًا.</p></details>
-<details><summary>هل تحتاج صلاحية على لوحة التحكم أو Search Console؟</summary><p>للفحص الأولي لا أحتاج أكثر من رابط الموقع. لقياس النتائج أحتاج صلاحية قراءة على Search Console، وللتنفيذ صلاحية محرر أو مدير على المنصة حسب نطاق العمل، وأوضح سبب كل صلاحية قبل طلبها.</p></details>
+<details><summary><h3>ما الذي أحتاجه لبدء فحص موقعي؟</h3></summary><p>أرسل رابط الموقع، والمنصة، والسوق المستهدف، والصفحات التي تريد تحسين ظهورها. وإذا احتجت إلى بيانات إضافية أوضح لك نوع الصلاحية المطلوبة وسببها قبل أن أطلبها.</p></details>
+<details><summary><h3>هل تشمل الخدمة تحسين متجر قائم أم بناء متجر جديد فقط؟</h3></summary><p>تحسين متجر قائم هو الحالة الأساسية. أراجع الصفحات والإعدادات الحالية على سلة وزد وشوبيفاي ووردبريس، وأحدد ما يستحق التعديل قبل اقتراح صفحات جديدة، لأن إصلاح صفحة قائمة أسرع أثرًا من إضافة صفحات لا يبحث عنها أحد.</p></details>
+<details><summary><h3>ما الفرق بين سيو المتجر وسيو موقع الخدمات؟</h3></summary><p>في المتجر يبدأ العمل من صفحات المنتجات والتصنيفات، لأن نية الزائر شرائية. في موقع الخدمات تكون الأولوية لصفحة تشرح كل خدمة بوضوح وتُظهر من يقدّمها وكيف تسير الخطوات، لأن الزائر لم يحسم قراره بعد ويقارن بين من يقدّم الخدمة.</p></details>
+<details><summary><h3>كيف تقيس أثر تحسين محركات البحث؟</h3></summary><p>أسجّل خط أساس قبل أي تعديل في Google Search Console: الصفحات المفهرسة، والظهور والنقرات لكل مجموعة صفحات، ومتوسط الموضع. ثم أقارن نفس المجموعات بعد التنفيذ، وأستخدم GA4 لقياس الزيارات العضوية والتحويلات عندما يكون التتبع مضبوطًا.</p></details>
+<details><summary><h3>كم يستغرق ظهور النتائج؟</h3></summary><p>يعتمد على حالة الموقع والمنافسة. غالبًا يتحرك الظهور والفهرسة أولًا بعد إصلاح المشكلات التقنية، ثم تتحسن نسبة النقر بعد تحسين العناوين، ثم يتغير الترتيب تدريجيًا. لذلك لا أحكم على تعديل من أسبوع واحد، وأقارن بعد أربعة أسابيع وبعد ثلاثة أشهر.</p></details>
+<details><summary><h3>هل تضمن المركز الأول في جوجل؟</h3></summary><p>لا. لا يمكن ضمان ترتيب محدد أو موعد ثابت، وأي وعد بذلك غير صحيح. ما أضمنه هو خط أساس واضح، وعمل مرتب بحسب الأثر، وقياس صادق لما تغيّر وما لم يتغيّر.</p></details>
+<details><summary><h3>هل تعمل على قالب جاهز على سلة أو زد؟</h3></summary><p>نعم. أعمل داخل حدود القالب: ما يمكن تعديله من لوحة المنصة أعدّله، وما يحتاج تعديل قالب أو إضافة أو تدخلًا برمجيًا أوضحه كملاحظة تنفيذية لمن ينفّذها. الخلفية البرمجية تساعدني في معرفة الفرق بين الاثنين قبل أن أطلب شيئًا غير ممكن.</p></details>
+<details><summary><h3>هل تكتب المحتوى أم تعطي توصيات لفريقي؟</h3></summary><p>الاثنان واردان. أستطيع كتابة العناوين والأوصاف ومحتوى صفحات الخدمات والتصنيفات، وأستطيع تسليم خطة محتوى وتعليمات تنفيذية لفريقك إن كان لديك فريق يكتب. الأهم أن يبقى المحتوى مطابقًا لما يبحث عنه العميل فعلًا.</p></details>
+<details><summary><h3>هل تحتاج صلاحية على لوحة التحكم أو Search Console؟</h3></summary><p>للفحص الأولي لا أحتاج أكثر من رابط الموقع. لقياس النتائج أحتاج صلاحية قراءة على Search Console، وللتنفيذ صلاحية محرر أو مدير على المنصة حسب نطاق العمل، وأوضح سبب كل صلاحية قبل طلبها.</p></details>
 </div></section>
 
 <section class="service-block" aria-labelledby="service-contact"><div class="wrap"><div class="service-contact card"><span class="eyebrow">كيف نبدأ</span><h2 id="service-contact">أرسل رابط موقعك، وأرجع لك بنقطة البداية</h2><p>أرسل رابط الموقع والمنصة والسوق المستهدف والصفحات التي تريد تحسين ظهورها. أفحص الوضع الحالي وأرد عليك بما يستحق العمل أولًا، ثم نتفق على نطاق التنفيذ.</p>
