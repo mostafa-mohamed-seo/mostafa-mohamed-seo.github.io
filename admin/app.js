@@ -445,11 +445,13 @@
       '@type': 'Person',
       '@id': SITE + '/#person',
       'name': 'مصطفى محمد',
-      'alternateName': 'Mostafa Mohamed Mostafa',
+      'alternateName': 'Mostafa Mohamed',
       'jobTitle': 'أخصائي SEO',
       'url': SITE + '/',
       'image': SITE + '/img/mostafa.webp',
-      'sameAs': ['https://www.linkedin.com/in/mostafamohamed-seo'],
+      'email': 'mostafamohamed7512@gmail.com',
+      'telephone': '+201036009578',
+      'sameAs': ['https://www.linkedin.com/in/mostafamohamed-seo', 'https://github.com/mostafa-mohamed-seo'],
       'knowsAbout': ['SEO', 'سيو المتاجر الإلكترونية', 'السيو التقني', 'بحث الكلمات المفتاحية',
         'استراتيجية المحتوى', 'Schema Markup', 'سلة', 'زد', 'ووردبريس', 'WooCommerce', 'Shopify']
     }, {
@@ -620,7 +622,7 @@
       '<a class="back" href="/blog/">→ كل المقالات</a>\n' +
       '</div></section>';
     return pageShell({
-      title: cat.title,
+      title: cat.title + ' | مصطفى محمد',
       description: cat.description,
       url: url,
       ld: JSON.stringify({
@@ -634,7 +636,19 @@
           'inLanguage': 'ar',
           'isPartOf': { '@id': SITE + '/#website' },
           'mainEntity': { '@id': url + '#blog' },
+          'author': { '@id': SITE + '/#person' },
           'breadcrumb': { '@id': url + '#breadcrumbs' }
+        }, {
+          '@type': 'Person',
+          '@id': SITE + '/#person',
+          'name': 'مصطفى محمد',
+          'alternateName': 'Mostafa Mohamed',
+          'jobTitle': 'أخصائي SEO',
+          'url': SITE + '/',
+          'image': SITE + '/img/mostafa.webp',
+          'email': 'mostafamohamed7512@gmail.com',
+          'telephone': '+201036009578',
+          'sameAs': ['https://www.linkedin.com/in/mostafamohamed-seo', 'https://github.com/mostafa-mohamed-seo']
         }, {
           '@type': 'Blog',
           '@id': url + '#blog',
