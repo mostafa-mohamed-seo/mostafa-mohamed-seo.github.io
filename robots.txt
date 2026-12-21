@@ -1,7 +1,4 @@
-Sitemap: https://mostafa-mohamed-seo.github.io/sitemap/index.xml
-Sitemap: https://mostafa-mohamed-seo.github.io/sitemap.xml
-Sitemap: https://cdn.jsdelivr.net/gh/mostafa-mohamed-seo/mostafa-mohamed-seo.github.io@main/sitemap/pages.xml
-Sitemap: https://cdn.jsdelivr.net/gh/mostafa-mohamed-seo/mostafa-mohamed-seo.github.io@main/sitemap/articles.xml
-
 User-agent: *
 Allow: /
+
+Sitemap: https://mostafa-mohamed-seo.github.io/sitemap/index.xml
