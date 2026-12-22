@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Cairo;src:url('/fonts/cairo-ar.woff2') format('woff2');font-weight:400 900;font-display:block}
+html,body{margin:0;padding:0;width:1200px;height:440px;background:#0a0f1f}
+body{font-family:Cairo,sans-serif;-webkit-font-smoothing:antialiased}
+.stage{position:relative;width:1200px;height:440px;background:#0a0f1f;overflow:hidden}
+.panel{position:absolute;right:690px;top:60px;width:450px;height:320px;border-radius:26px;background:#101830;border:1.5px solid #243157}
+.divider{position:absolute;right:600px;top:70px;width:1.5px;height:300px;background:#243157}
+.copy{position:absolute;right:55px;top:64px;width:520px;height:312px;display:flex;flex-direction:column;justify-content:center;text-align:right}
+.eyebrow{color:#3ddc97;font-size:22px;font-weight:600}
+h1{margin:8px 0 10px;color:#eef2ff;font-size:47px;line-height:1.22;font-weight:800;letter-spacing:-.5px;text-align:right}
+p{margin:0;color:#a7b3d4;font-size:24px;font-weight:500;line-height:1.5}
+svg{position:absolute;right:690px;top:60px;z-index:2}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="panel"></div>
+  <svg width="450" height="320" viewBox="0 0 450 320" fill="none">
+    <!-- two market nodes -->
+    <rect x="58" y="62" width="150" height="96" rx="18" fill="#0d1526" stroke="#3ddc97" stroke-width="2.5"/>
+    <rect x="242" y="62" width="150" height="96" rx="18" fill="#0d1526" stroke="#6c8cff" stroke-width="2.5"/>
+    <circle cx="92" cy="96" r="13" stroke="#3ddc97" stroke-width="2.5"/>
+    <path d="M79 96h26M92 83c6 8 6 18 0 26M92 83c-6 8-6 18 0 26" stroke="#3ddc97" stroke-width="2"/>
+    <rect x="116" y="86" width="72" height="9" rx="4.5" fill="#eef2ff" opacity=".8"/>
+    <rect x="116" y="104" width="54" height="9" rx="4.5" fill="#a7b3d4" opacity=".5"/>
+    <circle cx="276" cy="96" r="13" stroke="#6c8cff" stroke-width="2.5"/>
+    <path d="M263 96h26M276 83c6 8 6 18 0 26M276 83c-6 8-6 18 0 26" stroke="#6c8cff" stroke-width="2"/>
+    <rect x="300" y="86" width="72" height="9" rx="4.5" fill="#eef2ff" opacity=".8"/>
+    <rect x="300" y="104" width="54" height="9" rx="4.5" fill="#a7b3d4" opacity=".5"/>
+    <!-- connecting path -->
+    <path d="M208 110h34" stroke="#3ddc97" stroke-width="2.5" stroke-dasharray="7 6"/>
+    <path d="M242 110l-8 -5v10z" fill="#3ddc97"/>
+    <!-- shipping route -->
+    <path d="M92 158v44c0 10 8 18 18 18h230c10 0 18-8 18-18v-44" stroke="#243157" stroke-width="2.5" stroke-dasharray="8 7"/>
+    <rect x="150" y="228" width="150" height="46" rx="14" fill="#0d1526" stroke="#3ddc97" stroke-width="2.5"/>
+    <rect x="170" y="246" width="70" height="10" rx="5" fill="#3ddc97" opacity=".75"/>
+    <rect x="252" y="246" width="28" height="10" rx="5" fill="#6c8cff" opacity=".75"/>
+  </svg>
+  <div class="divider"></div>
+  <div class="copy">
+    <div class="eyebrow">دليل عملي</div>
+    <h1>الأسواق المتعددة في سلة</h1>
+    <p>التفعيل، وإعدادات الشحن والدفع لكل سوق</p>
+  </div>
+</div>
+</body>
+</html>
