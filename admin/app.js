@@ -257,10 +257,13 @@
   /* ---------------- page templates ---------------- */
 
   var AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  function arDigits(x) {
+    return String(x).replace(/[0-9]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+c); });
+  }
   function arDate(iso) {
     var d = new Date(String(iso || '').slice(0, 10) + 'T00:00:00');
     if (isNaN(d.getTime())) return String(iso || '');
-    return d.getDate() + ' ' + AR_MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+    return arDigits(d.getDate()) + ' ' + AR_MONTHS[d.getMonth()] + ' ' + arDigits(d.getFullYear());
   }
   function cardMeta(a) {
     var pub = String(a.date || '').slice(0, 10);
@@ -498,7 +501,7 @@
       '<article class="art"><div class="wrap">\n' +
       '<nav class="crumbs" aria-label="مسار التنقل"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/blog/">المقالات</a><span aria-hidden="true">/</span>' + (cluster ? '<a href="/salla/">سلة</a>' : '<span>' + esc(a.title) + '</span>') + '</nav>\n' +
       '<header class="art-head">\n<h1>' + esc(a.title) + '</h1>\n' +
-      '<div class="art-meta"><span>بقلم <a href="/">مصطفى محمد</a></span><span>نُشر في <time dir="ltr" datetime="' + esc(date) + '">' + esc(arDate(date)) + '</time></span><span>آخر تحديث <time dir="ltr" datetime="' + esc(updated) + '">' + esc(arDate(updated)) + '</time></span><span>·</span><span>قراءة ' + rt + ' دقايق</span></div>\n' +
+      '<div class="art-meta"><span>بقلم <a href="/">مصطفى محمد</a></span><span>نُشر في <time datetime="' + esc(date) + '">' + esc(arDate(date)) + '</time></span><span>آخر تحديث <time datetime="' + esc(updated) + '">' + esc(arDate(updated)) + '</time></span><span>·</span><span>قراءة ' + arDigits(rt) + ' دقائق</span></div>\n' +
       (desc && !cluster ? '<p class="lede">' + esc(desc) + '</p>\n' : '') +
       '</header>\n' +
       (coverSrc ? '<figure class="art-cover"><img src="' + esc(coverSrc) + '" alt="' + esc(a.coverAlt || a.title) + '" width="' + coverW + '" height="' + coverH + '"></figure>\n' : '') +
