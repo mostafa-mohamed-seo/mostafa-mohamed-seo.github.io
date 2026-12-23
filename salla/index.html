@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="design1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -276,6 +276,8 @@ header.top.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.4)}
 @media(max-width:560px){.hub-topics,.hub-guides{grid-template-columns:1fr}.hub-block{margin-top:26px}.hub .lede{font-size:17px}.hub-topics>li,.hub-guide{padding:10px 13px}.hub-topics h3,.hub-guide h3{font-size:17px}.hub-topics p,.hub-guide p{font-size:14px}}
 .faq summary h3,.art-faq summary h3{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit;display:inline}
 </style>
+<link rel="stylesheet" href="../assets/premium.css">
+<link rel="stylesheet" href="../assets/design1.css">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -283,9 +285,8 @@ header.top.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.4)}
 <!-- End Google Tag Manager (noscript) -->
 <a class="skip" href="#main">تخطي إلى المحتوى</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="/" aria-label="مصطفى محمد، الصفحة الرئيسية">مصطفى <b>محمد</b></a>
-<nav id="site-nav" aria-label="التنقل الرئيسي"><ul>
-<li><a href="/#services">الخدمات</a></li><li><a href="/salla/">سلة</a></li><li><a href="/zid/">زد</a></li><li><a href="/#results">النتائج</a></li><li><a href="/#method">المنهجية</a></li><li><a href="/#experience">الخبرة</a></li><li><a href="/#tools">الأدوات</a></li><li><a href="/blog/">المقالات</a></li><li><a href="/#faq">أسئلة</a></li><li class="nav-wa"><a href="https://wa.me/201036009578" rel="noopener">واتساب</a></li></ul></nav>
+<a class="brand" href="/" aria-label="مصطفى محمد — الرئيسية"><svg class="mm-mark draw" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="lg-a" d="M11 50 V27 L21 39 L32 22"/><path class="lg-b" d="M32 22 L43 34 L54 14 V50"/><circle class="lg-dot" cx="54" cy="14" r="6"/></svg><span class="bname">مصطفى محمد<small dir="ltr">MOSTAFA · SEO</small></span></a>
+<nav id="site-nav" aria-label="التنقل الرئيسي"><ul><li><a href="/">الرئيسية</a></li><li><a href="/seo-services/">الخدمات</a></li><li><a class="on" aria-current="page" href="/salla/">سلة</a></li><li><a href="/zid/">زد</a></li><li><a href="/#results">النتائج</a></li><li><a href="/#experience">الخبرة</a></li><li><a href="/blog/">المقالات</a></li><li><a href="/en/" lang="en">English</a></li></ul></nav>
 <div class="top-r"><a class="lang" href="/en/" lang="en" aria-label="English homepage">English</a><a class="btn btn-p btn-sm" href="https://wa.me/201036009578" rel="noopener">واتساب</a><button type="button" class="burger" id="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="فتح القائمة" data-open="فتح القائمة" data-close="إغلاق القائمة"><span></span></button></div>
 </div></header>
 <main id="main">
@@ -335,5 +336,10 @@ header.top.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.4)}
 </main>
 <footer><div class="wrap"><span>© مصطفى محمد، أخصائي SEO</span><span><a href="/blog/">المقالات</a> · <a href="/seo-services/">خدمات تحسين محركات البحث</a> · <a href="https://www.linkedin.com/in/mostafamohamed-seo" rel="me noopener" lang="en">LinkedIn</a> · آخر تحديث: 21 ديسمبر 2026</span></div></footer>
 <script>(function(){var b=document.getElementById("menu-btn"),n=document.getElementById("site-nav");if(!b||!n)return;function set(o){n.classList.toggle("open",o);b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?b.dataset.close:b.dataset.open)}b.addEventListener("click",function(){set(!n.classList.contains("open"))});n.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&n.classList.contains("open")){set(false);b.focus()}});})();(function(){var h=document.querySelector("header.top");if(!h)return;function s(){h.classList.toggle("scrolled",window.scrollY>8)}s();window.addEventListener("scroll",s,{passive:true});})();</script>
+<script src="../assets/vendor/gsap.min.js" defer></script>
+<script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../assets/premium.js" defer></script>
+<script src="../assets/design1.js" defer></script>
+<a class="fab" href="https://wa.me/201036009578" target="_blank" rel="noopener" aria-label="كلمني واتساب"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>كلمني واتساب</a>
 </body>
 </html>
