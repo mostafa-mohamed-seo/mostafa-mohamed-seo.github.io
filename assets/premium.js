@@ -131,3 +131,18 @@
     io.observe(el);
   });
 })();
+
+/* Premium v10 pointer light — approved direction 1. Transform/opacity
+   and CSS variables only; disabled for reduced motion and coarse pointers. */
+(function () {
+  "use strict";
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  document.querySelectorAll(".hero, .service-hero, .card").forEach(function (el) {
+    el.addEventListener("pointermove", function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+      el.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
+    }, { passive: true });
+  });
+})();

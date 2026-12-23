@@ -242,3 +242,30 @@ h2{font-size:clamp(26px,2.8vw + 10px,40px)}
 @media(min-width:1600px){
   .wrap{max-width:1220px}
 }
+
+/* Premium v10 — approved direction 1 (site colours), published 2026-12-23.
+   Cinematic hero light, glass cards with pointer spotlight, button shine.
+   Palette, content, URLs and SEO markup unchanged. */
+.hero,.service-hero{position:relative;isolation:isolate}
+.hero::before,.service-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(560px 360px at var(--mx,78%) var(--my,18%),rgba(61,220,151,.16),transparent 64%),
+  radial-gradient(720px 460px at 8% 8%,rgba(36,49,87,.62),transparent 66%)}
+.hero::after,.service-hero::after{content:"";position:absolute;inset:auto 0 0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(61,220,151,.55),transparent)}
+header.top{background:rgba(10,15,31,.78);backdrop-filter:blur(20px) saturate(1.35)}
+.card,.facts li,.steps li,.job,.quote,.faq details,.track,.service-contact{
+  background:linear-gradient(160deg,rgba(238,242,255,.045),rgba(16,24,48,.92) 42%),#101830;
+  backdrop-filter:blur(10px)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s ease;
+  background:radial-gradient(320px 220px at var(--mx,50%) var(--my,50%),rgba(61,220,151,.14),transparent 65%)}
+.card:hover::after,.card:focus-within::after{opacity:1}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;transform:translateX(130%) skewX(-18deg);
+  background:linear-gradient(90deg,transparent,rgba(238,242,255,.34),transparent);transition:transform .65s ease}
+html[dir=ltr] .btn::after{transform:translateX(-130%) skewX(-18deg)}
+.btn:hover::after{transform:translateX(-130%) skewX(-18deg)}
+html[dir=ltr] .btn:hover::after{transform:translateX(130%) skewX(-18deg)}
+.pills li,.chips li{backdrop-filter:blur(8px);transition:border-color .25s ease,color .25s ease,transform .25s ease}
+.pills li:hover,.chips li:hover{border-color:#3DDC97;color:#EEF2FF;transform:translateY(-2px)}
+.contact{box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(238,242,255,.06)}
+@media(prefers-reduced-motion:reduce){.btn::after{display:none}}
