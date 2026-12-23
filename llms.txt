@@ -25,11 +25,13 @@
 - [بوليصة الشحن للمتاجر: معناها وتكلفتها وطريقة إصدارها في سلة](https://mostafa-mohamed-seo.github.io/blog/salla-shipping-labels/) — ما بوليصة الشحن، والفرق بينها وبين رسوم التوصيل، وكيف تُحتسب تكلفتها وتُصدر من سلة، وماذا تفعل إذا تأخر تتبع الشحنة عند العميل.
 - [شركات الشحن للمتاجر: كيف تختار الأنسب وتضبطها في سلة؟](https://mostafa-mohamed-seo.github.io/blog/salla-shipping-companies/) — قارن شركات الشحن بتغطية المدن والرسوم والدفع عند الاستلام، ثم اضبط ظهور كل شركة حسب الفرع والمدينة حتى لا تظهر خيارات لا تصل.
 - [المستودعات في المتاجر الإلكترونية: دورها وتجهيز الطلبات في سلة](https://mostafa-mohamed-seo.github.io/blog/salla-branches-warehouses/) — كيف تضبط فروع ومستودعات متجر سلة: الموقع على الخريطة، المخزون، مدة التجهيز، ولماذا يُسند الطلب إلى فرع غير الذي يجهّزه.
+- [الأسواق المتعددة في سلة: كيف تبيع في أكثر من سوق](https://mostafa-mohamed-seo.github.io/blog/salla-multiple-markets/) — دليل الأسواق المتعددة في سلة: التفعيل، والأقسام الثمانية لكل سوق، وما تراجعه في الشحن والدفع والفروع قبل إطلاق سوق جديد.
 
 ### زد
 
 - [تحسين متجر زد لمحركات البحث: دليل عملي خطوة بخطوة](https://mostafa-mohamed-seo.github.io/blog/zid-store-seo-guide/) — أين تجد إعدادات السيو في زد، وما تكتبه في عنوان كل صفحة ووصفها، وكيف تربط Search Console وترسل خريطة الموقع، وما لا تفعله زد عنك.
 - [الشحن في زد: كيف تضبط طرق التوصيل قبل أول طلب](https://mostafa-mohamed-seo.github.io/blog/zid-shipping-methods/) — الشحن في زد من اللوجستيات إلى صفحة الدفع: الطرق الأربع، والفرق بين لوجستيات زد والشحن المخصص، والمخزن والمناطق والأسعار.
+- [وصف المنتج في زد: ما تكتبه في كل حقل](https://mostafa-mohamed-seo.github.io/blog/zid-product-description/) — دليل حقول صفحة المنتج في زد: الاسم، والوصف المختصر والتفصيلي، وعنوان الصفحة ووصفها والرابط والكلمات المفتاحية، وما يُحفظ تلقائيًا.
 
 ### شوبيفاي
 
@@ -49,7 +51,7 @@
 
 - الأسواق: السعودية، الإمارات، الأردن، الكويت، قطر
 - المنصات: سلة، زد، شوبيفاي، ووردبريس (Elementor، Yoast SEO، Rank Math، WooCommerce)
-- الخدمات: سيو المتاجر الإلكترونية، سيو مواقع الخدمات، بحث الكلمات المفتاحية، السيو التقني، استراتيجية المحتوى، Schema Markup، تقارير Search Console وGA4، بناء متاجر ومواقع
+- الخدمات: SEO وAEO وGEO وE-E-A-T، سيو المتاجر الإلكترونية، سيو مواقع الخدمات، بحث الكلمات المفتاحية، السيو التقني، استراتيجية المحتوى، Schema Markup، تقارير Search Console وGA4، إنشاء وتصميم متاجر ومواقع، لوجو وهوية بصرية وبنرات
 - الأدوات: Semrush، Ahrefs، Google Keyword Planner، Screaming Frog، Search Console، GA4، Google Tag Manager
 - الخلفية البرمجية: عمل فترة على .NET
 - التواصل: زر واتساب في الموقع، البريد mostafamohamed7512@gmail.com
@@ -79,11 +81,13 @@
 - بوليصة الشحن للمتاجر: معناها وتكلفتها وطريقة إصدارها في سلة: https://mostafa-mohamed-seo.github.io/blog/salla-shipping-labels/
 - شركات الشحن للمتاجر: كيف تختار الأنسب وتضبطها في سلة؟: https://mostafa-mohamed-seo.github.io/blog/salla-shipping-companies/
 - المستودعات في المتاجر الإلكترونية: دورها وتجهيز الطلبات في سلة: https://mostafa-mohamed-seo.github.io/blog/salla-branches-warehouses/
+- الأسواق المتعددة في سلة: كيف تبيع في أكثر من سوق: https://mostafa-mohamed-seo.github.io/blog/salla-multiple-markets/
 
 ### زد
 
 - تحسين متجر زد لمحركات البحث: دليل عملي خطوة بخطوة: https://mostafa-mohamed-seo.github.io/blog/zid-store-seo-guide/
 - الشحن في زد: كيف تضبط طرق التوصيل قبل أول طلب: https://mostafa-mohamed-seo.github.io/blog/zid-shipping-methods/
+- وصف المنتج في زد: ما تكتبه في كل حقل: https://mostafa-mohamed-seo.github.io/blog/zid-product-description/
 
 ### شوبيفاي
 
@@ -103,7 +107,7 @@
 
 - Markets: Saudi Arabia, UAE, Jordan, Kuwait, Qatar
 - Platforms: Salla, Zid, Shopify, WordPress (Elementor, Yoast SEO, Rank Math, WooCommerce)
-- Services: e-commerce SEO, service website SEO, keyword research, technical SEO, content strategy, Schema Markup, Search Console and GA4 reporting, building stores and websites
+- Services: SEO, AEO, GEO and E-E-A-T, e-commerce SEO, service website SEO, keyword research, technical SEO, content strategy, Schema Markup, Search Console and GA4 reporting, creating and designing stores and websites, logos, visual identity and banners
 - Tools: Semrush, Ahrefs, Google Keyword Planner, Screaming Frog, Search Console, GA4, Google Tag Manager
 - Programming background: worked with .NET for a period
 - Contact: WhatsApp button on the site, email mostafamohamed7512@gmail.com
