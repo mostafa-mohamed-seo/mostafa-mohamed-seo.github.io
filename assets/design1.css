@@ -685,3 +685,5 @@ html.design1 .facts{margin-top:64px}
 #lb .lb-nav:hover{border-color:rgba(61,220,151,.6)}
 .res-stat small svg{width:15px;height:15px;color:#3ddc97;vertical-align:-2px;margin-inline-end:5px}
 html.design1 .art-meta span.art-author{background:none;border:0;padding:0;color:inherit}
+html.design1 .rel span{white-space:nowrap;font-size:12.5px}
+@media (max-width:640px){html.design1 .rel li a{flex-direction:column;gap:0}html.design1 .rel span{margin-top:6px}}
