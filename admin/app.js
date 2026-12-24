@@ -357,7 +357,7 @@
   var BURGER = '(function(){var b=document.getElementById("menu-btn"),n=document.getElementById("site-nav");if(!b||!n)return;function set(o){n.classList.toggle("open",o);b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?b.dataset.close:b.dataset.open)}b.addEventListener("click",function(){set(!n.classList.contains("open"))});n.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&n.classList.contains("open")){set(false);b.focus()}});})();(function(){var h=document.querySelector("header.top");if(!h)return;function s(){h.classList.toggle("scrolled",window.scrollY>8)}s();window.addEventListener("scroll",s,{passive:true});})();';
 
   function pageShell(o, A) {
-    return '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n' +
+    return '<!DOCTYPE html>\n<html lang="ar" dir="rtl" class="design1">\n<head>\n<meta charset="utf-8">\n' +
       '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
       '<title>' + esc(o.title) + '</title>\n' +
       '<meta name="description" content="' + esc(o.description) + '">\n' +
@@ -390,7 +390,7 @@
       '<link rel="preload" href="/fonts/cairo-ar.woff2" as="font" type="font/woff2" crossorigin>\n' +
       (o.headExtra || '') +
       (o.ld ? '<script type="application/ld+json">' + o.ld + '</script>\n' : '') +
-      '<style>\n' + A.css + '\n' + ARTICLE_CSS + ".brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;white-space:nowrap;min-height:44px}.brand .bname{display:block;line-height:1.2}.brand .bname small{display:block;font-size:10px;letter-spacing:.18em;color:#3DDC97;font-weight:700;margin-top:2px}.mm-mark{width:34px;height:34px;flex:none;overflow:visible}.mm-mark path{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.mm-mark .lg-a{stroke:#fff}.mm-mark .lg-b{stroke:#3DDC97}.mm-mark .lg-dot{fill:#3DDC97;stroke:#0A0F1F;stroke-width:2.2}@media (max-width:640px){.brand{font-size:16px}.mm-mark{width:30px;height:30px}}" + '\n</style>\n</head>\n<body>\n' +
+      '<style>\n' + A.css + '\n' + ARTICLE_CSS + ".brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;white-space:nowrap;min-height:44px}.brand .bname{display:block;line-height:1.2}.brand .bname small{display:block;font-size:10px;letter-spacing:.18em;color:#3DDC97;font-weight:700;margin-top:2px}.mm-mark{width:34px;height:34px;flex:none;overflow:visible}.mm-mark path{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.mm-mark .lg-a{stroke:#fff}.mm-mark .lg-b{stroke:#3DDC97}.mm-mark .lg-dot{fill:#3DDC97;stroke:#0A0F1F;stroke-width:2.2}@media (max-width:640px){.brand{font-size:16px}.mm-mark{width:30px;height:30px}}" + '\n</style>\n<link rel=\"stylesheet\" href=\"/assets/premium.css\">\n<link rel=\"stylesheet\" href=\"/assets/design1.css\">\n</head>\n<body>\n' +
       '<!-- Google Tag Manager (noscript) -->\n<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NQDD92TS" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n<!-- End Google Tag Manager (noscript) -->\n' +
       '<a class="skip" href="#main">تخطي إلى المحتوى</a>\n' +
       A.header + '\n' +
