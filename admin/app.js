@@ -354,7 +354,7 @@
     '@media(max-width:640px){.art-body{font-size:17px;line-height:1.95}.art-cover{border-radius:14px;margin-bottom:24px}}'
   ].join('\n');
 
-  var BURGER = '(function(){var b=document.getElementById("menu-btn"),n=document.getElementById("site-nav");if(!b||!n)return;function set(o){n.classList.toggle("open",o);b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?b.dataset.close:b.dataset.open)}b.addEventListener("click",function(){set(!n.classList.contains("open"))});n.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&n.classList.contains("open")){set(false);b.focus()}});})();(function(){var h=document.querySelector("header.top");if(!h)return;function s(){h.classList.toggle("scrolled",window.scrollY>8)}s();window.addEventListener("scroll",s,{passive:true});})();';
+  var BURGER = '(function(){var b=document.getElementById("menu-btn"),n=document.getElementById("site-nav");if(!b||!n)return;function set(o){n.classList.toggle("open",o);b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?b.dataset.close:b.dataset.open)}b.addEventListener("click",function(){set(!n.classList.contains("open"))});n.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&n.classList.contains("open")){set(false);b.focus()}});document.addEventListener("click",function(e){if(n.classList.contains("open")&&!e.target.closest("header.top"))set(false)});})();(function(){var h=document.querySelector("header.top");if(!h)return;function s(){h.classList.toggle("scrolled",window.scrollY>8)}s();window.addEventListener("scroll",s,{passive:true});})();';
 
   function pageShell(o, A) {
     return '<!DOCTYPE html>\n<html lang="ar" dir="rtl" class="design1">\n<head>\n<meta charset="utf-8">\n' +
@@ -501,7 +501,7 @@
       '<article class="art"><div class="wrap">\n' +
       '<nav class="crumbs" aria-label="مسار التنقل"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/blog/">المقالات</a><span aria-hidden="true">/</span>' + (cluster ? '<a href="/salla/">سلة</a>' : '<span>' + esc(a.title) + '</span>') + '</nav>\n' +
       '<header class="art-head">\n<h1>' + esc(a.title) + '</h1>\n' +
-      '<div class="art-meta"><span>بقلم <a href="/">مصطفى محمد</a></span><span>نُشر في <time datetime="' + esc(date) + '">' + esc(arDate(date)) + '</time></span><span>آخر تحديث <time datetime="' + esc(updated) + '">' + esc(arDate(updated)) + '</time></span><span>·</span><span>قراءة ' + arDigits(rt) + ' دقائق</span></div>\n' +
+      '<div class="art-meta"><span class="art-author">بقلم مصطفى محمد</span><span>نُشر في <time datetime="' + esc(date) + '">' + esc(arDate(date)) + '</time></span><span>آخر تحديث <time datetime="' + esc(updated) + '">' + esc(arDate(updated)) + '</time></span><span>·</span><span>قراءة ' + arDigits(rt) + ' دقائق</span></div>\n' +
       (desc && !cluster ? '<p class="lede">' + esc(desc) + '</p>\n' : '') +
       '</header>\n' +
       (coverSrc ? '<figure class="art-cover"><img src="' + esc(coverSrc) + '" alt="' + esc(a.coverAlt || a.title) + '" width="' + coverW + '" height="' + coverH + '"></figure>\n' : '') +
@@ -524,7 +524,7 @@
       (cluster ? '<p class="cluster-service"><a href="/seo-services/">خدمات سيو للمتاجر الإلكترونية ومواقع الخدمات</a></p>\n' : '') +
       catLine(a) +
       (rel.length ? '<section class="rel"><h2>مقالات ذات صلة</h2><ul>' + rel.map(function (r) {
-        return '<li><a href="/blog/' + r.slug + '/"><b>' + esc(r.title) + '</b><span>' + esc(r.date || '') + '</span></a></li>';
+        return '<li><a href="/blog/' + r.slug + '/"><b>' + esc(r.title) + '</b><span>' + (r.date ? esc(arDate(String(r.date).slice(0,10))) : '') + '</span></a></li>';
       }).join('') + '</ul></section>\n' : '') +
       '<a class="back" href="/blog/">→ كل المقالات</a>\n' +
       '</div></article>';

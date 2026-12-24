@@ -218,3 +218,7 @@
     });
   }
 })();
+/* close mobile menu on Escape and on outside click */
+(function(){function close(){var n=document.getElementById('site-nav'),b=document.querySelector('.burger');if(!n||!n.classList.contains('open'))return;n.classList.remove('open');if(b){b.setAttribute('aria-expanded','false');}}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+document.addEventListener('click',function(e){if(e.target.closest('header.top'))return;close();});})();
