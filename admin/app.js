@@ -390,7 +390,7 @@
       '<link rel="preload" href="/fonts/cairo-ar.woff2" as="font" type="font/woff2" crossorigin>\n' +
       (o.headExtra || '') +
       (o.ld ? '<script type="application/ld+json">' + o.ld + '</script>\n' : '') +
-      '<style>\n' + A.css + '\n' + ARTICLE_CSS + '\n</style>\n</head>\n<body>\n' +
+      '<style>\n' + A.css + '\n' + ARTICLE_CSS + ".brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;white-space:nowrap;min-height:44px}.brand .bname{display:block;line-height:1.2}.brand .bname small{display:block;font-size:10px;letter-spacing:.18em;color:#3DDC97;font-weight:700;margin-top:2px}.mm-mark{width:34px;height:34px;flex:none;overflow:visible}.mm-mark path{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.mm-mark .lg-a{stroke:#fff}.mm-mark .lg-b{stroke:#3DDC97}.mm-mark .lg-dot{fill:#3DDC97;stroke:#0A0F1F;stroke-width:2.2}@media (max-width:640px){.brand{font-size:16px}.mm-mark{width:30px;height:30px}}" + '\n</style>\n</head>\n<body>\n' +
       '<!-- Google Tag Manager (noscript) -->\n<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NQDD92TS" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n<!-- End Google Tag Manager (noscript) -->\n' +
       '<a class="skip" href="#main">تخطي إلى المحتوى</a>\n' +
       A.header + '\n' +
