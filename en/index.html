@@ -416,14 +416,7 @@ lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
 })();
 </script>
 <script>
-(function(){var b=document.getElementById('menu-btn'),n=document.getElementById('site-nav');if(!b||!n)return;
-function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?b.dataset.close:b.dataset.open)}
-b.addEventListener('click',function(){set(!n.classList.contains('open'))});
-n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}});
-document.addEventListener('click',function(e){if(n.classList.contains('open')&&!e.target.closest('header.top'))set(false)});
-window.matchMedia('(min-width:1001px)').addEventListener('change',function(){set(false)});
-})();
+
 </script>
 <script>
 (function(){
