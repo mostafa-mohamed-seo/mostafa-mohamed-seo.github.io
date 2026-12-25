@@ -7,46 +7,45 @@
 html,body{margin:0;padding:0;width:1200px;height:440px;background:#0a0f1f}
 body{font-family:Cairo,sans-serif;-webkit-font-smoothing:antialiased}
 .stage{position:relative;width:1200px;height:440px;background:#0a0f1f;overflow:hidden}
-.panel{position:absolute;right:690px;top:60px;width:450px;height:320px;border-radius:26px;background:#101830;border:1.5px solid #243157}
+.panel{position:absolute;right:700px;top:70px;width:430px;height:300px;border-radius:26px;background:#101830;border:1.5px solid #243157}
 .divider{position:absolute;right:600px;top:70px;width:1.5px;height:300px;background:#243157}
-.copy{position:absolute;right:55px;top:64px;width:520px;height:312px;display:flex;flex-direction:column;justify-content:center;text-align:right}
-.eyebrow{color:#3ddc97;font-size:22px;font-weight:600}
-h1{margin:8px 0 10px;color:#eef2ff;font-size:45px;line-height:1.22;font-weight:800;letter-spacing:-.5px;text-align:right}
-p{margin:0;color:#a7b3d4;font-size:24px;font-weight:500;line-height:1.5}
-svg{position:absolute;right:690px;top:60px;z-index:2}
+.copy{position:absolute;right:60px;top:70px;width:510px;height:300px;display:flex;flex-direction:column;justify-content:center;text-align:right}
+.eyebrow{color:#3ddc97;font-size:23px;font-weight:600}
+h1{margin:12px 0 14px;color:#eef2ff;font-size:46px;line-height:1.25;font-weight:800;letter-spacing:-.5px;text-align:right}
+p{margin:0;color:#a7b3d4;font-size:21px;font-weight:500;line-height:1.6}
+svg{position:absolute;right:700px;top:70px;z-index:2}
 </style>
 </head>
 <body>
 <div class="stage">
   <div class="panel"></div>
-  <svg width="450" height="320" viewBox="0 0 450 320" fill="none">
-    <!-- sitemap list -->
-    <rect x="52" y="52" width="176" height="216" rx="16" fill="#0d1526" stroke="#3ddc97" stroke-width="2.5"/>
-    <rect x="70" y="72" width="96" height="9" rx="4.5" fill="#3ddc97" opacity=".85"/>
-    <rect x="70" y="96" width="140" height="8" rx="4" fill="#a7b3d4" opacity=".55"/>
-    <rect x="70" y="118" width="120" height="8" rx="4" fill="#a7b3d4" opacity=".55"/>
-    <rect x="70" y="140" width="132" height="8" rx="4" fill="#a7b3d4" opacity=".55"/>
-    <rect x="70" y="162" width="108" height="8" rx="4" fill="#a7b3d4" opacity=".55"/>
-    <rect x="70" y="184" width="126" height="8" rx="4" fill="#a7b3d4" opacity=".55"/>
-    <rect x="70" y="222" width="86" height="26" rx="8" fill="#131e38" stroke="#243157" stroke-width="2"/>
-    <!-- arrow -->
-    <path d="M244 160h44" stroke="#6c8cff" stroke-width="3" stroke-dasharray="8 6"/>
-    <path d="M292 160l-11 -6v12z" fill="#6c8cff"/>
-    <!-- search result card -->
-    <rect x="306" y="104" width="104" height="112" rx="16" fill="#0d1526" stroke="#6c8cff" stroke-width="2.5"/>
-    <circle cx="358" cy="142" r="16" stroke="#6c8cff" stroke-width="2.5"/>
-    <path d="M370 154l12 12" stroke="#6c8cff" stroke-width="2.5" stroke-linecap="round"/>
-    <rect x="330" y="180" width="56" height="8" rx="4" fill="#eef2ff" opacity=".75"/>
-    <rect x="336" y="196" width="44" height="7" rx="3.5" fill="#a7b3d4" opacity=".5"/>
-    <!-- index check marks -->
-    <circle cx="358" cy="70" r="12" stroke="#3ddc97" stroke-width="2.5"/>
-    <path d="M352 70l4 4 8-8" stroke="#3ddc97" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <svg width="430" height="300" viewBox="0 0 430 300" fill="none">
+    <!-- search bar -->
+    <rect x="62" y="46" width="306" height="46" rx="23" fill="#0a0f1f" stroke="#243157" stroke-width="2"/>
+    <circle cx="88" cy="69" r="8" stroke="#a7b3d4" stroke-width="2.5" opacity=".7"/>
+    <path d="M94 75l7 7" stroke="#a7b3d4" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+    <rect x="112" y="64" width="150" height="10" rx="5" fill="#a7b3d4" opacity=".3"/>
+    <!-- store card -->
+    <rect x="62" y="118" width="306" height="150" rx="16" fill="#0a0f1f" stroke="#243157" stroke-width="2"/>
+    <!-- storefront -->
+    <path d="M96 148h104v14a16 16 0 0 1-32 0 16 16 0 0 1-32 0 16 16 0 0 1-32 0z" fill="#1b2545" stroke="#6c8cff" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M104 162v56h88v-56" stroke="#6c8cff" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="132" y="184" width="34" height="34" rx="4" fill="#3ddc97" opacity=".3"/>
+    <path d="M92 140l116 76" stroke="#ff6b6b" stroke-width="6" stroke-linecap="round"/>
+    <!-- blocked result rows -->
+    <rect x="222" y="146" width="120" height="9" rx="4.5" fill="#a7b3d4" opacity=".25"/>
+    <rect x="222" y="168" width="96" height="8" rx="4" fill="#a7b3d4" opacity=".18"/>
+    <rect x="222" y="188" width="110" height="8" rx="4" fill="#a7b3d4" opacity=".18"/>
+    <!-- status chip -->
+    <rect x="222" y="214" width="120" height="30" rx="15" fill="#101830" stroke="#3ddc97" stroke-width="2"/>
+    <circle cx="243" cy="229" r="6" fill="#3ddc97"/>
+    <rect x="258" y="224" width="66" height="9" rx="4.5" fill="#3ddc97" opacity=".6"/>
   </svg>
   <div class="divider"></div>
   <div class="copy">
     <div class="eyebrow">دليل عملي</div>
-    <h1>فهرسة متجر زد في جوجل</h1>
-    <p>من خريطة الموقع إلى Search Console</p>
+    <h1>المتجر مخفي عن البحث</h1>
+    <p>الإعداد، والتأكد منه، والفرق عن robots.txt</p>
   </div>
 </div>
 </body>

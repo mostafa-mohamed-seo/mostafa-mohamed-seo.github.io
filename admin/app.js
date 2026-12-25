@@ -188,6 +188,10 @@
     }).then(function (html) {
       var css = html.match(/<style>([\s\S]*?)<\/style>/);
       var head = html.match(/<header class="top">[\s\S]*?<\/header>/);
+      if (head) { // blog pages: mark المقالات as the current nav item, not الرئيسية
+        head = [head[0].replace('<a class="on" aria-current="page" href="/">', '<a href="/">')
+                           .replace('<a href="/blog/">', '<a class="on" aria-current="page" href="/blog/">')];
+      }
       var foot = html.match(/<footer>[\s\S]*?<\/footer>/);
       if (!css || !head || !foot) throw new Error('تصميم الموقع اتغيّر: مش لاقي الستايل أو الهيدر أو الفوتر');
       ASSETS = {
