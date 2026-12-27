@@ -28,11 +28,25 @@
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     return new TextDecoder().decode(bytes);
   }
+  function isBlob(v) {
+    return typeof Blob !== 'undefined' && v instanceof Blob;
+  }
+  function dataUrlParts(s) {
+    var m = /^data:([^;,]+)?(;base64)?,([\s\S]*)$/.exec(String(s || ''));
+    if (!m) return null;
+    var mime = m[1] || '';
+    var b64 = m[2] ? m[3].replace(/\s/g, '') : b64u(decodeURIComponent(m[3]));
+    return { mime: mime, b64: b64, ext: mime === 'image/jpeg' ? 'jpg' : (mime === 'image/png' ? 'png' : 'webp') };
+  }
+  function hasCover(a) {
+    return !!(a && (isBlob(a._coverBlob) || dataUrlParts(a._coverDataUrl) || a.cover));
+  }
   function blobToB64(blob) {
+    if (!isBlob(blob)) return Promise.reject(new Error('صورة الغلاف مش جاهزة للنشر. ارفع الصورة تاني أو احذفها وحاول مرة أخرى.'));
     return new Promise(function (res, rej) {
       var fr = new FileReader();
       fr.onload = function () { var s = String(fr.result); res(s.slice(s.indexOf(',') + 1)); };
-      fr.onerror = rej;
+      fr.onerror = function () { rej(new Error('مش قادر أقرأ صورة الغلاف. ارفع الصورة تاني وحاول مرة أخرى.')); };
       fr.readAsDataURL(blob);
     });
   }
@@ -818,6 +832,11 @@
   function loadLocal() {
     try { S.local = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}') || {}; }
     catch (e) { S.local = {}; }
+    // Blob لا يعيش داخل JSON: مسودات قديمة قد تحمل _coverBlob ككائن فارغ.
+    // الصورة نفسها محفوظة في _coverDataUrl ونسترجعها منه عند النشر.
+    Object.keys(S.local).forEach(function (k) {
+      if (S.local[k] && !isBlob(S.local[k]._coverBlob)) delete S.local[k]._coverBlob;
+    });
   }
   function saveLocal() {
     try { localStorage.setItem(DRAFT_KEY, JSON.stringify(S.local)); } catch (e) {}
@@ -987,7 +1006,7 @@
     if (words(a.body) < 30) out.push('نص المقال قصير جدًا');
     var dh = dialectHits(a.body);
     if (dh.length) out.push('اللغة لازم فصحى مبسطة: كلمات عامية (' + dh.join('، ') + ')');
-    if ((a._coverBlob || a.cover) && !a.coverAlt) out.push('النص البديل للصورة (alt) مطلوب');
+    if (hasCover(a) && !a.coverAlt) out.push('النص البديل للصورة (alt) مطلوب');
     return out;
   }
 
@@ -1004,7 +1023,7 @@
       { ok: !!a.keyword && bodyHas, t: 'الكلمة المفتاحية موجودة في نص المقال' },
       { ok: dh.length === 0, t: dh.length ? 'اللغة: كلمات عامية (' + dh.join('، ') + ')' : 'اللغة: فصحى مبسطة بلا كلمات عامية' },
       { ok: !!a.slug && slugOk(a.slug) && !slugTaken(a.slug), t: 'الرابط صالح ومش مستخدم' },
-      { ok: !(a._coverBlob || a.cover) || !!a.coverAlt, t: (a._coverBlob || a.cover) ? 'فيه نص بديل للصورة' : 'مفيش صورة غلاف (اختياري)' }
+      { ok: !hasCover(a) || !!a.coverAlt, t: hasCover(a) ? 'فيه نص بديل للصورة' : 'مفيش صورة غلاف (اختياري)' }
     ];
     $('#checks').innerHTML = items.map(function (i) {
       return '<li class="' + (i.ok ? 'ok' : 'no') + '"><span class="ic">' + (i.ok ? '✓' : '!') + '</span><span>' + esc(i.t) + '</span></li>';
@@ -1114,10 +1133,19 @@
     var A, existing, coverPath = a.cover || '', coverB64 = null;
 
     var prepCover = Promise.resolve();
-    if (a._coverBlob) {
+    var hasNewCover = false;
+    if (isBlob(a._coverBlob)) {
+      hasNewCover = true;
       coverPath = 'img/articles/' + a.slug + '-cover.' + (a._coverExt || 'webp');
       prepCover = blobToB64(a._coverBlob).then(function (b64) { coverB64 = b64; });
+    } else if (dataUrlParts(a._coverDataUrl)) {
+      // مسودة محفوظة: الصورة موجودة كـ data URL بعد ما الـ Blob ضاع في JSON.
+      var parts = dataUrlParts(a._coverDataUrl);
+      hasNewCover = true;
+      coverPath = 'img/articles/' + a.slug + '-cover.' + (a._coverExt || parts.ext);
+      coverB64 = parts.b64;
     }
+    // غير كده: رابط/مسار صورة موجود يفضل زي ما هو، أو مفيش صورة أصلاً.
 
     prepCover
       .then(function () { return assets(); })
@@ -1143,8 +1171,8 @@
           }
           if (steps.length) rec.howTo = { name: a.howTo.name, steps: steps };
         }
-        if (a.coverJpg && !a._coverBlob) rec.coverJpg = a.coverJpg;
-        if (a._coverBlob) { rec.coverW = a.coverW || 1600; rec.coverH = a.coverH || 900; }
+        if (a.coverJpg && !hasNewCover) rec.coverJpg = a.coverJpg;
+        if (hasNewCover) { rec.coverW = a.coverW || 1600; rec.coverH = a.coverH || 900; }
         var all = allArticles().filter(function (x) { return x.slug !== a.slug && x.slug !== oldSlug; });
         all.push(rec);
         var files = [
@@ -1174,7 +1202,9 @@
       })
       .catch(function (e) {
         setBusy(false);
-        toast('النشر فشل: ' + e.message, 'err');
+        var msg = e && e.message ? e.message : '';
+        if (/FileReader|Blob|readAsDataURL/i.test(msg)) msg = 'مشكلة في صورة الغلاف. ارفع الصورة تاني أو احذفها وحاول النشر مرة أخرى.';
+        toast('النشر فشل: ' + (msg || 'حصلت مشكلة غير متوقعة، حاول مرة أخرى.'), 'err');
       });
   }
 
@@ -1182,7 +1212,11 @@
     var a = readForm();
     if (!a.slug) { toast('اكتب رابط الصفحة الأول عشان أقدر أحفظ', 'err'); return; }
     a.status = 'draft';
-    S.local[a.slug] = a;
+    // لا نحفظ Blob في localStorage (بيتحول لكائن فارغ وبيكسر النشر بعدين)؛
+    // _coverDataUrl كفاية لاسترجاع الصورة.
+    var draft = Object.assign({}, a);
+    delete draft._coverBlob;
+    S.local[a.slug] = draft;
     saveLocal();
     toast('اتحفظت مسودة على المتصفح ده ✓', 'ok');
     refresh();
