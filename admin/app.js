@@ -874,10 +874,12 @@
   }
 
   function refresh() {
+    loadLocal();
     return listSources().then(function (list) {
       S.articles = list;
       renderList();
     }).catch(function (e) {
+      renderList();
       toast('مشكلة في القراءة من جيت هاب: ' + e.message, 'err');
     });
   }
@@ -911,6 +913,7 @@
   }
 
   function readForm() {
+    S.editing = S.editing || emptyArticle();
     return {
       title: $('#f-title').value.trim(),
       seoTitle: $('#f-seo-title').value.trim(),

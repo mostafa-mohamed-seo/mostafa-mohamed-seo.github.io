@@ -4,26 +4,117 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>لوحة تحكم المقالات | مصطفى محمد</title>
+<title>داش بورد موقع مصطفى محمد</title>
 <meta name="theme-color" content="#0a0f1f">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/admin/style.css">
+<link rel="stylesheet" href="/admin/dashboard.css">
 </head>
 <body>
 
 <header class="top"><div class="wrap">
-  <div class="brand"><span class="dot" id="conn-dot" aria-hidden="true"></span>لوحة تحكم <b>المقالات</b></div>
+  <div class="brand"><span class="dot" id="conn-dot" aria-hidden="true"></span>داش بورد <b>موقع مصطفى محمد</b></div>
   <div class="top-r">
-    <a class="btn btn-ghost btn-sm" href="/" target="_blank" rel="noopener">الموقع ↗</a>
+    <a class="btn btn-ghost btn-sm" href="/" target="_blank" rel="noopener">زيارة الموقع ↗</a>
     <button type="button" class="btn btn-o btn-sm" id="btn-settings">الإعدادات</button>
     <button type="button" class="btn btn-p btn-sm" id="btn-new">+ مقال جديد</button>
   </div>
 </div></header>
 
-<main class="wrap">
+
+<div class="dash-shell">
+  <aside class="dash-side" aria-label="أقسام الداش بورد">
+    <div class="dash-side-head"><strong>التحكم في الموقع</strong><span>GitHub Pages · بياناتك المحلية في متصفحك</span></div>
+    <nav class="dash-nav" id="dash-nav">
+      <div class="dash-nav-group">إدارة المحتوى</div>
+      <button type="button" data-section="overview" class="active">النظرة العامة</button>
+      <button type="button" data-section="homepage">الصفحة الرئيسية</button>
+      <button type="button" data-section="articles">المقالات والمحرر</button>
+      <button type="button" data-section="services">الخدمات</button>
+      <button type="button" data-section="faqs">الأسئلة الشائعة</button>
+      <button type="button" data-section="testimonials">آراء العملاء</button>
+      <button type="button" data-section="page-seo">SEO الصفحات</button>
+      <button type="button" data-section="preview">المعاينة</button>
+      <div class="dash-nav-group">المتابعة والنمو</div>
+      <button type="button" data-section="health">صحة الموقع</button>
+      <button type="button" data-section="stats">الإحصائيات</button>
+      <button type="button" data-section="clients">العملاء والرسائل</button>
+      <button type="button" data-section="tasks">المهام</button>
+      <button type="button" data-section="media">الميديا</button>
+      <button type="button" data-section="seo-tools">أدوات SEO</button>
+      <div class="dash-nav-group">النظام والنشر</div>
+      <button type="button" data-section="publish-center">مركز النشر</button>
+      <button type="button" data-section="backups">النسخ والاسترجاع</button>
+      <button type="button" data-section="settings">الإعدادات والاتصال</button>
+      <button type="button" data-section="log">السجل</button>
+    </nav>
+    <div class="dash-side-note">التوكن والمسودات والعملاء والمهام لا تُحفظ على GitHub؛ مكانها متصفحك فقط. النشر الفعلي للمقالات يتم بتوكنك المحلي.</div>
+  </aside>
+  <div class="dash-content">
+<main class="wrap dash-main">
+
+
+  <section class="dash-section" data-dash-section="overview">
+    <div class="list-head"><div><h1>النظرة العامة</h1><p class="sub">حالة الموقع والمحتوى من الملفات الحية، من دون أرقام مخترعة.</p></div><button type="button" class="btn btn-o btn-sm" id="dash-refresh-overview">تحديث الحالة</button></div>
+    <div class="dash-stats" id="dash-overview-stats"></div>
+    <div class="dash-grid2">
+      <div class="card"><h2>ابدأ من هنا</h2><p class="sub">أهم إجراءات التحكم اليومية.</p><div class="dash-actions">
+        <button type="button" class="btn btn-p" data-go="articles">تحرير المقالات</button>
+        <button type="button" class="btn btn-o" data-go="health">فحص صحة الموقع</button>
+        <button type="button" class="btn btn-o" data-go="page-seo">مراجعة SEO الصفحات</button>
+        <button type="button" class="btn btn-o" data-go="seo-tools">robots وllms والسايت ماب</button>
+      </div></div>
+      <div class="card"><h2>حدود نسخة GitHub Pages</h2><p class="sub">المقالات تُنشر فعلياً بتوكن GitHub المحلي. الخدمات والأسئلة والآراء والعملاء والمهام والإحصائيات اليدوية مسودات محلية في هذا المتصفح، لأن GitHub Pages لا يوفر قاعدة بيانات خاصة. صدّر نسخة احتياطية قبل تغيير الجهاز أو مسح المتصفح.</p></div>
+    </div>
+    <div class="card" style="margin-top:18px"><h2>أحدث المقالات في السايت ماب</h2><div id="dash-latest-articles" class="dash-list">جارٍ القراءة من الموقع الحي…</div></div>
+  </section>
+
+  <section class="dash-section hide" data-dash-section="services"><div class="list-head"><div><h1>الخدمات</h1><p class="sub">مسودات محلية لصياغة الخدمات وترتيبها قبل اعتمادها على صفحات الموقع.</p></div></div><div id="dash-services"></div></section>
+  <section class="dash-section hide" data-dash-section="faqs"><div class="list-head"><div><h1>الأسئلة الشائعة</h1><p class="sub">مسودات محلية للأسئلة وإجاباتها.</p></div></div><div id="dash-faqs"></div></section>
+  <section class="dash-section hide" data-dash-section="testimonials"><div class="list-head"><div><h1>آراء العملاء</h1><p class="sub">مسودات محلية؛ لا تضف رأياً منسوباً لعميل إلا بنصه وموافقته.</p></div></div><div id="dash-testimonials"></div></section>
+
+  <section class="dash-section hide" data-dash-section="page-seo">
+    <div class="list-head"><div><h1>SEO الصفحات</h1><p class="sub">اقرأ العنوان والوصف الحاليين من الصفحة الحية، عدّلهما كمسودة، وانشرهما بتوكنك بعد التأكيد.</p></div></div>
+    <div class="card"><div class="two"><div class="field"><label for="dash-page-path">الصفحة</label><select id="dash-page-path"><option value="index.html">الرئيسية</option><option value="seo-services/index.html">خدمات SEO</option><option value="salla/index.html">سلة</option><option value="zid/index.html">زد</option><option value="blog/index.html">المقالات</option><option value="en/index.html">English</option></select></div><div class="field"><label>&nbsp;</label><button type="button" class="btn btn-o" id="dash-page-load">قراءة الصفحة الحية</button></div></div>
+    <div class="field"><label for="dash-page-title">عنوان الصفحة</label><input type="text" id="dash-page-title"></div>
+    <div class="field"><label for="dash-page-desc">وصف الصفحة</label><textarea id="dash-page-desc" rows="3"></textarea></div>
+    <div id="dash-page-meta" class="dash-list"></div>
+    <div class="form-actions"><button type="button" class="btn btn-p" id="dash-page-publish">نشر العنوان والوصف بتوكني</button><button type="button" class="btn btn-o" id="dash-page-save">حفظ مسودة محلية</button></div>
+    <p class="hint">النشر يغيّر title وmeta description وog/twitter المقابلة فقط إن وُجدت، ولا يغيّر رابط الصفحة أو محتواها.</p></div>
+  </section>
+
+  <section class="dash-section hide" data-dash-section="health"><div class="list-head"><div><h1>صحة الموقع</h1><p class="sub">فحص حي للصفحات الأساسية والملفات التقنية من المتصفح.</p></div><button type="button" class="btn btn-p btn-sm" id="dash-health-run">تشغيل الفحص</button></div><div id="dash-health-results" class="dash-list">لم يُشغّل الفحص بعد في هذه الجلسة.</div></section>
+
+  <section class="dash-section hide" data-dash-section="stats"><div class="list-head"><div><h1>الإحصائيات</h1><p class="sub">لقطة يدوية تحفظها في متصفحك من Search Console وGA4؛ لا اتصال مباشر ولا أرقام تقديرية.</p></div></div><div class="card"><div class="dash-form-grid">
+    <div class="field"><label>الفترة</label><input type="text" id="stat-period" placeholder="آخر 28 يوم"></div>
+    <div class="field"><label>النقرات</label><input type="text" inputmode="numeric" id="stat-clicks"></div>
+    <div class="field"><label>الظهور</label><input type="text" inputmode="numeric" id="stat-impressions"></div>
+    <div class="field"><label>متوسط المركز</label><input type="text" inputmode="decimal" id="stat-position"></div>
+    <div class="field"><label>المستخدمون GA4</label><input type="text" inputmode="numeric" id="stat-users"></div>
+    <div class="field"><label>الجلسات GA4</label><input type="text" inputmode="numeric" id="stat-sessions"></div>
+  </div><div class="form-actions"><button type="button" class="btn btn-p" id="dash-stat-save">حفظ اللقطة محلياً</button><a class="btn btn-o" href="https://search.google.com/search-console/" target="_blank" rel="noopener">فتح Search Console</a><a class="btn btn-o" href="https://analytics.google.com/" target="_blank" rel="noopener">فتح GA4</a></div><div id="dash-stat-current" class="dash-list" style="margin-top:16px"></div></div></section>
+
+  <section class="dash-section hide" data-dash-section="clients"><div class="list-head"><div><h1>العملاء والرسائل</h1><p class="sub">سجل محلي خاص في هذا المتصفح فقط.</p></div></div><div id="dash-clients"></div></section>
+  <section class="dash-section hide" data-dash-section="tasks"><div class="list-head"><div><h1>المهام</h1><p class="sub">مهام متابعة محلية مرتبطة بالموقع والعملاء والمقالات.</p></div></div><div id="dash-tasks"></div></section>
+
+  <section class="dash-section hide" data-dash-section="media"><div class="list-head"><div><h1>الميديا</h1><p class="sub">صور الصفحات الأساسية الحية ونصوصها البديلة.</p></div><button type="button" class="btn btn-p btn-sm" id="dash-media-run">مسح الصور</button></div><div id="dash-media-results" class="dash-media-grid">لم يُمسح بعد.</div></section>
+
+  <section class="dash-section hide" data-dash-section="seo-tools"><div class="list-head"><div><h1>أدوات SEO</h1><p class="sub">قراءة robots.txt وllms.txt والسايت ماب من الموقع الحي، وتحرير أول ملفين كمسودة أو نشر بتوكنك.</p></div><button type="button" class="btn btn-o btn-sm" id="dash-tools-load">قراءة الملفات الحية</button></div>
+    <div class="dash-grid2"><div class="card"><h2>robots.txt</h2><textarea id="dash-robots" rows="12" dir="ltr"></textarea><div class="form-actions"><button type="button" class="btn btn-p" data-publish-tool="robots.txt">نشر بتوكني</button><button type="button" class="btn btn-o" data-download-tool="robots.txt">تنزيل</button></div></div>
+    <div class="card"><h2>llms.txt</h2><textarea id="dash-llms" rows="12" dir="auto"></textarea><div class="form-actions"><button type="button" class="btn btn-p" data-publish-tool="llms.txt">نشر بتوكني</button><button type="button" class="btn btn-o" data-download-tool="llms.txt">تنزيل</button></div></div></div>
+    <div class="card" style="margin-top:18px"><h2>السايت ماب</h2><div id="dash-sitemap-summary" class="dash-list">اقرأ الملفات الحية لعرض الملخص.</div></div>
+  </section>
+
+  <section class="dash-section hide" data-dash-section="backups"><div class="list-head"><div><h1>النسخ الاحتياطي والاسترجاع</h1><p class="sub">صدّر بيانات الداش بورد المحلية ومسودات المقالات، أو استورد نسخة سابقة. التوكن لا يدخل في النسخة أبداً.</p></div></div><div class="card"><div class="dash-actions"><button type="button" class="btn btn-p" id="dash-backup-export">تنزيل نسخة احتياطية JSON</button><label class="btn btn-o" for="dash-backup-import">استيراد نسخة</label><input type="file" id="dash-backup-import" accept="application/json" class="sr"></div><p class="hint" id="dash-backup-msg"></p><div class="note" style="margin-top:16px">نسخة لوحة المقالات القديمة محفوظة في تاريخ Git قبل هذا الاستبدال عند commit <span class="mono">0b148e7d6a00c3d0d64eb4f42ecab35c875bd1b4</span>. الاسترجاع يكون من GitHub بإعادة ملفات admin الثلاثة من ذلك الـcommit، لا من هذه الصفحة.</div></div></section>
+
+
+  <section class="dash-section hide" data-dash-section="homepage"><div class="list-head"><div><h1>الصفحة الرئيسية</h1><p class="sub">مسودة محلية لعناصر الواجهة وأزرار التواصل والصورة؛ لا تغيّر الموقع الحي حتى تُعتمد وتُنشر.</p></div></div><div id="dash-homepage"></div></section>
+  <section class="dash-section hide" data-dash-section="preview"><div class="list-head"><div><h1>المعاينة</h1><p class="sub">الموقع الحي كما هو الآن، وملخص مسودات الخدمات والأسئلة المحلية أسفله.</p></div><div class="seg"><button type="button" id="dash-prev-desk" aria-pressed="true">كمبيوتر</button><button type="button" id="dash-prev-mob" aria-pressed="false">موبايل</button></div></div><div class="prev-frame" id="dash-preview-frame"><iframe id="dash-preview" title="معاينة الموقع الحي" src="/"></iframe></div><div class="card" style="margin-top:18px"><h2>مسودات محلية ظاهرة في المعاينة</h2><div id="dash-preview-local" class="dash-list"></div></div></section>
+  <section class="dash-section hide" data-dash-section="publish-center"><div class="list-head"><div><h1>مركز النشر</h1><p class="sub">راجع ما سينشر قبل أي commit. المقالات وSEO الصفحات وrobots وllms تُنشر بتوكنك المحلي؛ باقي الأقسام مسودات محلية.</p></div><button type="button" class="btn btn-o btn-sm" id="dash-publish-review">مراجعة التغييرات</button></div><div id="dash-publish-summary" class="dash-list">اضغط مراجعة التغييرات.</div><div class="card" style="margin-top:18px"><h2>خطوات النشر الآمن</h2><ol class="steps"><li>راجع المسودة والمعاينة والدرجات.</li><li>تأكد أن التوكن Fine-grained ومقتصر على مستودع الموقع وصلاحية Contents.</li><li>انشر من قسم المقالات أو SEO الصفحات أو أدوات SEO بعد التأكيد.</li><li>افتح الرابط الحي وتحقق منه بعد ظهور commit.</li></ol></div></section>
+  <section class="dash-section hide" data-dash-section="log"><div class="list-head"><div><h1>السجل</h1><p class="sub">سجل محلي لإجراءات هذه النسخة في متصفحك.</p></div></div><div id="dash-log"></div></section>
 
   <!-- ===== connection banner ===== -->
-  <div id="gate" class="card hide" style="max-width:640px;margin:40px auto">
+  <div id="gate" class="card hide dash-article-view" style="max-width:640px;margin:40px auto">
     <h2>اربط اللوحة بحساب جيت هاب</h2>
     <p class="sub">عشان اللوحة تنشر على الموقع لازم توكن من حسابك على جيت هاب. بيتخزن في المتصفح ده بس، ومش بيتبعت لأي حد.</p>
     <div class="field">
@@ -39,7 +130,7 @@
   </div>
 
   <!-- ===== list view ===== -->
-  <section id="view-list" class="hide">
+  <section id="view-list" class="hide dash-article-view">
     <div class="list-head">
       <div>
         <h1>المقالات</h1>
@@ -48,6 +139,7 @@
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button type="button" class="btn btn-o btn-sm" id="btn-refresh">تحديث</button>
         <button type="button" class="btn btn-o btn-sm" id="btn-rebuild">إعادة بناء كل الصفحات</button>
+        <button type="button" class="btn btn-o btn-sm" id="dash-import-salla">استيراد مقال سلة الحي</button>
       </div>
     </div>
     <div class="rows" id="rows"></div>
@@ -57,7 +149,7 @@
   </section>
 
   <!-- ===== editor view ===== -->
-  <section id="view-edit" class="hide">
+  <section id="view-edit" class="hide dash-article-view">
     <div class="list-head">
       <div>
         <h1 id="edit-title">مقال جديد</h1>
@@ -161,6 +253,12 @@
           <p class="hint">اختياري. كل سؤال في سطر، والسؤال والجواب بينهم <code class="mono">|</code>. بتظهر في آخر المقال وبتتحول لـ FAQ schema، ودي اللي جوجل ومساعدات الذكاء الاصطناعي بيقتبسوها.</p>
         </div>
 
+
+        <div class="card dash-score-card" style="background:#0c1428;padding:14px 16px;margin-bottom:14px">
+          <h2 style="font-size:14px;margin-bottom:8px">درجات التحسين الحية</h2>
+          <div class="dash-scores" id="dash-scores"></div>
+          <ul class="checks" id="dash-score-notes"></ul>
+        </div>
         <div class="card" style="background:#0c1428;padding:14px 16px;margin-bottom:4px">
           <h2 style="font-size:14px;margin-bottom:8px">فحص سيو سريع</h2>
           <ul class="checks" id="checks"></ul>
@@ -211,7 +309,7 @@
   </section>
 
   <!-- ===== settings view ===== -->
-  <section id="view-settings" class="hide">
+  <section id="view-settings" class="hide dash-settings-view">
     <div class="list-head">
       <div><h1>الإعدادات</h1><p class="sub">الاتصال بجيت هاب وإزاي تعمل توكن.</p></div>
       <button type="button" class="btn btn-o btn-sm" id="btn-back2">→ رجوع</button>
@@ -248,9 +346,12 @@
   </section>
 
 </main>
+  </div>
+</div>
 
 <div class="toast" id="toast" aria-live="polite"></div>
 
 <script src="/admin/app.js"></script>
+<script src="/admin/dashboard.js"></script>
 </body>
 </html>
