@@ -221,12 +221,127 @@
   }
 
   /* ---------------- body renderer ---------------- */
+  function cleanHref(href) {
+    var h = String(href || '').trim();
+    if (!h) return '';
+    /* Google Docs wraps links as google.com/url?q=<real>&sa=D... */
+    var m = h.match(/^https?:\/\/(?:www\.)?google\.[^/]+\/url\?([^#]*)/i);
+    if (m) {
+      var q = m[1].match(/(?:^|&)q=([^&]*)/);
+      if (q) { try { h = decodeURIComponent(q[1].replace(/\+/g, ' ')); } catch (e) { h = q[1]; } }
+    }
+    if (/^(https?:\/\/|mailto:|tel:|\/|#)/i.test(h)) return h;
+    return '';
+  }
+
   function inline(t) {
-    var s = esc(t);
+    /* typed HTML links/bold survive: lift them out before escaping */
+    var stash = [];
+    var src = String(t == null ? '' : t).replace(/<a\s+[^>]*href\s*=\s*(?:"([^"]*)"|'([^']*)')[^>]*>([\s\S]*?)<\/a>/gi, function (all, dq, sq, txt) {
+      var href = cleanHref(dq || sq || '');
+      var label = txt.replace(/<[^>]+>/g, '').trim();
+      if (!href || !label) return label;
+      stash.push('<a href="' + esc(href) + '" rel="noopener">' + esc(label) + '</a>');
+      return '\u0001' + (stash.length - 1) + '\u0002';
+    }).replace(/<(strong|b|em|i)>([\s\S]*?)<\/\1>/gi, function (all, tag, txt) {
+      var inner = txt.replace(/<[^>]+>/g, '');
+      var el = /^(strong|b)$/i.test(tag) ? 'strong' : 'em';
+      stash.push('<' + el + '>' + esc(inner) + '</' + el + '>');
+      return '\u0001' + (stash.length - 1) + '\u0002';
+    });
+    var s = esc(src);
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>');
-    s = s.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/|#)[^\s)]*)\)/g, '<a href="$2" rel="noopener">$1</a>');
+    s = s.replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:|tel:|\/|#)[^\s)]*)\)/g, function (all, label, href) {
+      var h = cleanHref(href.replace(/&amp;/g, '&'));
+      return h ? '<a href="' + esc(h) + '" rel="noopener">' + label + '</a>' : label;
+    });
+    s = s.replace(/\u0001(\d+)\u0002/g, function (all, i) { return stash[+i] || ''; });
     return s;
+  }
+
+  /* Google Docs paste: clipboard HTML -> editor markdown, keeping anchor links */
+  function htmlToMarkdown(html) {
+    var doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
+    function styleHas(el, prop, val) {
+      var st = (el.getAttribute && el.getAttribute('style')) || '';
+      return new RegExp(prop + '\\s*:\\s*[^;]*' + val, 'i').test(st);
+    }
+    function inl(node) {
+      var out = '';
+      Array.prototype.forEach.call(node.childNodes, function (n) {
+        if (n.nodeType === 3) { out += n.nodeValue.replace(/\s+/g, ' '); return; }
+        if (n.nodeType !== 1) return;
+        var tag = n.tagName.toLowerCase();
+        if (tag === 'script' || tag === 'style' || tag === 'img') return;
+        if (tag === 'br') { out += ' '; return; }
+        var inner = inl(n);
+        if (tag === 'a') {
+          var href = cleanHref(n.getAttribute('href') || '');
+          var label = inner.trim().replace(/[\[\]]/g, '');
+          out += (href && label) ? '[' + label + '](' + href.replace(/\)/g, '%29') + ')' : inner;
+          return;
+        }
+        var bold = tag === 'strong' || tag === 'b' || styleHas(n, 'font-weight', '(bold|[6-9]00)');
+        var italic = tag === 'em' || tag === 'i' || styleHas(n, 'font-style', 'italic');
+        var t = inner.trim();
+        if (t && bold) inner = inner.replace(t, '**' + t + '**');
+        if (t && italic) inner = inner.replace(t, '*' + t.replace(/\*\*/g, '') + '*');
+        out += inner;
+      });
+      return out;
+    }
+    var blocks = [];
+    function walk(node) {
+      Array.prototype.forEach.call(node.childNodes, function (n) {
+        if (n.nodeType === 3) {
+          if (n.nodeValue.trim()) blocks.push(n.nodeValue.replace(/\s+/g, ' ').trim());
+          return;
+        }
+        if (n.nodeType !== 1) return;
+        var tag = n.tagName.toLowerCase();
+        if (tag === 'script' || tag === 'style' || tag === 'meta' || tag === 'link') return;
+        if (/^h[1-6]$/.test(tag)) {
+          var h = inl(n).trim();
+          if (h) blocks.push((tag === 'h1' || tag === 'h2' ? '## ' : '### ') + h);
+          return;
+        }
+        if (tag === 'ul' || tag === 'ol') {
+          var items = [];
+          Array.prototype.forEach.call(n.querySelectorAll(':scope > li'), function (li, i) {
+            var clone = li.cloneNode(true);
+            Array.prototype.forEach.call(clone.querySelectorAll('ul,ol'), function (sub) { sub.remove(); });
+            var txt = inl(clone).trim();
+            if (txt) items.push((tag === 'ol' ? (i + 1) + '. ' : '- ') + txt);
+            Array.prototype.forEach.call(li.querySelectorAll(':scope > ul > li, :scope > ol > li'), function (sub) {
+              var st = inl(sub).trim();
+              if (st) items.push('- ' + st);
+            });
+          });
+          if (items.length) blocks.push(items.join('\n'));
+          return;
+        }
+        if (tag === 'blockquote') {
+          var bq = inl(n).trim();
+          if (bq) blocks.push('> ' + bq);
+          return;
+        }
+        if (tag === 'p' || tag === 'div' || tag === 'section' || tag === 'article' || tag === 'tr') {
+          var hasBlock = n.querySelector && n.querySelector('p,div,ul,ol,h1,h2,h3,h4,h5,h6,blockquote,table');
+          if (hasBlock && tag !== 'p') { walk(n); return; }
+          var txt2 = inl(n).trim();
+          if (txt2) blocks.push(txt2);
+          return;
+        }
+        if (tag === 'table' || tag === 'tbody' || tag === 'thead' || tag === 'body' || tag === 'html') { walk(n); return; }
+        /* Google Docs wraps everything in <b id="docs-internal-guid-..."> */
+        if (n.querySelector && n.querySelector('p,div,ul,ol,h1,h2,h3,h4,h5,h6,blockquote,table')) { walk(n); return; }
+        var t3 = inl(n).trim();
+        if (t3) blocks.push(t3);
+      });
+    }
+    walk(doc.body);
+    return blocks.join('\n\n').replace(/\n{3,}/g, '\n\n').trim();
   }
 
   function renderBody(text) {
@@ -1301,6 +1416,29 @@
       });
     });
 
+    /* paste from Google Docs: keep anchor-text links, headings, lists, bold */
+    $('#f-body').addEventListener('paste', function (e) {
+      var cd = e.clipboardData || window.clipboardData;
+      if (!cd) return;
+      var html = cd.getData('text/html') || '';
+      if (!/<(a|h[1-6]|ul|ol|strong|b|em|i)[\s>]/i.test(html)) return;
+      var md = '';
+      try { md = htmlToMarkdown(html); } catch (err) { md = ''; }
+      if (!md) return;
+      e.preventDefault();
+      var ta = e.target;
+      var start = ta.selectionStart == null ? ta.value.length : ta.selectionStart;
+      var end = ta.selectionEnd == null ? start : ta.selectionEnd;
+      var before = ta.value.slice(0, start), after = ta.value.slice(end);
+      var pre = before && !/\n\n$/.test(before) ? (/\n$/.test(before) ? '\n' : '\n\n') : '';
+      var post = after && !/^\n\n/.test(after) ? (/^\n/.test(after) ? '\n' : '\n\n') : '';
+      ta.value = before + pre + md + post + after;
+      var pos = (before + pre + md).length;
+      ta.selectionStart = ta.selectionEnd = pos;
+      ta.dispatchEvent(new Event('input', { bubbles: true }));
+      toast('اتلصق المقال بروابطه وتنسيقه ✅ راجع المعاينة قبل النشر');
+    });
+
     $('#f-cover').addEventListener('change', function (e) {
       handleCoverFile(e.target.files && e.target.files[0]);
     });
@@ -1404,7 +1542,7 @@
   }
 
   /* internal hooks: used to render pages outside the editor (build checks) */
-  window.MSEO = { pageShell: pageShell, sallaHubHtml: sallaHubHtml, articleHtml: articleHtml, blogIndexHtml: blogIndexHtml, categoryHtml: categoryHtml, BLOG_CATS: BLOG_CATS, articleCats: articleCats, sitemapXml: sitemapXml, assets: assets, renderBody: renderBody, effectiveTitle: effectiveTitle };
+  window.MSEO = { pageShell: pageShell, sallaHubHtml: sallaHubHtml, articleHtml: articleHtml, blogIndexHtml: blogIndexHtml, categoryHtml: categoryHtml, BLOG_CATS: BLOG_CATS, articleCats: articleCats, sitemapXml: sitemapXml, assets: assets, renderBody: renderBody, htmlToMarkdown: htmlToMarkdown, effectiveTitle: effectiveTitle };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
