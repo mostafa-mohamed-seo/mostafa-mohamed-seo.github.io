@@ -687,3 +687,28 @@ html.design1 .facts{margin-top:64px}
 html.design1 .art-meta span.art-author{background:none;border:0;padding:0;color:inherit}
 html.design1 .rel span{white-space:nowrap;font-size:12.5px}
 @media (max-width:640px){html.design1 .rel li a{flex-direction:column;gap:0}html.design1 .rel span{margin-top:6px}}
+
+/* إصلاح موبايل نهائي: بادجات الصورة بعرض محتواها فقط، دون شدّ من الطرفين.
+   القواعد القديمة كانت تترك inset-inline-start وinset-inline-end معاً
+   لبادجتي سيو تقني وSearch Console فتمتدان بعرض الشاشة تقريباً. */
+@media(max-width:860px){
+  html.design1 .portrait{justify-self:center;margin-inline:auto}
+  html.design1 .portrait-cap{text-align:center}
+  html.design1 .float-chip{width:max-content;max-width:calc(100vw - 32px)}
+  html.design1 .fc1{top:16px;inset-inline-start:-30px;inset-inline-end:auto}
+  html.design1 .fc2{display:inline-flex!important;bottom:150px;inset-inline-start:auto;inset-inline-end:-30px}
+  html.design1 .fc3{bottom:96px;inset-inline-start:-30px;inset-inline-end:auto}
+  html.design1 .hero .cta a{min-height:52px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+  html.design1 footer{padding-bottom:104px}
+  html.design1 .fab{max-width:calc(100vw - 28px);white-space:nowrap}
+}
+@media(max-width:700px){
+  /* دخول عمودي فقط على الموبايل حتى لا تُقص الكروت من حافة الشاشة أثناء الحركة */
+  html.design1 .rv-s,html.design1 .rv-e{--dx:0;--dy:24}
+}
+
+@media(max-width:560px){
+  html.design1 .facts{grid-template-columns:minmax(0,1fr)}
+  html.design1 .facts li:last-child{grid-column:auto}
+  html.design1 .facts li.facts-platforms b{white-space:normal;font-size:19px;line-height:1.6}
+}
