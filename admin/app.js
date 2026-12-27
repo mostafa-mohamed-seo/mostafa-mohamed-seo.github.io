@@ -41,6 +41,17 @@
   function hasCover(a) {
     return !!(a && (isBlob(a._coverBlob) || dataUrlParts(a._coverDataUrl) || a.cover));
   }
+  // مسارات الصور المحلية تُحفظ دائماً بصيغة /img/... حتى لا تتحول إلى
+  // مسار نسبي داخل مجلد المقال أو رابط ناقص بعد اسم الدومين.
+  function assetPath(p) {
+    p = String(p || '').trim();
+    if (!p || /^(https?:|data:|blob:|\/\/)/i.test(p)) return p;
+    return '/' + p.replace(/^\.?\//, '');
+  }
+  function assetUrl(p) {
+    var path = assetPath(p);
+    return /^(https?:|data:|blob:|\/\/)/i.test(path) ? path : SITE + path;
+  }
   function blobToB64(blob) {
     if (!isBlob(blob)) return Promise.reject(new Error('صورة الغلاف مش جاهزة للنشر. ارفع الصورة تاني أو احذفها وحاول مرة أخرى.'));
     return new Promise(function (res, rej) {
@@ -537,12 +548,12 @@
     var date = a.date || todayISO();
     var desc = a.description || '';
     var body = renderBody(a.body || '');
-    var coverSrc = a._coverDataUrl || (a.cover ? a.cover : '');
-    var coverUrl = a.cover ? SITE + a.cover : (SITE + '/img/og-ar.jpg');
+    var coverSrc = a._coverDataUrl || (a.cover ? assetPath(a.cover) : '');
+    var coverUrl = a.cover ? assetUrl(a.cover) : (SITE + '/img/og-ar.jpg');
     var coverType = a.cover ? (/\.webp$/.test(a.cover) ? 'image/webp' : 'image/jpeg') : 'image/jpeg';
     var coverW = a.coverW || 1200, coverH = a.coverH || 630;
     // og/twitter image: some networks (X, LinkedIn) reject WebP, so a JPEG sibling wins when present
-    var socialUrl = a.coverJpg ? SITE + a.coverJpg : coverUrl;
+    var socialUrl = a.coverJpg ? assetUrl(a.coverJpg) : coverUrl;
     var socialType = a.coverJpg ? 'image/jpeg' : coverType;
     var cluster = a.category === 'salla' && a.howTo && Array.isArray(a.howTo.steps) && a.howTo.steps.length;
     var updated = (a.updated || date).slice(0, 10);
@@ -729,7 +740,7 @@
   function blogGrid(pub) {
     return '<ul class="blog-grid" role="list">' + pub.map(function (a) {
       return '<li class="blog-item"><a class="blog-card" href="/blog/' + esc(a.slug) + '/">' +
-        (a.cover ? '<div class="blog-cover"><img src="' + esc(a.cover) + '" alt="' + esc(a.coverAlt || '') + '" width="' + (a.coverW || 1600) + '" height="' + (a.coverH || 900) + '" loading="lazy" decoding="async"></div>' : '') +
+        (a.cover ? '<div class="blog-cover"><img src="' + esc(assetPath(a.cover)) + '" alt="' + esc(a.coverAlt || '') + '" width="' + (a.coverW || 1600) + '" height="' + (a.coverH || 900) + '" loading="lazy" decoding="async"></div>' : '') +
         '<div class="blog-card-body"><h3>' + esc(a.title) + '</h3><p>' + esc(a.description || '') + '</p>' + cardMeta(a) + '<span class="blog-card-more" aria-hidden="true">اقرأ المقال ←</span></div></a></li>';
     }).join('') + '</ul>';
   }
@@ -823,7 +834,7 @@
       (pub.length
         ? '<section class="blog-library" aria-labelledby="blog-list-heading"><h2 id="blog-list-heading">كل المقالات</h2><ul class="blog-grid" role="list">' + pub.map(function (a) {
             return '<li class="blog-item"><a class="blog-card" href="/blog/' + esc(a.slug) + '/">' +
-              (a.cover ? '<div class="blog-cover"><img src="' + esc(a.cover) + '" alt="' + esc(a.coverAlt || '') + '" width="' + (a.coverW || 1600) + '" height="' + (a.coverH || 900) + '" loading="lazy" decoding="async"></div>' : '') +
+              (a.cover ? '<div class="blog-cover"><img src="' + esc(assetPath(a.cover)) + '" alt="' + esc(a.coverAlt || '') + '" width="' + (a.coverW || 1600) + '" height="' + (a.coverH || 900) + '" loading="lazy" decoding="async"></div>' : '') +
               '<div class="blog-card-body"><h3>' + esc(a.title) + '</h3><p>' + esc(a.description || '') + '</p>' + cardMeta(a) + '<span class="blog-card-more" aria-hidden="true">اقرأ المقال ←</span></div></a></li>';
           }).join('') + '</ul></section>\n'
         : '<p class="lede" style="margin-top:26px">لا توجد مقالات منشورة بعد.</p>\n') +
@@ -861,7 +872,7 @@
               'headline': a.title,
               'datePublished': a.date || todayISO()
             };
-            if (a.cover) post.image = SITE + a.cover;
+            if (a.cover) post.image = assetUrl(a.cover);
             return post;
           })
         }, {
@@ -1159,7 +1170,7 @@
     var t = $('#serp-t'), u = $('#serp-u'), d = $('#serp-d');
     if (!t) return;
     var thumb = $('#serp-thumb');
-    var src = a._coverDataUrl || a.cover || '';
+    var src = a._coverDataUrl || assetPath(a.cover);
     if (thumb) {
       if (src) { thumb.src = src; thumb.classList.remove('hide'); }
       else { thumb.removeAttribute('src'); thumb.classList.add('hide'); }
@@ -1181,7 +1192,7 @@
   function renderCoverThumb() {
     var box = $('#cover-thumb');
     if (!box) return;
-    var src = S.editing._coverDataUrl || S.editing.cover || '';
+    var src = S.editing._coverDataUrl || assetPath(S.editing.cover);
     box.innerHTML = src
       ? '<img src="' + esc(src) + '" alt="' + esc(S.editing.coverAlt || '') + '">'
       : '<span>مفيش صورة</span>';
@@ -1271,7 +1282,7 @@
           title: a.title, seoTitle: a.seoTitle, slug: a.slug, description: a.description, sources: a.sources,
           keyword: a.keyword, keywords: a.keywords, body: a.body, date: a.date, status: 'published', category: a.category, categories: a.categories,
           faq: a.faq, summary: a.summary, cta: a.cta,
-          cover: coverPath, coverAlt: a.coverAlt || '',
+          cover: assetPath(coverPath), coverAlt: a.coverAlt || '',
           coverW: a.coverW || 0, coverH: a.coverH || 0,
           updated: new Date().toISOString()
         };
@@ -1286,7 +1297,7 @@
           }
           if (steps.length) rec.howTo = { name: a.howTo.name, steps: steps };
         }
-        if (a.coverJpg && !hasNewCover) rec.coverJpg = a.coverJpg;
+        if (a.coverJpg && !hasNewCover) rec.coverJpg = assetPath(a.coverJpg);
         if (hasNewCover) { rec.coverW = a.coverW || 1600; rec.coverH = a.coverH || 900; }
         var all = allArticles().filter(function (x) { return x.slug !== a.slug && x.slug !== oldSlug; });
         all.push(rec);
@@ -1296,8 +1307,8 @@
           { path: 'blog/index.html', content: blogIndexHtml(all, A) },
           { path: 'sitemap/articles.xml', content: sitemapXml(existing, all) }
         ];
-        if (coverB64) files.push({ path: coverPath, b64: coverB64 });
-        if (oldCover && oldCover !== coverPath) files.push({ path: oldCover.replace(/^\//, ''), content: null });
+        if (coverB64) files.push({ path: coverPath.replace(/^\//, ''), b64: coverB64 });
+        if (oldCover && assetPath(oldCover) !== assetPath(coverPath)) files.push({ path: oldCover.replace(/^\//, ''), content: null });
         if (oldSlug) {
           files.push({ path: 'content/articles/' + oldSlug + '.json', content: null });
           files.push({ path: 'blog/' + oldSlug + '/index.html', content: null });
