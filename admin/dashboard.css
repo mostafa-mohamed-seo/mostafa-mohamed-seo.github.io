@@ -20,3 +20,7 @@ textarea#dash-robots,textarea#dash-llms{width:100%;font-family:ui-monospace,Menl
 @media(max-width:560px){.dash-stats,.dash-scores{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-form-grid{grid-template-columns:1fr}.dash-main{padding-inline:14px}}
 .dash-nav-group{color:var(--mut);font-size:12px;font-weight:800;padding:14px 12px 4px}
 @media(max-width:980px){.dash-nav-group{display:none}}
+/* محرر المقالات على الموبايل: البطاقة والحقول لا تتجاوز عرض الشاشة */
+.dash-content,.dash-main,.grid>*,.card,.field,.two>*{min-width:0;max-width:100%}
+input,select,textarea{max-width:100%}
+.prev-frame{max-width:100%;overflow:hidden}
