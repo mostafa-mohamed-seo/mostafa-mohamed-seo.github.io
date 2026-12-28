@@ -712,3 +712,8 @@ html.design1 .rel span{white-space:nowrap;font-size:12.5px}
   html.design1 .facts li:last-child{grid-column:auto}
   html.design1 .facts li.facts-platforms b{white-space:normal;font-size:19px;line-height:1.6}
 }
+
+/* floating WhatsApp: hidden on desktop (header CTA always visible), and only appears after the hero scrolls away on mobile */
+@media(min-width:1000px){html.design1 .fab{display:none!important}}
+html.design1 .fab{opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease}
+html.design1.fab-on .fab{opacity:1;pointer-events:auto}

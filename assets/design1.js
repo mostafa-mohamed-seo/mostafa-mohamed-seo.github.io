@@ -222,3 +222,8 @@
 (function(){function close(){var n=document.getElementById('site-nav'),b=document.querySelector('.burger');if(!n||!n.classList.contains('open'))return;n.classList.remove('open');if(b){b.setAttribute('aria-expanded','false');}}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 document.addEventListener('click',function(e){if(e.target.closest('header.top'))return;close();});})();
+
+/* floating WhatsApp: appear only after the hero scrolls away (desktop hides it in CSS) */
+(function(){var f=document.querySelector('.fab');if(!f)return;
+function t(){document.documentElement.classList.toggle('fab-on',window.scrollY>240);}
+t();window.addEventListener('scroll',t,{passive:true});})();
