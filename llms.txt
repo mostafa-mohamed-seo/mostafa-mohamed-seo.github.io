@@ -51,6 +51,7 @@
 - [خبير سيو للمتاجر الإلكترونية: كيف أرفع ظهور متجرك في جوجل](https://mostafa-mohamed-seo.github.io/blog/ecommerce-seo-expert/) — ما يتغيّر في المتجر عندما يعمل عليه خبير سيو: صفحات المنتج والقسم، الفهرسة، والمحتوى، وكيف تُقاس النتيجة على سلة وزد وشوبيفاي.
 - [لماذا لا يظهر متجري في جوجل؟ ٩ أسباب وحل كل واحد](https://mostafa-mohamed-seo.github.io/blog/why-my-store-not-showing-in-google/) — متجرك يعمل ولا يظهر في جوجل؟ الفرق بين مشكلة الفهرسة ومشكلة الترتيب، وتسعة أسباب للفهرسة، وكيف تفحص كل سبب في Search Console.
 - [AEO وGEO: الظهور في الذكاء الاصطناعي وهل يختلف عن السيو](https://mostafa-mohamed-seo.github.io/blog/aeo-geo-search-visibility/) — شرح من دوكيومنتيشن جوجل: معنى AEO وGEO، وكيف تعمل ميزات الذكاء الاصطناعي في البحث، وما يستحق العمل عليه فعلًا، وكيف تقيس الظهور.
+- [سيو ووردبريس: ما يفعله ووردبريس لك وما يبقى عليك](https://mostafa-mohamed-seo.github.io/blog/wordpress-seo-guide/) — سيو ووردبريس: ما يولّده ووردبريس من روابط وخريطة موقع وملف robots، وما لا يفعله، والصفحات التي تُستثنى من الفهرسة، وترتيب العمل في أول أسبوع.
 
 ## معلومات سريعة
 
@@ -112,6 +113,7 @@
 - خبير سيو للمتاجر الإلكترونية: كيف أرفع ظهور متجرك في جوجل: https://mostafa-mohamed-seo.github.io/blog/ecommerce-seo-expert/
 - لماذا لا يظهر متجري في جوجل؟ ٩ أسباب وحل كل واحد: https://mostafa-mohamed-seo.github.io/blog/why-my-store-not-showing-in-google/
 - AEO وGEO: الظهور في الذكاء الاصطناعي وهل يختلف عن السيو: https://mostafa-mohamed-seo.github.io/blog/aeo-geo-search-visibility/
+- سيو ووردبريس: ما يفعله ووردبريس لك وما يبقى عليك: https://mostafa-mohamed-seo.github.io/blog/wordpress-seo-guide/
 
 ## Quick facts
 
