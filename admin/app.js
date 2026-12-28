@@ -448,6 +448,13 @@
     '.blog-card h3{margin:0;font-size:clamp(17px,1.55vw,20px);line-height:1.55;overflow-wrap:break-word}',
     '.blog-card p{color:var(--mut);font-size:14px;line-height:1.8;margin:0 0 5px}',
     '.blog-card-more{margin-block-start:auto;color:var(--acc);font-size:14px;font-weight:700}',
+    '.blog-pagination{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:30px 0 4px}',
+    '.blog-pagination a,.blog-pagination span{display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:42px;padding:6px 13px;border-radius:100px;border:1px solid var(--line);background:var(--s1);color:var(--tx);font-size:14.5px;font-weight:700;line-height:1.3;white-space:nowrap}',
+    '.blog-pagination a:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}',
+    '.blog-pagination a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:var(--acc-d)}',
+    '.blog-pagination .is-disabled{opacity:.45}',
+    '.blog-pagination .is-ellipsis{border-color:transparent;background:transparent;min-width:24px;padding-inline:2px;color:var(--mut)}',
+    '@media(max-width:639px){.blog-pagination{gap:6px;margin-top:24px}.blog-pagination a,.blog-pagination span{min-width:38px;min-height:38px;padding:5px 10px;font-size:13.5px}}',
     '@media(max-width:1100px){.blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}',
     '@media(max-width:639px){.blog-grid{grid-template-columns:1fr;gap:16px}.blog-card-body{padding:15px 16px}}',
     '.art-cat{margin:22px 0 0;color:var(--mut);font-size:14.5px}',
@@ -759,6 +766,57 @@
         '<div class="blog-card-body"><h3>' + esc(a.title) + '</h3><p>' + esc(a.description || '') + '</p>' + cardMeta(a) + '<span class="blog-card-more" aria-hidden="true">اقرأ المقال ←</span></div></a></li>';
     }).join('') + '</ul>';
   }
+  var PAGE_SIZE = 10;
+  function sortedPublished(all, catSlug) {
+    var bySlug = {};
+    (all || []).forEach(function (a) {
+      if (!a || a.status !== 'published' || !a.slug) return;
+      if (catSlug && articleCats(a).indexOf(catSlug) < 0) return;
+      if (!bySlug[a.slug] || String(a.updated || a.date || '') > String(bySlug[a.slug].updated || bySlug[a.slug].date || '')) bySlug[a.slug] = a;
+    });
+    return Object.keys(bySlug).map(function (slug) { return bySlug[slug]; })
+      .sort(function (x, y) {
+        return String(y.date || '').localeCompare(String(x.date || '')) ||
+          String(y.updated || '').localeCompare(String(x.updated || '')) ||
+          String(x.slug).localeCompare(String(y.slug));
+      });
+  }
+  function pageCount(total) { return Math.max(1, Math.ceil(total / PAGE_SIZE)); }
+  function pageSlice(pub, page) {
+    var total = pageCount(pub.length);
+    var current = Math.min(Math.max(1, page || 1), total);
+    return { items: pub.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE), page: current, total: total };
+  }
+  function paginationPath(base, page) {
+    return page <= 1 ? base : base + 'page/' + page + '/';
+  }
+  function paginationHtml(base, page, total) {
+    if (total <= 1) return '';
+    var nums = [];
+    if (total <= 7) {
+      for (var i = 1; i <= total; i++) nums.push(i);
+    } else {
+      nums = [1];
+      if (page > 3) nums.push('…');
+      for (var n = Math.max(2, page - 1); n <= Math.min(total - 1, page + 1); n++) nums.push(n);
+      if (page < total - 2) nums.push('…');
+      nums.push(total);
+    }
+    var out = '<nav class="blog-pagination" aria-label="صفحات المقالات">';
+    out += page > 1
+      ? '<a href="' + paginationPath(base, page - 1) + '" rel="prev">→ السابق</a>'
+      : '<span class="is-disabled" aria-disabled="true">→ السابق</span>';
+    nums.forEach(function (n) {
+      if (n === '…') { out += '<span class="is-ellipsis" aria-hidden="true">…</span>'; return; }
+      out += n === page
+        ? '<a href="' + paginationPath(base, n) + '" aria-current="page" aria-label="الصفحة ' + arDigits(n) + '">' + arDigits(n) + '</a>'
+        : '<a href="' + paginationPath(base, n) + '" aria-label="الصفحة ' + arDigits(n) + '">' + arDigits(n) + '</a>';
+    });
+    out += page < total
+      ? '<a href="' + paginationPath(base, page + 1) + '" rel="next">التالي ←</a>'
+      : '<span class="is-disabled" aria-disabled="true">التالي ←</span>';
+    return out + '</nav>';
+  }
   function catLine(a) {
     var cats = articleCats(a);
     if (!cats.length) return '';
@@ -767,24 +825,25 @@
       return '<a href="/blog/category/' + c.slug + '/">' + esc(c.name) + '</a>';
     }).join(' · ') + '</p>\n';
   }
-  function categoryHtml(cat, all, A) {
-    var pub = all.filter(function (x) { return x.status === 'published' && articleCats(x).indexOf(cat.slug) >= 0; })
-      .sort(function (x, y) { return String(y.date || '').localeCompare(String(x.date || '')); });
-    var url = SITE + '/blog/category/' + cat.slug + '/';
+  function categoryHtml(cat, all, A, page) {
+    var pub = sortedPublished(all, cat.slug);
+    var pg = pageSlice(pub, page);
+    var base = '/blog/category/' + cat.slug + '/';
+    var url = SITE + paginationPath(base, pg.page);
     var main =
       '<section class="art"><div class="wrap">\n' +
-      '<nav class="crumbs" aria-label="مسار التنقل"><a href="/">الرئيسية</a><span>/</span><a href="/blog/">المقالات</a><span>/</span><span>' + esc(cat.name) + '</span></nav>\n' +
+      '<nav class="crumbs" aria-label="مسار التنقل"><a href="/">الرئيسية</a><span>/</span><a href="/blog/">المقالات</a><span>/</span>' + (pg.page > 1 ? '<a href="' + base + '">' + esc(cat.name) + '</a><span>/</span><span>صفحة ' + arDigits(pg.page) + '</span>' : '<span>' + esc(cat.name) + '</span>') + '</nav>\n' +
       '<header class="art-head">\n<h1>' + esc(cat.h1) + '</h1>\n<p class="lede">' + esc(cat.lede) + '</p>\n</header>\n' +
       (cat.intro ? cat.intro.map(function (t) { return '<p class="cat-intro">' + esc(t) + '</p>\n'; }).join('') : '') +
       chipsHtml(cat.slug) + '\n' +
       (cat.slug === 'salla' ? '<p class="blog-hub">لدليل سلة الكامل صفحة مستقلة: <a href="/salla/">صفحة سلة</a>.</p>\n' : '') +
       (pub.length
-        ? '<section class="blog-library" aria-label="' + esc(cat.h1) + '">' + blogGrid(pub) + '</section>\n'
+        ? '<section class="blog-library" aria-label="' + esc(cat.h1) + '">' + blogGrid(pg.items) + paginationHtml(base, pg.page, pg.total) + '</section>\n'
         : '<p class="lede" style="margin-top:26px">لا توجد مقالات في هذا التصنيف بعد.</p>\n') +
       '<a class="back" href="/blog/">→ كل المقالات</a>\n' +
       '</div></section>';
     return pageShell({
-      title: cat.title + ' | مصطفى محمد',
+      title: cat.title + (pg.page > 1 ? ' - صفحة ' + arDigits(pg.page) : '') + ' | مصطفى محمد',
       description: cat.description,
       url: url,
       ld: JSON.stringify({
@@ -793,7 +852,7 @@
           '@type': 'CollectionPage',
           '@id': url + '#page',
           'url': url,
-          'name': cat.title,
+          'name': cat.title + (pg.page > 1 ? ' - صفحة ' + arDigits(pg.page) : ''),
           'description': cat.description,
           'inLanguage': 'ar',
           'isPartOf': { '@id': SITE + '/#website' },
@@ -819,7 +878,7 @@
           'description': cat.description,
           'inLanguage': 'ar',
           'isPartOf': { '@id': SITE + '/#website' },
-          'blogPost': pub.map(function (a) {
+          'blogPost': pg.items.map(function (a) {
             return { '@type': 'BlogPosting', 'headline': a.title, 'url': SITE + '/blog/' + a.slug + '/', 'datePublished': a.date || '' };
           })
         }, {
@@ -828,58 +887,56 @@
           'itemListElement': [
             { '@type': 'ListItem', 'position': 1, 'name': 'الرئيسية', 'item': SITE + '/' },
             { '@type': 'ListItem', 'position': 2, 'name': 'المقالات', 'item': SITE + '/blog/' },
-            { '@type': 'ListItem', 'position': 3, 'name': cat.name, 'item': url }
-          ]
+            { '@type': 'ListItem', 'position': 3, 'name': cat.name, 'item': SITE + base }
+          ].concat(pg.page > 1 ? [{ '@type': 'ListItem', 'position': 4, 'name': 'صفحة ' + arDigits(pg.page), 'item': url }] : [])
         }]
       }),
       main: main
     }, A);
   }
 
-  function blogIndexHtml(all, A) {
-    var pub = all.filter(function (x) { return x.status === 'published'; })
-      .sort(function (x, y) { return String(y.date || '').localeCompare(String(x.date || '')); });
+  function blogIndexHtml(all, A, page) {
+    var pub = sortedPublished(all);
+    var pg = pageSlice(pub, page);
+    var base = '/blog/';
+    var url = SITE + paginationPath(base, pg.page);
     var main =
       '<section class="art"><div class="wrap">\n' +
-      '<nav class="crumbs" aria-label="مسار التنقل"><a href="/">الرئيسية</a><span>/</span><span>المقالات</span></nav>\n' +
+      '<nav class="crumbs" aria-label="مسار التنقل"><a href="/">الرئيسية</a><span>/</span>' + (pg.page > 1 ? '<a href="/blog/">المقالات</a><span>/</span><span>صفحة ' + arDigits(pg.page) + '</span>' : '<span>المقالات</span>') + '</nav>\n' +
       '<header class="art-head">\n<h1>مقالات عن SEO للمتاجر والمواقع</h1>\n' +
       '<p class="lede">شرح عملي من الشغل الفعلي: سيو المتاجر، السيو التقني، المحتوى، والقياس.</p>\n' +
       '</header>\n' + chipsHtml('') + '\n' +
       '<p class="blog-hub">لدليل سلة الكامل صفحة مستقلة: <a href="/salla/">صفحة سلة</a>.</p>\n' +
       (pub.length
-        ? '<section class="blog-library" aria-labelledby="blog-list-heading"><h2 id="blog-list-heading">كل المقالات</h2><ul class="blog-grid" role="list">' + pub.map(function (a) {
-            return '<li class="blog-item"><a class="blog-card" href="/blog/' + esc(a.slug) + '/">' +
-              (a.cover ? '<div class="blog-cover"><img src="' + esc(assetPath(a.cover)) + '" alt="' + esc(a.coverAlt || '') + '" width="' + (a.coverW || 1600) + '" height="' + (a.coverH || 900) + '" loading="lazy" decoding="async"></div>' : '') +
-              '<div class="blog-card-body"><h3>' + esc(a.title) + '</h3><p>' + esc(a.description || '') + '</p>' + cardMeta(a) + '<span class="blog-card-more" aria-hidden="true">اقرأ المقال ←</span></div></a></li>';
-          }).join('') + '</ul></section>\n'
+        ? '<section class="blog-library" aria-labelledby="blog-list-heading"><h2 id="blog-list-heading">كل المقالات' + (pg.page > 1 ? ' - صفحة ' + arDigits(pg.page) : '') + '</h2>' + blogGrid(pg.items) + paginationHtml(base, pg.page, pg.total) + '</section>\n'
         : '<p class="lede" style="margin-top:26px">لا توجد مقالات منشورة بعد.</p>\n') +
       '<a class="back" href="/">→ رجوع للصفحة الرئيسية</a>\n' +
       '</div></section>';
     return pageShell({
-      title: 'مقالات SEO | مصطفى محمد',
+      title: 'مقالات SEO' + (pg.page > 1 ? ' - صفحة ' + arDigits(pg.page) : '') + ' | مصطفى محمد',
       description: 'مقالات عن تحسين محركات البحث للمتاجر الإلكترونية ومواقع الخدمات على سلة وزد ووردبريس.',
-      url: SITE + '/blog/',
+      url: url,
       ld: JSON.stringify({
         '@context': 'https://schema.org',
         '@graph': [{
           '@type': 'CollectionPage',
-          '@id': SITE + '/blog/#page',
-          'url': SITE + '/blog/',
-          'name': 'مقالات SEO | مصطفى محمد',
+          '@id': url + '#page',
+          'url': url,
+          'name': 'مقالات SEO' + (pg.page > 1 ? ' - صفحة ' + arDigits(pg.page) : '') + ' | مصطفى محمد',
           'inLanguage': 'ar',
           'isPartOf': { '@id': SITE + '/#website' },
-          'mainEntity': { '@id': SITE + '/blog/#blog' },
-          'breadcrumb': { '@id': SITE + '/blog/#breadcrumbs' }
+          'mainEntity': { '@id': url + '#blog' },
+          'breadcrumb': { '@id': url + '#breadcrumbs' }
         }, {
           '@type': 'Blog',
-          '@id': SITE + '/blog/#blog',
-          'url': SITE + '/blog/',
+          '@id': url + '#blog',
+          'url': url,
           'name': 'مقالات SEO',
           'description': 'مقالات عن تحسين محركات البحث للمتاجر الإلكترونية ومواقع الخدمات على سلة وزد ووردبريس.',
           'inLanguage': 'ar',
           'isPartOf': { '@id': SITE + '/#website' },
           'publisher': { '@id': SITE + '/#person' },
-          'blogPost': pub.map(function (a) {
+          'blogPost': pg.items.map(function (a) {
             var post = {
               '@type': 'BlogPosting',
               '@id': SITE + '/blog/' + a.slug + '/#article',
@@ -892,11 +949,11 @@
           })
         }, {
           '@type': 'BreadcrumbList',
-          '@id': SITE + '/blog/#breadcrumbs',
+          '@id': url + '#breadcrumbs',
           'itemListElement': [
             { '@type': 'ListItem', 'position': 1, 'name': 'الرئيسية', 'item': SITE + '/' },
             { '@type': 'ListItem', 'position': 2, 'name': 'المقالات', 'item': SITE + '/blog/' }
-          ]
+          ].concat(pg.page > 1 ? [{ '@type': 'ListItem', 'position': 3, 'name': 'صفحة ' + arDigits(pg.page), 'item': url }] : [])
         }]
       }),
       main: main
@@ -929,21 +986,16 @@
 
   // تحديث صفحة تصنيف موجودة في مكانها: قائمة المقالات وبياناتها المنظمة فقط،
   // مع الحفاظ على عنوان الصفحة ووصفها ومقدمتها وتصميمها الحالي.
-  function categoryPageHtml(existing, cat, all, A) {
-    if (!existing) return categoryHtml(cat, all, A);
-    var bySlug = {};
-    all.forEach(function (a) {
-      if (a.status !== 'published' || articleCats(a).indexOf(cat.slug) < 0) return;
-      if (!bySlug[a.slug] || String(a.updated || a.date || '') > String(bySlug[a.slug].updated || bySlug[a.slug].date || '')) bySlug[a.slug] = a;
-    });
-    var pub = Object.keys(bySlug).map(function (slug) { return bySlug[slug]; })
-      .sort(function (x, y) {
-        return String(y.date || '').localeCompare(String(x.date || '')) ||
-          String(y.updated || '').localeCompare(String(x.updated || '')) ||
-          String(x.slug).localeCompare(String(y.slug));
-      });
+  // الصفحة الأولى تحافظ على قالبها الحالي، والصفحات التالية تُولّد كاملة
+  // بعنوان وcanonical خاصين بها حتى لا تتكرر الصفحة الأولى في البحث.
+  function categoryPageHtml(existing, cat, all, A, page) {
+    if ((page || 1) > 1) return categoryHtml(cat, all, A, page);
+    if (!existing) return categoryHtml(cat, all, A, 1);
+    var pub = sortedPublished(all, cat.slug);
+    var pg = pageSlice(pub, 1);
+    var base = '/blog/category/' + cat.slug + '/';
     var list = pub.length
-      ? '<section class="blog-library" aria-label="' + esc(cat.h1) + '">' + blogGrid(pub) + '</section>'
+      ? '<section class="blog-library" aria-label="' + esc(cat.h1) + '">' + blogGrid(pg.items) + paginationHtml(base, pg.page, pg.total) + '</section>'
       : '<p class="lede" style="margin-top:26px">لا توجد مقالات في هذا التصنيف بعد.</p>';
     var out = existing;
     if (/<section class="blog-library"[^>]*>[\s\S]*?<\/section>/.test(out)) {
@@ -953,12 +1005,18 @@
     } else {
       throw new Error('مش لاقي قائمة مقالات تصنيف ' + cat.name);
     }
+    if (out.indexOf('.blog-pagination{') < 0) {
+      var paginationCss = ARTICLE_CSS.split('\n').filter(function (line) {
+        return line.indexOf('.blog-pagination') >= 0;
+      }).join('\n');
+      out = out.replace('</style>', '\n' + paginationCss + '\n</style>');
+    }
     out = out.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, function (_, open, text, close) {
       var schema;
       try { schema = JSON.parse(text); } catch (e) { return open + text + close; }
       (schema['@graph'] || []).forEach(function (node) {
         if (node['@type'] === 'Blog') {
-          node.blogPost = pub.map(function (a) {
+          node.blogPost = pg.items.map(function (a) {
             return { '@type': 'BlogPosting', headline: a.title, url: SITE + '/blog/' + a.slug + '/', datePublished: a.date || '' };
           });
         }
@@ -971,11 +1029,49 @@
     return out;
   }
 
+  // صفحات Pagination الثابتة: /blog/page/2/ و/blog/category/<cat>/page/2/
+  // تُولّد من بيانات المقالات نفسها مع كل نشر/إلغاء نشر/إعادة بناء،
+  // وأي صفحة زائدة بعد نقص العدد تُحذف في نفس الـcommit.
+  function paginationFiles(all, A) {
+    var desired = {};
+    var blogTotal = pageCount(sortedPublished(all).length);
+    for (var bp = 2; bp <= blogTotal; bp++) {
+      desired['blog/page/' + bp + '/index.html'] = blogIndexHtml(all, A, bp);
+    }
+    BLOG_CATS.forEach(function (cat) {
+      var total = pageCount(sortedPublished(all, cat.slug).length);
+      for (var cp = 2; cp <= total; cp++) {
+        desired['blog/category/' + cat.slug + '/page/' + cp + '/index.html'] = categoryHtml(cat, all, A, cp);
+      }
+    });
+    return desired;
+  }
+  function probePagination(base) {
+    var found = [];
+    function next(n) {
+      if (n > 200) return Promise.resolve(found);
+      var path = base + 'page/' + n + '/index.html';
+      return getFile(path).then(function (file) {
+        if (!file) return found;
+        found.push(file);
+        return next(n + 1);
+      });
+    }
+    return next(2);
+  }
+
   function commitWithCategories(files, all, message, A) {
     var paths = ['salla/index.html'].concat(BLOG_CATS.map(function (c) {
       return 'blog/category/' + c.slug + '/index.html';
     }));
-    return Promise.all(paths.map(function (path) { return getFile(path); })).then(function (res) {
+    var bases = ['blog/'].concat(BLOG_CATS.map(function (c) {
+      return 'blog/category/' + c.slug + '/';
+    }));
+    return Promise.all([
+      Promise.all(paths.map(function (path) { return getFile(path); })),
+      Promise.all(bases.map(function (base) { return probePagination(base); }))
+    ]).then(function (both) {
+      var res = both[0];
       var hub = res[0];
       if (!hub) throw new Error('صفحة تصنيف سلة مش موجودة');
       var updates = [];
@@ -984,8 +1080,19 @@
       BLOG_CATS.forEach(function (cat, i) {
         var path = 'blog/category/' + cat.slug + '/index.html';
         var current = res[i + 1] ? res[i + 1].content : '';
-        var next = categoryPageHtml(current, cat, all, A);
+        var next = categoryPageHtml(current, cat, all, A, 1);
         if (current !== next) updates.push({ path: path, content: next });
+      });
+      var desired = paginationFiles(all, A);
+      var existingPages = {};
+      both[1].forEach(function (list) {
+        list.forEach(function (file) { existingPages[file.path] = file.content; });
+      });
+      Object.keys(desired).forEach(function (path) {
+        if (existingPages[path] !== desired[path]) updates.push({ path: path, content: desired[path] });
+      });
+      Object.keys(existingPages).forEach(function (path) {
+        if (!desired[path]) updates.push({ path: path, content: null });
       });
       var updatePaths = {};
       updates.forEach(function (f) { updatePaths[f.path] = true; });
@@ -1723,7 +1830,7 @@
   }
 
   /* internal hooks: used to render pages outside the editor (build checks) */
-  window.MSEO = { pageShell: pageShell, sallaHubHtml: sallaHubHtml, articleHtml: articleHtml, blogIndexHtml: blogIndexHtml, categoryHtml: categoryHtml, categoryPageHtml: categoryPageHtml, primaryCategory: primaryCategory, BLOG_CATS: BLOG_CATS, articleCats: articleCats, sitemapXml: sitemapXml, sitemapIndexXml: sitemapIndexXml, llmsTxt: llmsTxt, assets: assets, renderBody: renderBody, htmlToMarkdown: htmlToMarkdown, effectiveTitle: effectiveTitle };
+  window.MSEO = { PAGE_SIZE: PAGE_SIZE, paginationHtml: paginationHtml, paginationFiles: paginationFiles, sortedPublished: sortedPublished, pageShell: pageShell, sallaHubHtml: sallaHubHtml, articleHtml: articleHtml, blogIndexHtml: blogIndexHtml, categoryHtml: categoryHtml, categoryPageHtml: categoryPageHtml, primaryCategory: primaryCategory, BLOG_CATS: BLOG_CATS, articleCats: articleCats, sitemapXml: sitemapXml, sitemapIndexXml: sitemapIndexXml, llmsTxt: llmsTxt, assets: assets, renderBody: renderBody, htmlToMarkdown: htmlToMarkdown, effectiveTitle: effectiveTitle };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

@@ -275,6 +275,14 @@ section.blog-library{padding:0;margin-block-start:26px}
 .cluster-summary{text-align:start}.cluster-summary h2{margin-top:0}.cluster-summary p{margin-inline:0;max-width:none}.cluster-summary p:last-child{margin-bottom:0}.cluster-service{margin-top:22px}.cluster-service a{color:var(--acc);text-decoration:underline;text-underline-offset:4px}
 @media(max-width:640px){.art-body{font-size:17px;line-height:1.95}.art-cover{border-radius:14px;margin-bottom:24px}}
 .blog-card-meta{margin:0;color:var(--mut);font-size:13px;line-height:1.7}
+
+.blog-pagination{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:30px 0 4px}
+.blog-pagination a,.blog-pagination span{display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:42px;padding:6px 13px;border-radius:100px;border:1px solid var(--line);background:var(--s1);color:var(--tx);font-size:14.5px;font-weight:700;line-height:1.3;white-space:nowrap}
+.blog-pagination a:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}
+.blog-pagination a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:var(--acc-d)}
+.blog-pagination .is-disabled{opacity:.45}
+.blog-pagination .is-ellipsis{border-color:transparent;background:transparent;min-width:24px;padding-inline:2px;color:var(--mut)}
+@media(max-width:639px){.blog-pagination{gap:6px;margin-top:24px}.blog-pagination a,.blog-pagination span{min-width:38px;min-height:38px;padding:5px 10px;font-size:13.5px}}
 </style>
 <link rel="stylesheet" href="/assets/premium.css">
 <link rel="stylesheet" href="/assets/design1.css">
