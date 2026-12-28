@@ -751,6 +751,28 @@
       return '<option value="' + esc(c.slug) + '">' + esc(c.name) + '</option>';
     }).join('');
     select.value = catBySlug(current) ? current : '';
+    var box = $('#f-categories-extra');
+    if (box) {
+      var checked = {};
+      Array.prototype.slice.call(box.querySelectorAll('input:checked')).forEach(function (x) { checked[x.value] = true; });
+      box.innerHTML = BLOG_CATS.map(function (c) {
+        return '<label class="check-chip"><input type="checkbox" value="' + esc(c.slug) + '"' + (checked[c.slug] ? ' checked' : '') + '> ' + esc(c.name) + '</label>';
+      }).join('');
+    }
+  }
+  function setCategories(cats) {
+    if (!Array.isArray(cats) || !cats.length) return BLOG_CATS;
+    var sorted = cats.slice().sort(function (a, b) { return (a.order || 99) - (b.order || 99); });
+    BLOG_CATS.length = 0;
+    sorted.forEach(function (c) { BLOG_CATS.push(c); });
+    syncCategoryOptions();
+    return BLOG_CATS;
+  }
+  function loadCategories() {
+    return fetch('/content/categories.json', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('categories HTTP ' + r.status);
+      return r.json();
+    }).then(setCategories).catch(function () { return BLOG_CATS; });
   }
   function chipsHtml(active) {
     return '<nav class="blog-filters" aria-label="تصنيفات المقالات">' +
@@ -1131,13 +1153,29 @@
   var SM_START = '<!-- articles:start -->';
   var SM_END = '<!-- articles:end -->';
 
-  function sitemapXml(existing, all) {
+  function seoControlPath(u) {
+    var v = String(u || '').trim();
+    if (v.indexOf(SITE) === 0) v = v.slice(SITE.length);
+    if (v && v.charAt(0) !== '/') v = '/' + v;
+    return v;
+  }
+  function seoControls() {
+    return getFile('content/seo-controls.json').then(function (f) {
+      if (!f) return { excludedUrls: [], extraUrls: [] };
+      try { var d = JSON.parse(f.content); return { excludedUrls: d.excludedUrls || [], extraUrls: d.extraUrls || [] }; }
+      catch (e) { return { excludedUrls: [], extraUrls: [] }; }
+    }).catch(function () { return { excludedUrls: [], extraUrls: [] }; });
+  }
+  function sitemapXml(existing, all, controls) {
     // رابط واحد لكل مقال: لو المقال موجود أصلًا يتحدث تاريخه بدل ما يتكرر سطر جديد.
     var bySlug = {};
     all.filter(function (x) { return x.status === 'published'; }).forEach(function (a) {
       if (!bySlug[a.slug] || String(a.updated || a.date || '') > String(bySlug[a.slug].updated || bySlug[a.slug].date || '')) bySlug[a.slug] = a;
     });
+    var excluded = {};
+    ((controls && controls.excludedUrls) || []).forEach(function (u) { excluded[seoControlPath(u)] = true; });
     var pub = Object.keys(bySlug).map(function (k) { return bySlug[k]; })
+      .filter(function (a) { return !excluded['/blog/' + a.slug + '/']; })
       .sort(function (x, y) { return String(y.date || '').localeCompare(String(x.date || '')); });
     var head, tail;
     if (existing) {
@@ -1166,8 +1204,16 @@
     }
     if (head && !/\n$/.test(head)) head += '\n';
     var lines = [];
+    var seenUrls = {};
     pub.forEach(function (a) {
+      seenUrls['/blog/' + a.slug + '/'] = true;
       lines.push('<url><loc>' + SITE + '/blog/' + a.slug + '/</loc><lastmod>' + String(a.updated || a.date || todayISO()).slice(0, 10) + '</lastmod></url>');
+    });
+    ((controls && controls.extraUrls) || []).forEach(function (x) {
+      var path = seoControlPath(x && x.url);
+      if (!/^\/blog\/[a-z0-9-]+\/$/.test(path) || excluded[path] || seenUrls[path]) return;
+      seenUrls[path] = true;
+      lines.push('<url><loc>' + SITE + path + '</loc><lastmod>' + String((x && x.lastmod) || todayISO()).slice(0, 10) + '</lastmod></url>');
     });
     if (tail && tail.charAt(0) !== '\n') tail = '\n' + tail;
     return head + SM_START + '\n' + lines.join('\n') + '\n' + SM_END + tail;
@@ -1362,6 +1408,8 @@
     $('#f-desc').value = S.editing.description || '';
     syncCategoryOptions();
     $('#f-category').value = primaryCategory(S.editing);
+    var extraBox = $('#f-categories-extra');
+    if (extraBox) Array.prototype.slice.call(extraBox.querySelectorAll('input')).forEach(function (x) { x.checked = articleCats(S.editing).indexOf(x.value) >= 0 && x.value !== primaryCategory(S.editing); });
     $('#f-keyword').value = S.editing.keyword || '';
     $('#f-keywords').value = (S.editing.keywords || []).join('، ');
     $('#f-body').value = S.editing.body || '';
@@ -1381,8 +1429,9 @@
     S.editing = S.editing || emptyArticle();
     var selectedCategory = $('#f-category').value || '';
     var originalCategories = articleCats(S.editing);
-    var categories = !selectedCategory ? []
-      : (selectedCategory === primaryCategory(S.editing) && originalCategories.length ? originalCategories : [selectedCategory]);
+    var extraCats = Array.prototype.slice.call(document.querySelectorAll('#f-categories-extra input:checked')).map(function (x) { return x.value; });
+    var categories = !selectedCategory ? extraCats
+      : [selectedCategory].concat(extraCats.filter(function (x) { return x !== selectedCategory; }));
     return {
       title: $('#f-title').value.trim(),
       seoTitle: $('#f-seo-title').value.trim(),
@@ -1597,9 +1646,10 @@
 
     prepCover
       .then(function () { return assets(); })
-      .then(function (x) { A = x; return getFile('sitemap/articles.xml'); })
-      .then(function (sm) {
-        existing = sm ? sm.content : null;
+      .then(function (x) { A = x; return Promise.all([getFile('sitemap/articles.xml'), seoControls()]); })
+      .then(function (both) {
+        existing = both[0] ? both[0].content : null;
+        var controls = both[1];
         var rec = {
           title: a.title, seoTitle: a.seoTitle, slug: a.slug, description: a.description, sources: a.sources,
           keyword: a.keyword, keywords: a.keywords, body: a.body, date: a.date, status: 'published', category: a.category, categories: a.categories,
@@ -1627,7 +1677,7 @@
           { path: 'content/articles/' + a.slug + '.json', content: JSON.stringify(rec, null, 2) + '\n' },
           { path: 'blog/' + a.slug + '/index.html', content: articleHtml(rec, all, A) },
           { path: 'blog/index.html', content: blogIndexHtml(all, A) },
-          { path: 'sitemap/articles.xml', content: sitemapXml(existing, all) }
+          { path: 'sitemap/articles.xml', content: sitemapXml(existing, all, controls) }
         ];
         if (coverB64) files.push({ path: coverPath.replace(/^\//, ''), b64: coverB64 });
         if (oldCover && assetPath(oldCover) !== assetPath(coverPath)) files.push({ path: oldCover.replace(/^\//, ''), content: null });
@@ -1673,16 +1723,17 @@
   function unpublish(slug) {
     if (!confirm('إلغاء نشر "' + slug + '"؟ الصفحة هتتشال من الموقع.')) return;
     var A, existing;
-    assets().then(function (x) { A = x; return getFile('sitemap/articles.xml'); })
-      .then(function (sm) {
-        existing = sm ? sm.content : null;
+    assets().then(function (x) { A = x; return Promise.all([getFile('sitemap/articles.xml'), seoControls()]); })
+      .then(function (both) {
+        existing = both[0] ? both[0].content : null;
+        var controls = both[1];
         var all = allArticles().filter(function (x) { return x.slug !== slug; });
         var gone = allArticles().filter(function (x) { return x.slug === slug; })[0];
         var files = [
           { path: 'content/articles/' + slug + '.json', content: null },
           { path: 'blog/' + slug + '/index.html', content: null },
           { path: 'blog/index.html', content: blogIndexHtml(all, A) },
-          { path: 'sitemap/articles.xml', content: sitemapXml(existing, all) }
+          { path: 'sitemap/articles.xml', content: sitemapXml(existing, all, controls) }
         ];
         if (gone && gone.cover) files.push({ path: String(gone.cover).replace(/^\//, ''), content: null });
         return seoExtraFiles(all).then(function (extra) { return commitWithCategories(files.concat(extra), all, 'إلغاء نشر مقال: ' + slug, A); });
@@ -1698,14 +1749,15 @@
     if (!confirm('إعادة بناء ' + pub.length + ' صفحة بنفس التصميم الحالي للموقع؟')) return;
     S.busy = true;
     var A, existing;
-    assets().then(function (x) { A = x; return getFile('sitemap/articles.xml'); })
-      .then(function (sm) {
-        existing = sm ? sm.content : null;
+    assets().then(function (x) { A = x; return Promise.all([getFile('sitemap/articles.xml'), seoControls()]); })
+      .then(function (both) {
+        existing = both[0] ? both[0].content : null;
+        var controls = both[1];
         var files = pub.map(function (a) {
           return { path: 'blog/' + a.slug + '/index.html', content: articleHtml(a, pub, A) };
         });
         files.push({ path: 'blog/index.html', content: blogIndexHtml(pub, A) });
-        files.push({ path: 'sitemap/articles.xml', content: sitemapXml(existing, pub) });
+        files.push({ path: 'sitemap/articles.xml', content: sitemapXml(existing, pub, controls) });
         return seoExtraFiles(pub).then(function (extra) { return commitWithCategories(files.concat(extra), pub, 'إعادة بناء صفحات المقالات', A); });
       })
       .then(function () { S.busy = false; toast('اتعملت ✓', 'ok'); })
@@ -1862,6 +1914,7 @@
   function boot() {
     wire();
     loadLocal();
+    loadCategories();
     assets().then(function (A) { S.A = A; }).catch(function (e) { toast(e.message, 'err'); });
     if (!token()) { show('gate'); return; }
     checkConn().then(function (canWrite) {
@@ -1876,7 +1929,7 @@
   }
 
   /* internal hooks: used to render pages outside the editor (build checks) */
-  window.MSEO = { robotsTxt: robotsTxt, seoExtraFiles: seoExtraFiles, PAGE_SIZE: PAGE_SIZE, paginationHtml: paginationHtml, paginationFiles: paginationFiles, sortedPublished: sortedPublished, pageShell: pageShell, sallaHubHtml: sallaHubHtml, articleHtml: articleHtml, blogIndexHtml: blogIndexHtml, categoryHtml: categoryHtml, categoryPageHtml: categoryPageHtml, primaryCategory: primaryCategory, BLOG_CATS: BLOG_CATS, articleCats: articleCats, sitemapXml: sitemapXml, sitemapIndexXml: sitemapIndexXml, llmsTxt: llmsTxt, assets: assets, renderBody: renderBody, htmlToMarkdown: htmlToMarkdown, effectiveTitle: effectiveTitle };
+  window.MSEO = { loadCategories: loadCategories, setCategories: setCategories, seoControls: seoControls, robotsTxt: robotsTxt, seoExtraFiles: seoExtraFiles, PAGE_SIZE: PAGE_SIZE, paginationHtml: paginationHtml, paginationFiles: paginationFiles, sortedPublished: sortedPublished, pageShell: pageShell, sallaHubHtml: sallaHubHtml, articleHtml: articleHtml, blogIndexHtml: blogIndexHtml, categoryHtml: categoryHtml, categoryPageHtml: categoryPageHtml, primaryCategory: primaryCategory, BLOG_CATS: BLOG_CATS, articleCats: articleCats, sitemapXml: sitemapXml, sitemapIndexXml: sitemapIndexXml, llmsTxt: llmsTxt, assets: assets, renderBody: renderBody, htmlToMarkdown: htmlToMarkdown, effectiveTitle: effectiveTitle };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

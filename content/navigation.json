@@ -1,0 +1,50 @@
+[
+  {
+    "label": "الرئيسية",
+    "url": "/",
+    "order": 1,
+    "show": true
+  },
+  {
+    "label": "الخدمات",
+    "url": "/seo-services/",
+    "order": 2,
+    "show": true
+  },
+  {
+    "label": "سلة",
+    "url": "/salla/",
+    "order": 3,
+    "show": true
+  },
+  {
+    "label": "زد",
+    "url": "/zid/",
+    "order": 4,
+    "show": true
+  },
+  {
+    "label": "النتائج",
+    "url": "/#results",
+    "order": 5,
+    "show": true
+  },
+  {
+    "label": "الخبرة",
+    "url": "/#experience",
+    "order": 6,
+    "show": true
+  },
+  {
+    "label": "المقالات",
+    "url": "/blog/",
+    "order": 7,
+    "show": true
+  },
+  {
+    "label": "English",
+    "url": "/en/",
+    "order": 8,
+    "show": true
+  }
+]
