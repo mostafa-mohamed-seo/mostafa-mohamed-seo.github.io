@@ -159,13 +159,28 @@ function replaceMeta(html,attr,name,value){
  re=new RegExp('(<meta[^>]+content=["\'])[^"\']*(["\'][^>]+'+attr+'=["\']'+name+'["\'])','i');
  return re.test(html)?html.replace(re,'$1'+esc(value)+'$2'):html;
 }
+
+function syncPageSchema(html,title,desc,oldDesc,path){
+ return html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/,function(_,open,text,close){
+  var data;try{data=JSON.parse(text)}catch(e){return open+text+close}
+  var nodes=data['@graph']||[data],today=new Date().toISOString().slice(0,10);
+  nodes.forEach(function(node){
+   if(['ProfilePage','WebPage','CollectionPage'].indexOf(node['@type'])>=0){node.name=(path&&path.indexOf('blog/category/')===0)?title.replace(/\s*\|\s*مصطفى محمد$/,''):title;node.description=desc;node.dateModified=today}
+   else if(node['@type']==='Article'){node.description=desc;node.dateModified=today}
+   else if(node['@type']==='Blog'){node.description=desc}
+   else if(node['@type']==='Service'&&node.description===oldDesc){node.description=desc}
+  });
+  return open+JSON.stringify(data).replace(/</g,'\\u003c')+close;
+ });
+}
 $('#dash-page-publish').addEventListener('click',function(){
  var path=$('#dash-page-path').value,title=$('#dash-page-title').value.trim(),desc=$('#dash-page-desc').value.trim();
  if(!title||!desc){toast('العنوان والوصف مطلوبان','err');return}
  if(!confirm('نشر عنوان ووصف '+path+' على الموقع الحي بتوكنك؟'))return;
  getRepoFile(path).then(function(file){
+  var oldDesc=(file.content.match(/<meta name="description" content="([^"]*)"/i)||[])[1]||'';
   var html=file.content.replace(/<title>[\s\S]*?<\/title>/i,'<title>'+esc(title)+'</title>');
-  html=replaceMeta(html,'name','description',desc);html=replaceMeta(html,'property','og:title',title);html=replaceMeta(html,'property','og:description',desc);html=replaceMeta(html,'name','twitter:title',title);html=replaceMeta(html,'name','twitter:description',desc);
+  html=replaceMeta(html,'name','description',desc);html=replaceMeta(html,'property','og:title',title);html=replaceMeta(html,'property','og:description',desc);html=replaceMeta(html,'name','twitter:title',title);html=replaceMeta(html,'name','twitter:description',desc);html=syncPageSchema(html,title,desc,oldDesc,path);
   return commitOne(path,html,'تحديث SEO صفحة: '+path);
  }).then(function(sha){toast('اتنشر ✓ commit '+sha.slice(0,7),'ok')}).catch(function(e){toast('النشر فشل: '+e.message,'err')});
 });

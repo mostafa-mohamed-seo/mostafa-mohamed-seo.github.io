@@ -699,31 +699,31 @@
 
   var BLOG_CATS = [
     { slug: 'salla', name: 'سلة', nameEn: 'Salla',
-      title: 'مقالات سلة: الشحن والدفع والمستودعات',
-      description: 'مقالات سلة العملية: الدفع عند الاستلام، بوالص وشركات الشحن، الفروع والمستودعات، وتوثيق المتجر، وإنشاء متجر سلة من البداية.',
+      title: 'مقالات متجر سلة: التصميم والسيو والشحن والدفع',
+      description: 'كل أدلة متجر سلة في مكان واحد: التصميم والسرعة والسيو والإنشاء، ثم الشحن والدفع والمستودعات والتوثيق. اختر المشكلة التي توقف طلباتك وابدأ بخطواتها العملية',
       h1: 'مقالات سلة',
       lede: 'شرح عملي لإعدادات سلة التي توقف عمل المتجر فعليًا: الشحن، المخزون، والدفع.' },
     { slug: 'zid', name: 'زد', nameEn: 'Zid',
-      title: 'مقالات زد: سيو المتجر والشحن',
-      description: 'مقالات زد العملية: تحسين الظهور في جوجل، إعدادات السيو في لوحة التحكم، ربط Search Console، وضبط الشحن والتوصيل في المتجر.',
+      title: 'مقالات متجر زد: السيو والفهرسة والمنتجات والشحن',
+      description: 'أدلة عملية لمتجر زد: الفهرسة في جوجل، وصف المنتجات، إعدادات السيو، إخفاء المتجر، والشحن والتوصيل. اختر سبب ضعف الظهور أو الطلبات وابدأ بالإصلاح الصحيح',
       h1: 'مقالات زد',
       lede: 'شرح عملي لإعدادات زد التي تحدد ظهور متجرك في البحث.',
       intro: ["صفحة زد تجمع ما يفرق فعلا في ظهور متجر زد في جوجل: ما تفعله المنصة عنك تلقائيا مثل خريطة الموقع والروابط الأساسية، وما يبقى عليك أنت مثل عنوان كل منتج وتصنيف ووصفه، ونص التصنيف، والروابط الداخلية، وربط Search Console. المقالات هنا مكتوبة من فحص متاجر زد المنشورة ومن وثائق المنصة نفسها، وكل مقال يبدأ من سؤال يتكرر على أصحاب المتاجر ويصل إلى خطوة تنفيذ محددة. لو كان متجرك جديدا فابدأ بدليل السيو في لوحة التحكم، ولو كانت عندك مشكلة واحدة محددة فافتح مقالها مباشرة. ولو لم تكن تعرف من أين تبدأ، فالمقالات مرتبة بحسب الأثر: الفهرسة أولا، ثم ما يكتب في الصفحة، ثم القياس. وتتحدث الصفحة مع كل تغيير في لوحة زد أو في وثائقها."] },
     { slug: 'shopify', name: 'شوبيفاي', nameEn: 'Shopify',
-      title: 'مقالات شوبيفاي: سيو المتجر من لوحة التحكم',
-      description: 'مقالات شوبيفاي: أين تكتب عنوان الصفحة ووصفها، وما تولّده المنصة من خريطة موقع، وأخطاء تمنع المتجر من الظهور في نتائج جوجل.',
+      title: 'مقالات متجر شوبيفاي: السيو والدفع عند الاستلام',
+      description: 'أدلة متجر شوبيفاي العملية: حقول السيو والظهور في جوجل، وإعداد الدفع عند الاستلام وتحصيل الطلبات دون أخطاء. اختر الدليل المناسب لمشكلة متجرك وابدأ الآن',
       h1: 'مقالات شوبيفاي',
       lede: 'شرح عملي لإعدادات شوبيفاي التي تحدد ظهور متجرك في البحث.',
       intro: ["شوبيفاي تعطيك متجرا كاملا، لكنها لا تعطيك سيو جاهزا: عنوان الصفحة ووصفها يكتبان في أكثر من مكان، والتصنيفات تخرج بوصف فارغ، وخريطة الموقع تتولد تلقائيا لكنها لا تصل إلى جوجل دائما. المقالات هنا تتبع الحالات التي توقف ظهور متجر شوبيفاي: أين تجد حقول السيو، وما تولده المنصة عنك، والأخطاء التي تجعل صفحة منتج لا تظهر. كل مقال فيه خطوات من لوحة التحكم نفسها، ومكتوب لصاحب المتجر الذي يدير متجره بنفسه أو يراجع عمل من يديره. وإن كنت تقارن بين منصتين، فمقالات شوبيفاي هنا تعطيك ما ينطبق على المتجر نفسه لا على المنصة وحدها، لأن كثيرا مما يوقف الظهور يتكرر في أي متجر مهما كانت المنصة."] },
     { slug: 'woocommerce', name: 'ووكومرس', nameEn: 'WooCommerce',
-      title: 'مقالات الووكومرس: سيو متجر ووردبريس',
-      description: 'مقالات الووكومرس: حقول السيو والإضافة التي تحتاجها، وخريطة الموقع، وما يولّده ووردبريس عنك وما يبقى ناقصًا في البيانات المنظمة.',
+      title: 'مقالات متجر ووكومرس: السيو وبوليصة الشحن',
+      description: 'أدلة متجر ووكومرس العملية: تحسين الظهور في جوجل، حقول السيو وخريطة الموقع، وإصدار بوليصة الشحن وتتبع الطلبات. اختر مشكلتك وابدأ بخطوات واضحة قابلة للتطبيق',
       h1: 'مقالات الووكومرس',
       lede: 'شرح عملي لإعدادات الووكومرس وووردبريس التي تحدد ظهور متجرك في البحث.',
       intro: ["الووكومرس يعطيك متجرا كاملا داخل ووردبريس، لكن السيو فيه مسؤوليتك: لا حقول عنوان ووصف جاهزة بلا إضافة، وخريطة الموقع تتولد من إضافة، والبيانات المنظمة تحتاج تفعيلا. المقالات هنا تشرح ما يفرق فعلا في ظهور متجر الووكومرس: الحقول الأساسية لكل صفحة، والإضافة التي تحتاجها، والفرق بين ما يولده ووردبريس وما تكتبه بنفسك. مناسبة لمن يدير المتجر بنفسه أو يعمل مع مطور، وفي الحالتين تعرف ما تسأل عنه. وإن كنت تنتقل إلى الووكومرس من منصة أخرى، فابدأ بالمقال الذي يشرح ما يتغير في الفهرسة بعد الانتقال، لأن نقل الروابط من أكثر ما يفقد المتجر ظهوره في هذه الحالة. وكل مقال يشرح الخطوة نفسها بالتفصيل، فتستطيع تنفيذها بنفسك أو مراجعتها مع من ينفذ لك."] },
     { slug: 'ecommerce-seo', name: 'سيو المتاجر', nameEn: 'E-commerce SEO',
-      title: 'سيو المتاجر الإلكترونية: مقالات ودلائل',
-      description: 'أساسيات ظهور المتجر في جوجل: الفهرسة، بنية صفحات المنتج والقسم، والمحتوى الذي يجيب أسئلة المشترين، وكيف تعرف أين المشكلة.',
+      title: 'سيو المتاجر الإلكترونية: أدلة الظهور والمبيعات',
+      description: 'تعلم سيو المتاجر الإلكترونية من الفهرسة وصفحات المنتج والتصنيف إلى AEO وGEO، واعرف لماذا لا يظهر متجرك في جوجل وكيف تصلح السبب. ابدأ بالدليل الأقرب',
       h1: 'مقالات سيو المتاجر',
       lede: 'ما يجعل المتجر يظهر في جوجل ويبيع: الأساسيات التقنية، بنية الصفحات، والمحتوى.' }
   ];
@@ -854,6 +854,7 @@
           'url': url,
           'name': cat.title + (pg.page > 1 ? ' - صفحة ' + arDigits(pg.page) : ''),
           'description': cat.description,
+          'dateModified': pub.map(function (a) { return String(a.updated || a.date || '').slice(0, 10); }).sort().pop() || todayISO(),
           'inLanguage': 'ar',
           'isPartOf': { '@id': SITE + '/#website' },
           'mainEntity': { '@id': url + '#blog' },
@@ -913,8 +914,8 @@
       '<a class="back" href="/">→ رجوع للصفحة الرئيسية</a>\n' +
       '</div></section>';
     return pageShell({
-      title: 'مقالات SEO' + (pg.page > 1 ? ' - صفحة ' + arDigits(pg.page) : '') + ' | مصطفى محمد',
-      description: 'مقالات عن تحسين محركات البحث للمتاجر الإلكترونية ومواقع الخدمات على سلة وزد ووردبريس.',
+      title: 'مقالات سيو المتاجر الإلكترونية: سلة وزد وشوبيفاي' + (pg.page > 1 ? ' - صفحة ' + arDigits(pg.page) : '') + ' | مصطفى محمد',
+      description: 'أدلة عملية لأصحاب المتاجر في السعودية والخليج عن سيو سلة وزد وشوبيفاي وووكومرس، وإنشاء المتجر وتصميمه وتحويل بحث جوجل إلى طلبات. اختر مشكلتك وابدأ',
       url: url,
       ld: JSON.stringify({
         '@context': 'https://schema.org',
@@ -922,7 +923,9 @@
           '@type': 'CollectionPage',
           '@id': url + '#page',
           'url': url,
-          'name': 'مقالات SEO' + (pg.page > 1 ? ' - صفحة ' + arDigits(pg.page) : '') + ' | مصطفى محمد',
+          'name': 'مقالات سيو المتاجر الإلكترونية: سلة وزد وشوبيفاي' + (pg.page > 1 ? ' - صفحة ' + arDigits(pg.page) : '') + ' | مصطفى محمد',
+          'description': 'أدلة عملية لأصحاب المتاجر في السعودية والخليج عن سيو سلة وزد وشوبيفاي وووكومرس، وإنشاء المتجر وتصميمه وتحويل بحث جوجل إلى طلبات. اختر مشكلتك وابدأ',
+          'dateModified': pub.map(function (a) { return String(a.updated || a.date || '').slice(0, 10); }).sort().pop() || todayISO(),
           'inLanguage': 'ar',
           'isPartOf': { '@id': SITE + '/#website' },
           'mainEntity': { '@id': url + '#blog' },
@@ -931,8 +934,8 @@
           '@type': 'Blog',
           '@id': url + '#blog',
           'url': url,
-          'name': 'مقالات SEO',
-          'description': 'مقالات عن تحسين محركات البحث للمتاجر الإلكترونية ومواقع الخدمات على سلة وزد ووردبريس.',
+          'name': 'مقالات سيو المتاجر الإلكترونية: سلة وزد وشوبيفاي',
+          'description': 'أدلة عملية لأصحاب المتاجر في السعودية والخليج عن سيو سلة وزد وشوبيفاي وووكومرس، وإنشاء المتجر وتصميمه وتحويل بحث جوجل إلى طلبات. اختر مشكلتك وابدأ',
           'inLanguage': 'ar',
           'isPartOf': { '@id': SITE + '/#website' },
           'publisher': { '@id': SITE + '/#person' },
@@ -984,6 +987,24 @@
     });
   }
 
+
+  function replaceMetaTag(html, attr, name, value) {
+    var re = new RegExp('(<meta[^>]+' + attr + '=["\']' + name + '["\'][^>]+content=["\'])[^"\']*(["\'])', 'i');
+    if (re.test(html)) return html.replace(re, '$1' + esc(value) + '$2');
+    re = new RegExp('(<meta[^>]+content=["\'])[^"\']*(["\'][^>]+' + attr + '=["\']' + name + '["\'])', 'i');
+    return html.replace(re, '$1' + esc(value) + '$2');
+  }
+  function syncCategoryHead(html, cat) {
+    var title = cat.title + ' | مصطفى محمد';
+    var out = html.replace(/<title>[\s\S]*?<\/title>/i, '<title>' + esc(title) + '</title>');
+    out = replaceMetaTag(out, 'name', 'description', cat.description);
+    out = replaceMetaTag(out, 'property', 'og:title', title);
+    out = replaceMetaTag(out, 'property', 'og:description', cat.description);
+    out = replaceMetaTag(out, 'name', 'twitter:title', title);
+    out = replaceMetaTag(out, 'name', 'twitter:description', cat.description);
+    return out;
+  }
+
   // تحديث صفحة تصنيف موجودة في مكانها: قائمة المقالات وبياناتها المنظمة فقط،
   // مع الحفاظ على عنوان الصفحة ووصفها ومقدمتها وتصميمها الحالي.
   // الصفحة الأولى تحافظ على قالبها الحالي، والصفحات التالية تُولّد كاملة
@@ -997,7 +1018,7 @@
     var list = pub.length
       ? '<section class="blog-library" aria-label="' + esc(cat.h1) + '">' + blogGrid(pg.items) + paginationHtml(base, pg.page, pg.total) + '</section>'
       : '<p class="lede" style="margin-top:26px">لا توجد مقالات في هذا التصنيف بعد.</p>';
-    var out = existing;
+    var out = syncCategoryHead(existing, cat);
     if (/<section class="blog-library"[^>]*>[\s\S]*?<\/section>/.test(out)) {
       out = out.replace(/<section class="blog-library"[^>]*>[\s\S]*?<\/section>/, list);
     } else if (/<p class="lede" style="margin-top:26px">لا توجد مقالات في هذا التصنيف بعد\.<\/p>/.test(out)) {
@@ -1015,7 +1036,13 @@
       var schema;
       try { schema = JSON.parse(text); } catch (e) { return open + text + close; }
       (schema['@graph'] || []).forEach(function (node) {
+        if (node['@type'] === 'CollectionPage') {
+          node.name = cat.title;
+          node.description = cat.description;
+          node.dateModified = pub.map(function (a) { return String(a.updated || a.date || '').slice(0, 10); }).sort().pop() || todayISO();
+        }
         if (node['@type'] === 'Blog') {
+          node.description = cat.description;
           node.blogPost = pg.items.map(function (a) {
             return { '@type': 'BlogPosting', headline: a.title, url: SITE + '/blog/' + a.slug + '/', datePublished: a.date || '' };
           });
@@ -1108,7 +1135,7 @@
     // رابط واحد لكل مقال: لو المقال موجود أصلًا يتحدث تاريخه بدل ما يتكرر سطر جديد.
     var bySlug = {};
     all.filter(function (x) { return x.status === 'published'; }).forEach(function (a) {
-      if (!bySlug[a.slug] || String(a.date || '') > String(bySlug[a.slug].date || '')) bySlug[a.slug] = a;
+      if (!bySlug[a.slug] || String(a.updated || a.date || '') > String(bySlug[a.slug].updated || bySlug[a.slug].date || '')) bySlug[a.slug] = a;
     });
     var pub = Object.keys(bySlug).map(function (k) { return bySlug[k]; })
       .sort(function (x, y) { return String(y.date || '').localeCompare(String(x.date || '')); });
@@ -1140,7 +1167,7 @@
     if (head && !/\n$/.test(head)) head += '\n';
     var lines = [];
     pub.forEach(function (a) {
-      lines.push('<url><loc>' + SITE + '/blog/' + a.slug + '/</loc><lastmod>' + (a.date || todayISO()) + '</lastmod></url>');
+      lines.push('<url><loc>' + SITE + '/blog/' + a.slug + '/</loc><lastmod>' + String(a.updated || a.date || todayISO()).slice(0, 10) + '</lastmod></url>');
     });
     if (tail && tail.charAt(0) !== '\n') tail = '\n' + tail;
     return head + SM_START + '\n' + lines.join('\n') + '\n' + SM_END + tail;
@@ -1148,10 +1175,10 @@
 
   // فهرس الخريطة: تاريخ المقالات = أحدث تاريخ مقال منشور، وتاريخ الصفحات يفضل زي ما هو.
   function sitemapIndexXml(existing, all) {
-    var dates = all.filter(function (x) { return x.status === 'published' && x.date; })
-      .map(function (x) { return x.date; }).sort();
+    var dates = all.filter(function (x) { return x.status === 'published' && (x.updated || x.date); })
+      .map(function (x) { return String(x.updated || x.date).slice(0, 10); }).sort();
     var artDate = dates.length ? dates[dates.length - 1] : todayISO();
-    var pagesDate = '2026-12-26';
+    var pagesDate = '2026-12-28';
     if (existing) {
       var m = existing.match(/sitemap\/pages\.xml<\/loc><lastmod>([^<]+)<\/lastmod>/);
       if (m) pagesDate = m[1];
@@ -1189,6 +1216,14 @@
         seen[m[1]] = true;
         return true;
       });
+      if (partIdx === 0) {
+        lines = lines.map(function (line) {
+          var m = line.match(/\/blog\/([a-z0-9-]+)\//);
+          if (!m || !pubSlugs[m[1]]) return line;
+          var a = pubSlugs[m[1]];
+          return '- [' + a.title + '](' + SITE + '/blog/' + a.slug + '/)' + (a.description ? ' — ' + a.description : '');
+        });
+      }
       var text = lines.join('\n');
       pub.forEach(function (a) {
         var url = SITE + '/blog/' + a.slug + '/';
