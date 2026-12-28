@@ -100,7 +100,10 @@
   <section class="dash-section hide" data-dash-section="media"><div class="list-head"><div><h1>الميديا</h1><p class="sub">صور الصفحات الأساسية الحية ونصوصها البديلة.</p></div><button type="button" class="btn btn-p btn-sm" id="dash-media-run">مسح الصور</button></div><div id="dash-media-results" class="dash-media-grid">لم يُمسح بعد.</div></section>
 
   <section class="dash-section hide" data-dash-section="seo-tools"><div class="list-head"><div><h1>أدوات SEO</h1><p class="sub">قراءة robots.txt وllms.txt والسايت ماب من الموقع الحي، وتحرير أول ملفين كمسودة أو نشر بتوكنك.</p></div><button type="button" class="btn btn-o btn-sm" id="dash-tools-load">قراءة الملفات الحية</button></div>
-    <div class="dash-grid2"><div class="card"><h2>robots.txt</h2><textarea id="dash-robots" rows="12" dir="ltr"></textarea><div class="form-actions"><button type="button" class="btn btn-p" data-publish-tool="robots.txt">نشر بتوكني</button><button type="button" class="btn btn-o" data-download-tool="robots.txt">تنزيل</button></div></div>
+    <div class="dash-grid2"><div class="card"><h2>robots.txt</h2><textarea id="dash-robots" rows="12" dir="ltr">User-agent: *
+Allow: /
+
+Sitemap: https://mostafa-mohamed-seo.github.io/sitemap.xml</textarea><p class="hint">الرابط الرسمي للسايت ماب: https://mostafa-mohamed-seo.github.io/sitemap.xml</p><div class="form-actions"><button type="button" class="btn btn-p" data-publish-tool="robots.txt">نشر بتوكني</button><button type="button" class="btn btn-o" data-download-tool="robots.txt">تنزيل</button></div></div>
     <div class="card"><h2>llms.txt</h2><textarea id="dash-llms" rows="12" dir="auto"></textarea><div class="form-actions"><button type="button" class="btn btn-p" data-publish-tool="llms.txt">نشر بتوكني</button><button type="button" class="btn btn-o" data-download-tool="llms.txt">تنزيل</button></div></div></div>
     <div class="card" style="margin-top:18px"><h2>السايت ماب</h2><div id="dash-sitemap-summary" class="dash-list">اقرأ الملفات الحية لعرض الملخص.</div></div>
   </section>

@@ -77,6 +77,8 @@ document.addEventListener('click',function(e){
 function fetchText(path){return fetch(path,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(path+' HTTP '+r.status);return r.text()})}
 function parseHtml(html){return new DOMParser().parseFromString(html,'text/html')}
 function sitemapUrls(xml){var d=new DOMParser().parseFromString(xml,'application/xml');return $$( 'loc',d).map(function(x){return x.textContent.trim()})}
+var OFFICIAL_SITEMAP='https://mostafa-mohamed-seo.github.io/sitemap.xml';
+function canonicalRobots(text){var lines=String(text||'User-agent: *\nAllow: /\n').split(/\r?\n/).filter(function(line){return !/^\s*Sitemap\s*:/i.test(line)&&!/^\s*https?:\/\/\S*\/sitemap(?:\/index)?\.xml\s*$/i.test(line)});while(lines.length&&!lines[lines.length-1].trim())lines.pop();return lines.join('\n')+'\n\nSitemap: '+OFFICIAL_SITEMAP+'\n'}
 function statCard(n,label){return '<div class="dash-stat"><b>'+esc(n)+'</b><span>'+esc(label)+'</span></div>'}
 function refreshOverview(){
  var box=$('#dash-overview-stats'),latest=$('#dash-latest-articles');
@@ -171,7 +173,7 @@ $('#dash-page-publish').addEventListener('click',function(){
 /* ---------- SEO tools ---------- */
 $('#dash-tools-load').addEventListener('click',function(){
  Promise.allSettled([fetchText('/robots.txt'),fetchText('/llms.txt'),fetchText('/sitemap.xml'),fetchText('/sitemap/articles.xml'),fetchText('/sitemap/pages.xml')]).then(function(r){
-  if(r[0].status==='fulfilled')$('#dash-robots').value=r[0].value;
+  if(r[0].status==='fulfilled')$('#dash-robots').value=canonicalRobots(r[0].value);
   if(r[1].status==='fulfilled')$('#dash-llms').value=r[1].value;
   var a=r[3].status==='fulfilled'?sitemapUrls(r[3].value).length:'؟',p=r[4].status==='fulfilled'?sitemapUrls(r[4].value).length:'؟';
   $('#dash-sitemap-summary').innerHTML='<div class="dash-list-item">sitemap.xml<small>'+(r[2].status==='fulfilled'?'موجود ويُقرأ':'تعذرت قراءته')+'</small></div><div class="dash-list-item">المقالات: '+a+' · الصفحات: '+p+'<small>/admin/ ليست داخل السايت ماب.</small></div>';
@@ -179,10 +181,10 @@ $('#dash-tools-load').addEventListener('click',function(){
 });
 document.addEventListener('click',function(e){
  var pub=e.target.closest('[data-publish-tool]'),dl=e.target.closest('[data-download-tool]');
- if(pub){var path=pub.dataset.publishTool,content=path==='robots.txt'?$('#dash-robots').value:$('#dash-llms').value;
+ if(pub){var path=pub.dataset.publishTool,content=path==='robots.txt'?canonicalRobots($('#dash-robots').value):$('#dash-llms').value;if(path==='robots.txt')$('#dash-robots').value=content;
   if(!confirm('نشر '+path+' على الموقع الحي بتوكنك؟'))return;
   commitOne(path,content,'تحديث '+path+' من الداش بورد').then(function(sha){toast('اتنشر ✓ commit '+sha.slice(0,7),'ok')}).catch(function(err){toast('النشر فشل: '+err.message,'err')})}
- if(dl){var p=dl.dataset.downloadTool,c=p==='robots.txt'?$('#dash-robots').value:$('#dash-llms').value;download(p,c,'text/plain')}
+ if(dl){var p=dl.dataset.downloadTool,c=p==='robots.txt'?canonicalRobots($('#dash-robots').value):$('#dash-llms').value;if(p==='robots.txt')$('#dash-robots').value=c;download(p,c,'text/plain')}
 });
 function download(name,content,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:type||'text/plain'}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)}
 

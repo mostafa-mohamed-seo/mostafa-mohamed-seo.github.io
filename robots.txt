@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-https://mostafa-mohamed-seo.github.io/sitemap.xml
+Sitemap: https://mostafa-mohamed-seo.github.io/sitemap.xml

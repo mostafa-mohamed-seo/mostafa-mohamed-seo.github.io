@@ -1209,9 +1209,20 @@
     return parts.length > 1 ? parts[0] + '\n## English\n' + parts[1] : parts[0];
   }
 
+  // الرابط الرسمي الوحيد للسايت ماب في robots.txt.
+  // sitemap/index.xml يفضل نسخة متوافقة، لكن لا يُعلن في robots.
+  function robotsTxt(existing) {
+    var lines = String(existing || 'User-agent: *\nAllow: /\n').split(/\r?\n/).filter(function (line) {
+      return !/^\s*Sitemap\s*:/i.test(line) &&
+        !/^\s*https?:\/\/\S*\/sitemap(?:\/index)?\.xml\s*$/i.test(line);
+    });
+    while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+    return lines.join('\n') + '\n\nSitemap: ' + SITE + '/sitemap.xml\n';
+  }
+
   // ملفات SEO اللي بتتحدث مع كل نشر/إلغاء/إعادة بناء، لو اتغيرت فعلًا بس.
   function seoExtraFiles(all) {
-    return Promise.all([getFile('llms.txt'), getFile('sitemap.xml'), getFile('sitemap/index.xml')])
+    return Promise.all([getFile('llms.txt'), getFile('sitemap.xml'), getFile('sitemap/index.xml'), getFile('robots.txt')])
       .then(function (res) {
         var files = [];
         var llms = res[0] ? llmsTxt(res[0].content, all) : null;
@@ -1219,6 +1230,8 @@
         var idx = sitemapIndexXml(res[1] ? res[1].content : null, all);
         if (!res[1] || idx !== res[1].content) files.push({ path: 'sitemap.xml', content: idx });
         if (!res[2] || idx !== res[2].content) files.push({ path: 'sitemap/index.xml', content: idx });
+        var robots = robotsTxt(res[3] ? res[3].content : null);
+        if (!res[3] || robots !== res[3].content) files.push({ path: 'robots.txt', content: robots });
         return files;
       });
   }
@@ -1828,7 +1841,7 @@
   }
 
   /* internal hooks: used to render pages outside the editor (build checks) */
-  window.MSEO = { PAGE_SIZE: PAGE_SIZE, paginationHtml: paginationHtml, paginationFiles: paginationFiles, sortedPublished: sortedPublished, pageShell: pageShell, sallaHubHtml: sallaHubHtml, articleHtml: articleHtml, blogIndexHtml: blogIndexHtml, categoryHtml: categoryHtml, categoryPageHtml: categoryPageHtml, primaryCategory: primaryCategory, BLOG_CATS: BLOG_CATS, articleCats: articleCats, sitemapXml: sitemapXml, sitemapIndexXml: sitemapIndexXml, llmsTxt: llmsTxt, assets: assets, renderBody: renderBody, htmlToMarkdown: htmlToMarkdown, effectiveTitle: effectiveTitle };
+  window.MSEO = { robotsTxt: robotsTxt, seoExtraFiles: seoExtraFiles, PAGE_SIZE: PAGE_SIZE, paginationHtml: paginationHtml, paginationFiles: paginationFiles, sortedPublished: sortedPublished, pageShell: pageShell, sallaHubHtml: sallaHubHtml, articleHtml: articleHtml, blogIndexHtml: blogIndexHtml, categoryHtml: categoryHtml, categoryPageHtml: categoryPageHtml, primaryCategory: primaryCategory, BLOG_CATS: BLOG_CATS, articleCats: articleCats, sitemapXml: sitemapXml, sitemapIndexXml: sitemapIndexXml, llmsTxt: llmsTxt, assets: assets, renderBody: renderBody, htmlToMarkdown: htmlToMarkdown, effectiveTitle: effectiveTitle };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
