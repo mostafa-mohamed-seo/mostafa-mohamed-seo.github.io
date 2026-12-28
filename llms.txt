@@ -26,20 +26,25 @@
 - [شركات الشحن للمتاجر: كيف تختار الأنسب وتضبطها في سلة؟](https://mostafa-mohamed-seo.github.io/blog/salla-shipping-companies/) — قارن شركات الشحن بتغطية المدن والرسوم والدفع عند الاستلام، ثم اضبط ظهور كل شركة حسب الفرع والمدينة حتى لا تظهر خيارات لا تصل.
 - [المستودعات في المتاجر الإلكترونية: دورها وتجهيز الطلبات في سلة](https://mostafa-mohamed-seo.github.io/blog/salla-branches-warehouses/) — كيف تضبط فروع ومستودعات متجر سلة: الموقع على الخريطة، المخزون، مدة التجهيز، ولماذا يُسند الطلب إلى فرع غير الذي يجهّزه.
 - [الأسواق المتعددة في سلة: كيف تبيع في أكثر من سوق](https://mostafa-mohamed-seo.github.io/blog/salla-multiple-markets/) — دليل الأسواق المتعددة في سلة: التفعيل، والأقسام الثمانية لكل سوق، وما تراجعه في الشحن والدفع والفروع قبل إطلاق سوق جديد.
+- [تحسين سرعة متجر سلة: لماذا يبطأ المتجر وكيف ترفع سرعته دون كسر التصميم؟](https://mostafa-mohamed-seo.github.io/blog/salla-store-speed/) — متجرك على سلة بطيء على الجوال؟ تعرف على أسباب بطء متجر سلة وخطوات تحسين سرعته حسب الأثر، من الصور والسلايدر إلى التطبيقات، دون كسر التصميم أو إيقاف البيع.
 
 ### زد
 
 - [تحسين متجر زد لمحركات البحث: دليل عملي خطوة بخطوة](https://mostafa-mohamed-seo.github.io/blog/zid-store-seo-guide/) — أين تجد إعدادات السيو في زد، وما تكتبه في عنوان كل صفحة ووصفها، وكيف تربط Search Console وترسل خريطة الموقع، وما لا تفعله زد عنك.
 - [الشحن في زد: كيف تضبط طرق التوصيل قبل أول طلب](https://mostafa-mohamed-seo.github.io/blog/zid-shipping-methods/) — الشحن في زد من اللوجستيات إلى صفحة الدفع: الطرق الأربع، والفرق بين لوجستيات زد والشحن المخصص، والمخزن والمناطق والأسعار.
 - [وصف المنتج في زد: ما تكتبه في كل حقل](https://mostafa-mohamed-seo.github.io/blog/zid-product-description/) — دليل حقول صفحة المنتج في زد: الاسم، والوصف المختصر والتفصيلي، وعنوان الصفحة ووصفها والرابط والكلمات المفتاحية، وما يُحفظ تلقائيًا.
+- [فهرسة متجر زد في جوجل: من خريطة الموقع إلى Search Console](https://mostafa-mohamed-seo.github.io/blog/zid-indexing-search-console/) — دليل فهرسة متجر زد: خريطة الموقع، وإثبات الملكية في Search Console، وإرسال الخريطة، وقراءة أسباب عدم الفهرسة، والفرق بين الزحف والفهرسة.
+- [المتجر مخفي عن محركات البحث في زد: كيف تتأكد](https://mostafa-mohamed-seo.github.io/blog/zid-hide-store-from-search/) — دليل إعداد إخفاء المتجر من محركات البحث في زد: خطوات التفعيل، وعلامة تعطيل الفهرسة التي تؤكد الإعداد، والفرق بينه وبين robots.txt، وكيف تعيد الظهور.
 
 ### شوبيفاي
 
 - [تحسين متجر شوبيفاي لمحركات البحث: دليل عملي خطوة بخطوة](https://mostafa-mohamed-seo.github.io/blog/shopify-store-seo-guide/) — متجر شوبيفاي: أين تجد حقول السيو في لوحة التحكم، وما تكتبه في عنوان كل صفحة ووصفها، وما تولّده المنصة، وأخطاء تُبعده عن جوجل.
+- [الدفع عند الاستلام في شوبيفاي: الإعداد والتحصيل](https://mostafa-mohamed-seo.github.io/blog/shopify-cash-on-delivery/) — دليل تفعيل الدفع عند الاستلام في شوبيفاي كطريقة دفع يدوية: الخطوات من الإعدادات، وما يراه العميل، وكيف تُعلّم الطلب مدفوعًا بعد التحصيل، والأخطاء الشائعة.
 
 ### ووكومرس
 
 - [تحسين متجر الووكومرس لمحركات البحث: دليل عملي خطوة بخطوة](https://mostafa-mohamed-seo.github.io/blog/woocommerce-store-seo-guide/) — الووكومرس: أين تكتب عنوان كل صفحة ووصفها، وأي إضافة تحتاج، وما تولّده ووردبريس من خريطة موقع، وما يبقى ناقصًا في البيانات المنظمة.
+- [بوليصة الشحن في الووكومرس: الإصدار والطباعة والتتبع](https://mostafa-mohamed-seo.github.io/blog/woocommerce-shipping-label/) — بوليصة الشحن في الووكومرس: من لوحة الطلب إلى الطباعة، وما تحتاجه أداة البوليصات، ونماذج الجمارك، وكيف يصل رقم التتبع إلى العميل.
 
 ### السيو والظهور في البحث
 
@@ -82,20 +87,25 @@
 - شركات الشحن للمتاجر: كيف تختار الأنسب وتضبطها في سلة؟: https://mostafa-mohamed-seo.github.io/blog/salla-shipping-companies/
 - المستودعات في المتاجر الإلكترونية: دورها وتجهيز الطلبات في سلة: https://mostafa-mohamed-seo.github.io/blog/salla-branches-warehouses/
 - الأسواق المتعددة في سلة: كيف تبيع في أكثر من سوق: https://mostafa-mohamed-seo.github.io/blog/salla-multiple-markets/
+- تحسين سرعة متجر سلة: لماذا يبطأ المتجر وكيف ترفع سرعته دون كسر التصميم؟: https://mostafa-mohamed-seo.github.io/blog/salla-store-speed/
 
 ### زد
 
 - تحسين متجر زد لمحركات البحث: دليل عملي خطوة بخطوة: https://mostafa-mohamed-seo.github.io/blog/zid-store-seo-guide/
 - الشحن في زد: كيف تضبط طرق التوصيل قبل أول طلب: https://mostafa-mohamed-seo.github.io/blog/zid-shipping-methods/
 - وصف المنتج في زد: ما تكتبه في كل حقل: https://mostafa-mohamed-seo.github.io/blog/zid-product-description/
+- فهرسة متجر زد في جوجل: من خريطة الموقع إلى Search Console: https://mostafa-mohamed-seo.github.io/blog/zid-indexing-search-console/
+- المتجر مخفي عن محركات البحث في زد: كيف تتأكد: https://mostafa-mohamed-seo.github.io/blog/zid-hide-store-from-search/
 
 ### شوبيفاي
 
 - تحسين متجر شوبيفاي لمحركات البحث: دليل عملي خطوة بخطوة: https://mostafa-mohamed-seo.github.io/blog/shopify-store-seo-guide/
+- الدفع عند الاستلام في شوبيفاي: الإعداد والتحصيل: https://mostafa-mohamed-seo.github.io/blog/shopify-cash-on-delivery/
 
 ### ووكومرس
 
 - تحسين متجر الووكومرس لمحركات البحث: دليل عملي خطوة بخطوة: https://mostafa-mohamed-seo.github.io/blog/woocommerce-store-seo-guide/
+- بوليصة الشحن في الووكومرس: الإصدار والطباعة والتتبع: https://mostafa-mohamed-seo.github.io/blog/woocommerce-shipping-label/
 
 ### السيو والظهور في البحث
 

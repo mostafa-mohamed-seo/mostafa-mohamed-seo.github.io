@@ -925,7 +925,12 @@
   var SM_END = '<!-- articles:end -->';
 
   function sitemapXml(existing, all) {
-    var pub = all.filter(function (x) { return x.status === 'published'; })
+    // رابط واحد لكل مقال: لو المقال موجود أصلًا يتحدث تاريخه بدل ما يتكرر سطر جديد.
+    var bySlug = {};
+    all.filter(function (x) { return x.status === 'published'; }).forEach(function (a) {
+      if (!bySlug[a.slug] || String(a.date || '') > String(bySlug[a.slug].date || '')) bySlug[a.slug] = a;
+    });
+    var pub = Object.keys(bySlug).map(function (k) { return bySlug[k]; })
       .sort(function (x, y) { return String(y.date || '').localeCompare(String(x.date || '')); });
     var head, tail;
     if (existing) {
@@ -939,6 +944,15 @@
         head = existing.slice(0, k);
         tail = existing.slice(k);
       }
+      // كتلة articles هي مصدر روابط المقالات الوحيد: أي سطر مقال بره الكتلة
+      // (اتضاف يدويًا أو من نشر قديم) يتشال عشان ما يتكررش مع سطر الكتلة.
+      var stripBlogUrls = function (s) {
+        return s.replace(/[ \t]*<url>[\s\S]*?<\/url>\n?/g, function (m) {
+          return m.indexOf('/blog/') >= 0 ? '' : m;
+        });
+      };
+      head = stripBlogUrls(head);
+      tail = stripBlogUrls(tail);
     } else {
       head = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
       tail = '</urlset>\n';
@@ -950,6 +964,83 @@
     });
     if (tail && tail.charAt(0) !== '\n') tail = '\n' + tail;
     return head + SM_START + '\n' + lines.join('\n') + '\n' + SM_END + tail;
+  }
+
+  // فهرس الخريطة: تاريخ المقالات = أحدث تاريخ مقال منشور، وتاريخ الصفحات يفضل زي ما هو.
+  function sitemapIndexXml(existing, all) {
+    var dates = all.filter(function (x) { return x.status === 'published' && x.date; })
+      .map(function (x) { return x.date; }).sort();
+    var artDate = dates.length ? dates[dates.length - 1] : todayISO();
+    var pagesDate = '2026-12-26';
+    if (existing) {
+      var m = existing.match(/sitemap\/pages\.xml<\/loc><lastmod>([^<]+)<\/lastmod>/);
+      if (m) pagesDate = m[1];
+    }
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' +
+      '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      '<sitemap><loc>' + SITE + '/sitemap/pages.xml</loc><lastmod>' + pagesDate + '</lastmod></sitemap>\n' +
+      '<sitemap><loc>' + SITE + '/sitemap/articles.xml</loc><lastmod>' + artDate + '</lastmod></sitemap>\n' +
+      '</sitemapindex>\n';
+  }
+
+  var LLMS_SECTIONS = {
+    'salla': 'سلة', 'zid': 'زد', 'shopify': 'شوبيفاي',
+    'woocommerce': 'ووكومرس', 'ecommerce-seo': 'السيو والظهور في البحث'
+  };
+
+  // llms.txt يتحدث مع النشر: المقال الجديد يدخل قسمه عربي وإنجليزي،
+  // والموجود ما يتكررش، واللي اتلغى نشره يتشال.
+  function llmsTxt(existing, all) {
+    if (!existing) return existing;
+    var pub = all.filter(function (x) { return x.status === 'published'; });
+    var pubSlugs = {};
+    pub.forEach(function (a) { pubSlugs[a.slug] = a; });
+    var splitAt = existing.indexOf('\n## English\n');
+    var parts = splitAt >= 0
+      ? [existing.slice(0, splitAt), existing.slice(splitAt + '\n## English\n'.length)]
+      : [existing];
+    parts = parts.map(function (part, partIdx) {
+      var seen = {};
+      var lines = part.split('\n').filter(function (line) {
+        var m = line.match(/\/blog\/([a-z0-9-]+)\//);
+        if (!m || line.indexOf('/blog/category/') >= 0) return true;
+        if (!pubSlugs[m[1]]) return false; // مقال اتلغى نشره أو اتغير رابطه
+        if (seen[m[1]]) return false; // سطر مكرر لنفس المقال
+        seen[m[1]] = true;
+        return true;
+      });
+      var text = lines.join('\n');
+      pub.forEach(function (a) {
+        var url = SITE + '/blog/' + a.slug + '/';
+        if (text.indexOf(url) >= 0) return;
+        var section = LLMS_SECTIONS[a.category] || 'السيو والظهور في البحث';
+        var line = partIdx === 0
+          ? '- [' + a.title + '](' + url + ')' + (a.description ? ' — ' + a.description : '')
+          : '- ' + a.title + ': ' + url;
+        var re = new RegExp('(### ' + section + '\\n\\n(?:- .*\\n)+)');
+        if (re.test(text)) {
+          text = text.replace(re, '$1' + line + '\n');
+        } else {
+          text = text.replace(/\n*$/, '\n') + '\n### ' + section + '\n\n' + line + '\n';
+        }
+      });
+      return text;
+    });
+    return parts.length > 1 ? parts[0] + '\n## English\n' + parts[1] : parts[0];
+  }
+
+  // ملفات SEO اللي بتتحدث مع كل نشر/إلغاء/إعادة بناء، لو اتغيرت فعلًا بس.
+  function seoExtraFiles(all) {
+    return Promise.all([getFile('llms.txt'), getFile('sitemap.xml'), getFile('sitemap/index.xml')])
+      .then(function (res) {
+        var files = [];
+        var llms = res[0] ? llmsTxt(res[0].content, all) : null;
+        if (llms && llms !== res[0].content) files.push({ path: 'llms.txt', content: llms });
+        var idx = sitemapIndexXml(res[1] ? res[1].content : null, all);
+        if (!res[1] || idx !== res[1].content) files.push({ path: 'sitemap.xml', content: idx });
+        if (!res[2] || idx !== res[2].content) files.push({ path: 'sitemap/index.xml', content: idx });
+        return files;
+      });
   }
 
   /* ---------------- state ---------------- */
@@ -1313,7 +1404,7 @@
           files.push({ path: 'content/articles/' + oldSlug + '.json', content: null });
           files.push({ path: 'blog/' + oldSlug + '/index.html', content: null });
         }
-        return commitWithCategories(files, all, 'نشر مقال: ' + a.title);
+        return seoExtraFiles(all).then(function (extra) { return commitWithCategories(files.concat(extra), all, 'نشر مقال: ' + a.title); });
       })
       .then(function () {
         delete S.local[a.slug];
@@ -1363,7 +1454,7 @@
           { path: 'sitemap/articles.xml', content: sitemapXml(existing, all) }
         ];
         if (gone && gone.cover) files.push({ path: String(gone.cover).replace(/^\//, ''), content: null });
-        return commitWithCategories(files, all, 'إلغاء نشر مقال: ' + slug);
+        return seoExtraFiles(all).then(function (extra) { return commitWithCategories(files.concat(extra), all, 'إلغاء نشر مقال: ' + slug); });
       })
       .then(function () { toast('اتشال من الموقع ✓', 'ok'); return refresh(); })
       .catch(function (e) { toast('فشل: ' + e.message, 'err'); });
@@ -1384,7 +1475,7 @@
         });
         files.push({ path: 'blog/index.html', content: blogIndexHtml(pub, A) });
         files.push({ path: 'sitemap/articles.xml', content: sitemapXml(existing, pub) });
-        return commitWithCategories(files, pub, 'إعادة بناء صفحات المقالات');
+        return seoExtraFiles(pub).then(function (extra) { return commitWithCategories(files.concat(extra), pub, 'إعادة بناء صفحات المقالات'); });
       })
       .then(function () { S.busy = false; toast('اتعملت ✓', 'ok'); })
       .catch(function (e) { S.busy = false; toast('فشل: ' + e.message, 'err'); });
@@ -1553,7 +1644,7 @@
   }
 
   /* internal hooks: used to render pages outside the editor (build checks) */
-  window.MSEO = { pageShell: pageShell, sallaHubHtml: sallaHubHtml, articleHtml: articleHtml, blogIndexHtml: blogIndexHtml, categoryHtml: categoryHtml, BLOG_CATS: BLOG_CATS, articleCats: articleCats, sitemapXml: sitemapXml, assets: assets, renderBody: renderBody, htmlToMarkdown: htmlToMarkdown, effectiveTitle: effectiveTitle };
+  window.MSEO = { pageShell: pageShell, sallaHubHtml: sallaHubHtml, articleHtml: articleHtml, blogIndexHtml: blogIndexHtml, categoryHtml: categoryHtml, BLOG_CATS: BLOG_CATS, articleCats: articleCats, sitemapXml: sitemapXml, sitemapIndexXml: sitemapIndexXml, llmsTxt: llmsTxt, assets: assets, renderBody: renderBody, htmlToMarkdown: htmlToMarkdown, effectiveTitle: effectiveTitle };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
