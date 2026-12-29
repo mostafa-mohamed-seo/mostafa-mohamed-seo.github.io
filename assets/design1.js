@@ -18,6 +18,7 @@
   if(!sec||!sec.querySelector('.res-panel')) return;
   document.documentElement.classList.add('js-res');
   var behavior=reduced?'auto':'smooth';
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 
   /* دخول خفيف عند الظهور */
   var io=('IntersectionObserver' in window && !reduced)?new IntersectionObserver(function(es){
@@ -65,31 +66,31 @@
   var ICONS={'mouse-pointer-click': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 9 5 12 1.8-5.2L21 14Z"/><path d="M7.2 2.2 8 5.1"/><path d="M5.1 8 2.2 7.2"/><path d="M14 4.1 12 6"/><path d="m6 12-1.9 2"/></svg>', 'eye': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>', 'target': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>'};
   function statHTML(icon,label,nowDisp,prevDisp,key,suffix){
     var prevTxt=prevDisp.indexOf('لا توجد')===0?prevDisp:'كانت '+prevDisp;
-    return '<div class="res-stat"><small>'+ICONS[icon]+label+'</small>'+
-      '<b><span data-count-'+key+'></span>'+(suffix?'<em>'+suffix+'</em>':'')+'</b><span>'+prevTxt+'</span></div>';
+    return '<div class="res-stat"><small>'+ICONS[icon]+esc(label)+'</small>'+
+      '<b><span data-count-'+key+'></span>'+(suffix?'<em>'+esc(suffix)+'</em>':'')+'</b><span>'+esc(prevTxt)+'</span></div>';
   }
   function barRow(label,nowDisp,prevDisp,nowN,prevN){
     var max=Math.max(nowN,prevN,1);
     return '<div class="res-bar-row"><span>'+label+'</span>'+
       '<div class="res-bar-track"><i class="res-bar prev" data-w="'+(prevN/max*100).toFixed(1)+'"></i>'+
       '<i class="res-bar now" data-w="'+(nowN/max*100).toFixed(1)+'"></i></div>'+
-      '<div class="res-bar-vals">من '+prevDisp+' إلى <b>'+nowDisp+'</b></div></div>';
+      '<div class="res-bar-vals">من '+esc(prevDisp)+' إلى <b>'+esc(nowDisp)+'</b></div></div>';
   }
   function setFeatured(card,scroll){
     featuredCard=card;
     var d=card.dataset;
     var body;
-    if(d.ga){
-      body='<p class="res-ga-note">لقطة اكتساب الزيارات من Google Analytics 4 كما هي من حساب القياس. '+
-        'دوس على اللقطة لتكبيرها وقراءة أرقام القنوات بنفسك.</p>';
+    if(d.ga&&!d.cNow&&!d.iNow&&!d.ctrNow&&!d.pNow){
+      body='<p class="res-ga-note">'+esc(d.description||'لقطة اكتساب الزيارات من Google Analytics 4 كما هي من حساب القياس.')+'</p>';
     }else{
       body='<div class="res-stats">'+
-        statHTML('mouse-pointer-click','النقرات',d.cNow,d.cPrev,'c',d.cSuffix)+
-        statHTML('eye','الظهور',d.iNow,d.iPrev,'i',d.iSuffix)+
-        statHTML('target','متوسط الترتيب',d.pNow,d.pPrev,'p','')+'</div>'+
+        (d.cNow?statHTML('mouse-pointer-click','النقرات',d.cNow,d.cPrev,'c',d.cSuffix):'')+
+        (d.iNow?statHTML('eye','الظهور',d.iNow,d.iPrev,'i',d.iSuffix):'')+
+        (d.ctrNow?statHTML('target','نسبة النقر إلى الظهور',d.ctrNow,d.ctrPrev,'ctr',d.ctrSuffix):'')+
+        (d.pNow?statHTML('target','متوسط الترتيب',d.pNow,d.pPrev,'p',''):'')+'</div>'+
         '<div class="res-bars">'+
-        barRow('النقرات',d.cNow,d.cPrev,+d.cNown,+d.cPrevn)+
-        barRow('الظهور',d.iNow,d.iPrev,+d.iNown,+d.iPrevn)+
+        (d.cNow&&d.cPrevn?barRow('النقرات',d.cNow,d.cPrev,+d.cNown,+d.cPrevn):'')+
+        (d.iNow&&d.iPrevn?barRow('الظهور',d.iNow,d.iPrev,+d.iNown,+d.iPrevn):'')+
         '<div class="res-legend"><span><i class="lg-now"></i>الفترة الأخيرة</span>'+
         '<span><i class="lg-prev"></i>الفترة السابقة</span></div></div>';
     }
@@ -97,16 +98,17 @@
       '<a class="res-feat-shot" href="#" data-lightbox="'+d.img+'" data-cap="'+d.cap.replace(/"/g,'&quot;')+'" aria-label="تكبير: '+d.alt.replace(/"/g,'&quot;')+'">'+
       '<img src="'+d.img+'" width="1100" height="470" alt="'+d.alt.replace(/"/g,'&quot;')+'">'+
       '<span class="res-feat-tag">النتيجة المميزة · دوس للتكبير</span></a>'+
-      '<div class="res-feat-body"><span class="res-feat-label">'+d.label+'</span>'+
-      '<h3>'+(d.ga?'اكتساب الزيارات في GA4':'نتيجة '+d.period)+'</h3>'+
-      '<p class="res-feat-meta">'+d.period+(d.ga?'':' مقارنة بالفترة السابقة')+' · المصدر: '+d.source+'</p>'+body+'</div>';
+      '<div class="res-feat-body"><span class="res-feat-label">'+esc(d.label)+'</span>'+
+      '<h3>'+esc(d.featuredTitle||d.title||(d.ga?'اكتساب الزيارات في GA4':'نتيجة '+d.period))+'</h3>'+
+      '<p class="res-feat-meta">'+esc(d.period)+(d.ga?'':' مقارنة بالفترة السابقة')+' · المصدر: '+esc(d.source)+'</p>'+body+'</div>';
     featured.classList.add('in');
     featured.classList.remove('swap'); void featured.offsetWidth;
     if(!reduced) featured.classList.add('swap');
     if(!d.ga){
-      countUp(featured.querySelector('[data-count-c]'),+d.cVal,+d.cDec,'');
-      countUp(featured.querySelector('[data-count-i]'),+d.iVal,+d.iDec,'');
-      countUp(featured.querySelector('[data-count-p]'),+d.pVal,+d.pDec,'');
+      if(d.cNow)countUp(featured.querySelector('[data-count-c]'),+d.cVal,+d.cDec,'');
+      if(d.iNow)countUp(featured.querySelector('[data-count-i]'),+d.iVal,+d.iDec,'');
+      if(d.ctrNow)countUp(featured.querySelector('[data-count-ctr]'),+d.ctrVal,+d.ctrDec,'');
+      if(d.pNow)countUp(featured.querySelector('[data-count-p]'),+d.pVal,+d.pDec,'');
       requestAnimationFrame(function(){
         featured.querySelectorAll('.res-bar').forEach(function(b){ b.style.width=b.getAttribute('data-w')+'%'; });
       });
@@ -128,7 +130,7 @@
   function applyFilter1(g){
     filter1=g;
     var match=cards1.filter(function(c){ return g==='all'||c.getAttribute('data-g')===g; });
-    var pick=(g==='all')?(cards1.filter(function(c){return c.dataset.file==='p42';})[0]||match[0]):match[0];
+    var pick=(g==='all')?(cards1.filter(function(c){return c.dataset.featured==='1';})[0]||match[0]):(match.filter(function(c){return c.dataset.featured==='1';})[0]||match[0]);
     track.scrollLeft=0;
     setFeatured(pick,false);
   }

@@ -36,6 +36,7 @@
       <button type="button" data-section="services">الخدمات</button>
       <button type="button" data-section="faqs">الأسئلة الشائعة</button>
       <button type="button" data-section="testimonials">آراء العملاء</button>
+      <button type="button" data-section="results">نتائج شغلي</button>
       <button type="button" data-section="page-seo">SEO الصفحات</button>
       <button type="button" data-section="preview">المعاينة</button>
       <div class="dash-nav-group">المتابعة والنمو</div>
@@ -67,7 +68,7 @@
         <button type="button" class="btn btn-o" data-go="page-seo">مراجعة SEO الصفحات</button>
         <button type="button" class="btn btn-o" data-go="seo-tools">robots وllms والسايت ماب</button>
       </div></div>
-      <div class="card"><h2>حدود نسخة GitHub Pages</h2><p class="sub">كل محتوى ظاهر: الصفحات والتصنيفات والمقالات والرئيسية والخدمات والأسئلة والآراء والميديا والقائمة وSEO وrobots/sitemap/llms يُنشر بتوكنك المحلي ويظهر غالباً خلال دقيقة. لا توجد قاعدة بيانات أو تسجيل دخول خادمي مثل سلة؛ العملاء والمهام والإحصائيات والسجل خاصة في متصفحك ولا تُنشر عاماً.</p></div>
+      <div class="card"><h2>حدود نسخة GitHub Pages</h2><p class="sub">كل محتوى ظاهر: الصفحات والتصنيفات والمقالات والرئيسية والخدمات والأسئلة والآراء ونتائج شغلي والميديا والقائمة وSEO وrobots/sitemap/llms يُنشر بتوكنك المحلي ويظهر غالباً خلال دقيقة. لا توجد قاعدة بيانات أو تسجيل دخول خادمي مثل سلة؛ العملاء والمهام والإحصائيات والسجل خاصة في متصفحك ولا تُنشر عاماً.</p></div>
     </div>
     <div class="card" style="margin-top:18px"><h2>أحدث المقالات في السايت ماب</h2><div id="dash-latest-articles" class="dash-list">جارٍ القراءة من الموقع الحي…</div></div>
   </section>
@@ -75,6 +76,8 @@
   <section class="dash-section hide" data-dash-section="services"><div class="list-head"><div><h1>الخدمات</h1><p class="sub">عدّل بطاقات الخدمات وترتيبها، ثم انشرها على الصفحة الرئيسية بتوكنك. مصدر البيانات: content/site-content.json.</p></div><div class="dash-actions"><button type="button" class="btn btn-o btn-sm" id="dash-site-content-load">قراءة المنشور</button><button type="button" class="btn btn-o btn-sm" id="dash-site-content-preview">معاينة قبل النشر</button><button type="button" class="btn btn-p btn-sm" id="dash-services-publish">نشر الخدمات بتوكني</button></div></div><div id="dash-services"></div></section>
   <section class="dash-section hide" data-dash-section="faqs"><div class="list-head"><div><h1>الأسئلة الشائعة</h1><p class="sub">تظهر في الصفحة الرئيسية وتتزامن مع FAQ Schema عند النشر.</p></div><button type="button" class="btn btn-p btn-sm" id="dash-faqs-publish">نشر الأسئلة بتوكني</button></div><div id="dash-faqs"></div></section>
   <section class="dash-section hide" data-dash-section="testimonials"><div class="list-head"><div><h1>آراء العملاء</h1><p class="sub">تظهر في الصفحة الرئيسية عند النشر. لا تضف رأياً منسوباً لعميل إلا بنصه وموافقته.</p></div><button type="button" class="btn btn-p btn-sm" id="dash-testimonials-publish">نشر الآراء بتوكني</button></div><div id="dash-testimonials"></div></section>
+
+  <section class="dash-section hide" data-dash-section="results"><div class="list-head"><div><h1>نتائج شغلي</h1><p class="sub">أضف سكرين شوت النتيجة وأرقامها بنفسك، رتّبها أو اخفها أو اجعلها مميزة، عاينها، ثم انشرها على قسم النتائج في الصفحة الرئيسية بتوكنك. مصدر البيانات: content/results.json.</p></div><div class="dash-actions"><button type="button" class="btn btn-o btn-sm" id="dash-results-load">قراءة المنشور</button><button type="button" class="btn btn-o btn-sm" id="dash-results-preview">معاينة قبل النشر</button><button type="button" class="btn btn-p btn-sm" id="dash-results-publish">نشر النتائج بتوكني</button></div></div><div class="card" style="margin-bottom:16px"><h2>إضافة نتيجة من سكرين شوت</h2><ol class="steps"><li>اضغط «+ إضافة نتيجة جديدة» أسفل نص القسم.</li><li>ارفع السكرين شوت واكتب العنوان والوصف والفترة والمصدر والنص البديل Alt.</li><li>انسخ الأرقام كما تظهر في الصورة: النقرات والظهور وCTR ومتوسط الموضع، الحالية والسابقة.</li><li>اختر ترتيبها وظهورها، وفعّل «النتيجة المميزة» لو عايزها أكبر نتيجة في أول القسم.</li><li>اضغط «معاينة قبل النشر»، ثم «نشر النتائج بتوكني».</li></ol><p class="hint">الصورة الجديدة تبقى في ذاكرة الصفحة حتى النشر، فلا تغلق الداش بورد قبل نشرها. النشر يرفع الصورة ويحدّث البيانات وقسم النتائج والفلاتر وLightbox معاً.</p></div><div id="dash-results-editor"></div></section>
 
   <section class="dash-section hide" data-dash-section="page-seo">
     <div class="list-head"><div><h1>SEO الصفحات والتصنيفات والمقالات</h1><p class="sub">تحكم كامل في Title وMeta لكل رابط، والنشر من الداش بورد بتوكنك المحلي.</p></div></div>
@@ -135,7 +138,7 @@
   <section class="dash-section hide" data-dash-section="preview"><div class="list-head"><div><h1>المعاينة قبل النشر</h1><p class="sub" id="dash-preview-note">الموقع الحي كما هو الآن. أزرار المعاينة في الصفحات والتصنيفات والمحتوى تعرض المسودة هنا قبل النشر.</p></div><div class="seg"><button type="button" id="dash-prev-desk" aria-pressed="true">كمبيوتر</button><button type="button" id="dash-prev-mob" aria-pressed="false">موبايل</button></div></div><div class="prev-frame" id="dash-preview-frame"><iframe id="dash-preview" title="معاينة الموقع" src="/"></iframe></div><div class="card" style="margin-top:18px"><h2>ملخص المسودات</h2><div id="dash-preview-local" class="dash-list"></div></div></section>
   <section class="dash-section hide" data-dash-section="publish-center"><div class="list-head"><div><h1>مركز النشر</h1><p class="sub">أي محتوى ظاهر تعدّله في الداش بورد يُنشر من قسمه بتوكنك المحلي ويسمع على الموقع دون GitHub يدوي. البيانات الخاصة لا تُنشر.</p></div><button type="button" class="btn btn-o btn-sm" id="dash-publish-review">مراجعة التغييرات</button></div><div id="dash-publish-summary" class="dash-list">اضغط مراجعة التغييرات.</div>
   <div class="card" style="margin-top:18px"><h2>ما ينشر وما هو خاص</h2><div class="dash-list">
-  <div class="dash-list-item"><b>ينشر على الموقع</b><small>الصفحات، التصنيفات، المقالات، الرئيسية، الخدمات، الأسئلة، الآراء، الميديا، القائمة، Title/Meta، robots، sitemap، llms.</small></div>
+  <div class="dash-list-item"><b>ينشر على الموقع</b><small>الصفحات، التصنيفات، المقالات، الرئيسية، الخدمات، الأسئلة، الآراء، نتائج شغلي، الميديا، القائمة، Title/Meta، robots، sitemap، llms.</small></div>
   <div class="dash-list-item"><b>خاص في متصفحك فقط</b><small>العملاء والرسائل، المهام، الإحصائيات اليدوية، السجل، التوكن، ومسودات المقالات غير المنشورة.</small></div>
   <div class="dash-list-item"><b>حدود GitHub Pages</b><small>النشر يحتاج توكنك المحلي وقد يظهر بعد دقيقة تقريباً بسبب بناء Pages والكاش. لا توجد قاعدة بيانات أو تسجيل دخول خادمي مثل سلة.</small></div>
   </div><h2 style="margin-top:18px">خطوات النشر الآمن</h2><ol class="steps"><li>عدّل في القسم المناسب وراجع المعاينة.</li><li>تأكد أن التوكن Fine-grained ومقتصر على مستودع الموقع وصلاحية Contents.</li><li>اضغط نشر في نفس القسم وأكّد.</li><li>افتح الرابط الحي بعد دقيقة تقريباً وتحقق منه.</li></ol></div></section>

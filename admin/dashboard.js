@@ -1815,6 +1815,7 @@ if(reviewBtn)reviewBtn.addEventListener('click',function(){
  $('#dash-publish-summary').innerHTML=
  '<div class="dash-list-item"><b>مسودات مقالات محلية: '+Object.keys(drafts).length+'</b><small>'+Object.keys(drafts).map(esc).join(' · ')+'</small></div>'+
   '<div class="dash-list-item"><b>Title/Meta تحتاج نشر: '+pageDrafts.length+'</b><small>'+pageDrafts.map(esc).join(' · ')+'</small></div>'+
+  '<div class="dash-list-item"><b>نتائج شغلي: '+(store.resultsDirty?'توجد تغييرات غير منشورة':'مطابقة للمنشور')+'</b><small>'+((store.resultsData&&store.resultsData.items.length)||0)+' نتيجة في المسودة.</small></div>'+
  '<div class="dash-list-item"><b>اتصال GitHub</b><small>'+(token()?'يوجد توكن محلي في هذا المتصفح.':'لا يوجد توكن؛ أضفه بنفسك من الإعدادات قبل النشر.')+'</small></div>'+
  '<div class="dash-actions"><button type="button" class="btn btn-p" data-go="articles">مراجعة المقالات</button><button type="button" class="btn btn-o" data-go="page-seo">مراجعة SEO الصفحات</button><button type="button" class="btn btn-o" data-go="seo-tools">مراجعة أدوات SEO</button></div>';
 });
@@ -1827,14 +1828,416 @@ var observer=new MutationObserver(function(){
 });
 ['#view-edit','#view-settings','#view-list','#gate'].forEach(function(sel){var el=$(sel);if(el)observer.observe(el,{attributes:true,attributeFilter:['class']})});
 
+
+/* ---------- نتائج شغلي: مصدر بيانات قابل للتحرير والنشر من الداش بورد ---------- */
+store.resultsData=store.resultsData||null;
+store.resultsDirty=!!store.resultsDirty;
+var pendingResultImages={};
+var RESULT_PERIODS={
+ d28:'آخر 28 يوم',m3:'آخر 3 شهور',m6:'آخر 6 شهور',ga:'تقارير GA4',d7:'آخر 7 أيام',custom:'فترة مخصصة'
+};
+function resultPeriodLabel(x){
+ if(x.periodType==='custom')return x.customPeriod||x.periodLabel||'فترة مخصصة';
+ return RESULT_PERIODS[x.periodType]||x.periodLabel||'فترة مخصصة';
+}
+function parseResultMetric(current,previous){
+ current=String(current==null?'':current).trim();previous=String(previous==null?'':previous).trim();
+ if(!current&&!previous)return null;
+ function parse(v){
+  var s=String(v||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/,/g,'').trim();
+  var mult=1,suffix='';
+  if(/مليون/.test(s)){mult=1000000;suffix=' مليون'}
+  else if(/ألف|الف/.test(s)){mult=1000;suffix=' ألف'}
+  else if(/%/.test(s)){suffix='%'}
+  var m=s.match(/-?\d+(?:\.\d+)?/);
+  if(!m)return {number:null,value:null,suffix:suffix,decimals:0};
+  var dec=(m[0].split('.')[1]||'').length;
+  return {number:parseFloat(m[0])*mult,value:parseFloat(m[0]),suffix:suffix,decimals:dec};
+ }
+ var c=parse(current),p=parse(previous);
+ return {current:current,previous:previous,currentNumber:c.number,previousNumber:p.number,
+  displayValue:c.value,suffix:c.suffix,decimals:c.decimals};
+}
+function normalizeResultItem(x,i){
+ x=x||{};x.metrics=x.metrics||{};
+ ['clicks','impressions','ctr','position'].forEach(function(k){
+  var m=x.metrics[k];
+  if(m)x.metrics[k]=parseResultMetric(m.current,m.previous);
+  else x.metrics[k]=null;
+ });
+ x.id=x.id||('result-'+Date.now()+'-'+i);
+ x.order=Number(x.order)||i+1;
+ x.visible=x.visible!==false;
+ x.featured=!!x.featured;
+ x.periodType=x.periodType||'d28';
+ x.periodLabel=resultPeriodLabel(x);
+ x.source=x.source||(x.periodType==='ga'?'Google Analytics 4':'Google Search Console');
+ x.ga=x.periodType==='ga'||x.source==='Google Analytics 4';
+ x.title=x.title||x.label||x.periodLabel;
+ x.label=x.label||x.title;
+ x.description=x.description||x.summary||'';
+ x.summary=x.summary||x.description;
+ x.image=x.image||'';
+ x.imageAlt=x.imageAlt||'';
+ return x;
+}
+function normalizeResultsData(data){
+ data=data||{};data.section=data.section||{};data.items=(data.items||[]).map(normalizeResultItem);
+ data.items.sort(function(a,b){return a.order-b.order});
+ data.items.forEach(function(x,i){x.order=i+1});
+ var featured=data.items.filter(function(x){return x.featured&&x.visible});
+ if(!featured.length){
+  var first=data.items.filter(function(x){return x.visible})[0];
+  if(first)first.featured=true;
+ }else{
+  var keep=false;
+  data.items.forEach(function(x){if(x.featured&&x.visible){if(keep)x.featured=false;else keep=true}else if(x.featured&&!x.visible)x.featured=false});
+ }
+ data.version=1;
+ return data;
+}
+function resultMetricSummary(x){
+ var m=x.metrics||{},parts=[];
+ function add(label,key){
+  var v=m[key];if(!v||!v.current)return;
+  parts.push(label+(v.previous&&String(v.previous).indexOf('لا توجد')!==0?' من '+v.previous+' إلى ':' ')+v.current+(v.previous&&String(v.previous).indexOf('لا توجد')===0?'، '+v.previous:''));
+ }
+ add('النقرات','clicks');add('الظهور','impressions');add('نسبة النقر إلى الظهور','ctr');add('متوسط الترتيب','position');
+ return parts.join(' · ');
+}
+function refreshResultDerived(x){
+ x.periodLabel=resultPeriodLabel(x);
+ x.ga=x.periodType==='ga'||x.source==='Google Analytics 4';
+ if(!x.ga){
+  var summary=resultMetricSummary(x);
+  if(summary){x.summary=summary;if(!x.description||x.description===x._lastSummary)x.description=summary;x._lastSummary=summary}
+  x.meta=x.periodLabel+' مقارنة بالفترة السابقة · '+x.source;
+  x.caption=(x.label||x.title)+' — '+(x.summary||x.description)+' · '+x.periodLabel+' مقارنة بالفترة السابقة · المصدر: '+x.source;
+ }else{
+  x.meta=(x.meta&&x.meta.indexOf(x.source)>=0)?x.meta:(x.periodLabel+' · '+x.source);
+  x.caption=(x.label||x.title)+' — '+(x.description||x.summary)+' · '+x.periodLabel+' · المصدر: '+x.source;
+ }
+ if(!x.imageAlt){
+  x.imageAlt='لقطة شاشة من '+(x.ga?'Google Analytics 4':'Search Console')+': '+(x.label||x.title)+(x.summary?'، '+x.summary:'');
+ }
+ return x;
+}
+function resultDataAttrs(x){
+ var m=x.metrics||{};
+ function attrs(prefix,key){
+  var v=m[key];if(!v)return '';
+  return ' data-'+prefix+'-now="'+esc(v.current)+'" data-'+prefix+'-prev="'+esc(v.previous)+
+   '" data-'+prefix+'-nown="'+(v.currentNumber==null?'':v.currentNumber)+
+   '" data-'+prefix+'-prevn="'+(v.previousNumber==null?'':v.previousNumber)+
+   '" data-'+prefix+'-val="'+(v.displayValue==null?'':v.displayValue)+
+   '" data-'+prefix+'-suffix="'+esc(v.suffix||'')+'" data-'+prefix+'-dec="'+(v.decimals||0)+'"';
+ }
+ return ' data-g="'+esc(x.periodType)+'" data-file="'+esc(x.id)+'"'+(x.featured?' data-featured="1"':'')+' data-label="'+esc(x.label||x.title)+
+  '" data-title="'+esc(x.title)+'" data-featured-title="'+esc(x.featuredTitle||x.title)+'" data-description="'+esc(x.description||x.summary)+
+  '" data-period="'+esc(x.periodLabel)+'" data-source="'+esc(x.source)+'" data-img="'+esc(x.image)+
+  '" data-alt="'+esc(x.imageAlt)+'" data-cap="'+esc(x.caption)+'" data-summary="'+esc(x.summary||x.description)+'"'+
+  attrs('c','clicks')+attrs('i','impressions')+attrs('ctr','ctr')+attrs('p','position')+(x.ga?' data-ga="1"':'');
+}
+function resultCardHtml(x){
+ refreshResultDerived(x);
+ var overlay;
+ if(x.ga){
+  overlay='<span><small>المصدر</small><b>'+esc(x.overlaySource||'GA4')+'</b><small>'+esc(x.overlayText||'اكتساب الزيارات')+'</small></span>';
+ }else{
+  var c=x.metrics.clicks||{},im=x.metrics.impressions||{};
+  overlay='<span><small>النقرات</small><b>'+esc(c.current||'—')+'</b><small>'+(c.previous?'كانت '+esc(c.previous):'')+'</small></span>'+
+          '<span><small>الظهور</small><b>'+esc(im.current||'—')+'</b><small>'+(im.previous?'كان '+esc(im.previous):'')+'</small></span>';
+ }
+ var img='<img decoding="async" loading="lazy" src="'+esc(x.imageSrc||x.image)+'"'+
+  (x.imageSrcset?' srcset="'+esc(x.imageSrcset)+'"':'')+
+  (x.imageSizes?' sizes="'+esc(x.imageSizes)+'"':'')+
+  (x.imageWidth?' width="'+x.imageWidth+'"':'')+(x.imageHeight?' height="'+x.imageHeight+'"':'')+
+  ' alt="'+esc(x.imageAlt)+'">';
+ return '<li class="res-card"'+resultDataAttrs(x)+'><a class="res-shot" href="'+esc(x.image)+'" data-lightbox="'+esc(x.image)+
+  '" data-cap="'+esc(x.caption)+'" aria-label="تكبير: '+esc(x.imageAlt)+'">'+img+
+  '<span class="res-ov">'+overlay+'</span><span class="res-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></a>'+
+  '<div class="res-card-body"><h3>'+esc(x.title)+'</h3><p class="res-summary">'+esc(x.description||x.summary)+'</p><p class="res-meta">'+esc(x.meta)+'</p>'+
+  '<button type="button" class="res-feature-btn" data-feature>قدّمها كنتيجة مميزة</button></div></li>';
+}
+function resultFeaturedHtml(x){
+ if(!x)return '<article class="res-featured" id="resFeatured" aria-live="polite"><div class="res-feat-body"><h3>لا توجد نتائج ظاهرة بعد</h3><p class="res-feat-meta">أضف نتيجة من الداش بورد وانشرها لتظهر هنا.</p></div></article>';
+ refreshResultDerived(x);
+ var m=x.metrics||{},body='';
+ if(x.ga){
+  body='<p class="res-ga-note">'+esc(x.description||x.summary)+'</p>';
+ }else{
+  function stat(label,key,suffixKey){
+   var v=m[key];if(!v||!v.current)return '';
+   return '<div class="res-stat"><small>'+label+'</small><b><span data-count-'+suffixKey+'>'+
+    (v.displayValue==null?esc(v.current):v.displayValue.toFixed(v.decimals||0))+'</span>'+
+    (v.suffix?'<em>'+esc(v.suffix)+'</em>':'')+'</b><span>'+(v.previous?(String(v.previous).indexOf('لا توجد')===0?esc(v.previous):'كانت '+esc(v.previous)):'')+'</span></div>';
+  }
+  function bar(label,key){
+   var v=m[key];if(!v||v.currentNumber==null||v.previousNumber==null)return '';
+   var max=Math.max(v.currentNumber,v.previousNumber,1);
+   return '<div class="res-bar-row"><span>'+label+'</span><div class="res-bar-track"><i class="res-bar prev" data-w="'+
+    (v.previousNumber/max*100).toFixed(1)+'" style="width:'+(v.previousNumber/max*100).toFixed(1)+'%"></i><i class="res-bar now" data-w="'+
+    (v.currentNumber/max*100).toFixed(1)+'" style="width:'+(v.currentNumber/max*100).toFixed(1)+'%"></i></div><div class="res-bar-vals">من '+
+    esc(v.previous)+' إلى <b>'+esc(v.current)+'</b></div></div>';
+  }
+  body='<div class="res-stats">'+stat('النقرات','clicks','c')+stat('الظهور','impressions','i')+
+   stat('نسبة النقر إلى الظهور','ctr','ctr')+stat('متوسط الترتيب','position','p')+'</div>'+
+   '<div class="res-bars">'+bar('النقرات','clicks')+bar('الظهور','impressions')+
+   '<div class="res-legend"><span><i class="lg-now"></i>الفترة الأخيرة</span><span><i class="lg-prev"></i>الفترة السابقة</span></div></div>';
+ }
+ return '<article class="res-featured" id="resFeatured" aria-live="polite"><a class="res-feat-shot" href="'+esc(x.image)+
+  '" data-lightbox="'+esc(x.image)+'" data-cap="'+esc(x.caption)+'" aria-label="تكبير: '+esc(x.imageAlt)+'"><img src="'+esc(x.image)+
+  '" width="'+(x.imageWidth||1100)+'" height="'+(x.featuredImageHeight||x.imageHeight||470)+'" alt="'+esc(x.imageAlt)+'">'+
+  '<span class="res-feat-tag">النتيجة المميزة · دوس للتكبير</span></a><div class="res-feat-body"><span class="res-feat-label">'+
+  esc(x.label||x.title)+'</span><h3>'+esc(x.featuredTitle||x.title)+'</h3><p class="res-feat-meta">'+esc(x.periodLabel)+
+  (x.ga?'':' مقارنة بالفترة السابقة')+' · المصدر: '+esc(x.source)+'</p>'+body+'</div></article>';
+}
+function renderResultsSection(data){
+ data=normalizeResultsData(cloneJson(data));
+ var s=data.section||{},visible=data.items.filter(function(x){return x.visible});
+ var featured=visible.filter(function(x){return x.featured})[0]||visible[0];
+ var types=['d28','m3','m6','ga'];
+ if(visible.some(function(x){return x.periodType==='custom'}))types.push('custom');
+ var filters='<button type="button" class="res-filter" data-g="all" aria-pressed="true">الكل</button>'+types.map(function(t){
+  return '<button type="button" class="res-filter" data-g="'+t+'" aria-pressed="false">'+
+   (t==='ga'?'GA4':t==='custom'?'فترة مخصصة':RESULT_PERIODS[t])+'</button>';
+ }).join('');
+ return '<section id="results" class="alt"><div class="wrap">\n'+
+  '<div class="head"><span class="eyebrow">'+esc(s.eyebrow||'النتائج')+'</span><h2>'+esc(s.heading||'لقطات حقيقية من أدوات القياس')+'</h2><p>'+esc(s.intro||'')+'</p></div>\n'+
+  '<div class="res-panel" data-lb-scope>\n<div class="res-panel-head"><div><h3>'+esc(s.panelHeading||'رحلة النتيجة')+'</h3><p>'+esc(s.panelIntro||'')+'</p></div>\n'+
+  '<div class="res-filters" role="group" aria-label="تصفية النتائج حسب الفترة">'+filters+'</div></div>\n'+
+  resultFeaturedHtml(featured)+'\n'+
+  '<div class="res-slider-head"><h3>باقي النتائج</h3><span class="res-count" id="resSliderCount"></span>\n'+
+  '<div class="res-arrows"><button type="button" id="resPrev" aria-label="النتائج السابقة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" id="resNext" aria-label="النتائج التالية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button></div></div>\n'+
+  '<ul class="res-track" id="resTrack" aria-label="باقي لقطات النتائج، اسحب أو استخدم الأسهم">\n'+
+  visible.map(resultCardHtml).join('\n')+'\n</ul>\n<div class="res-progress" aria-hidden="true"><i id="resProgress"></i></div>\n</div>\n'+
+  '<p class="note">'+esc(s.note||'')+'</p>\n</div></section>';
+}
+function applyResultsToHtml(html,data){
+ return replaceBetween(html,'<!-- dashboard:results:start -->','<!-- dashboard:results:end -->',renderResultsSection(data));
+}
+function resultField(i,label,field,value,opts){
+ opts=opts||{};
+ var input=opts.area?'<textarea rows="'+(opts.rows||3)+'" data-result-field="'+field+'" data-result-i="'+i+'">'+esc(value||'')+'</textarea>'
+  :'<input type="'+(opts.type||'text')+'" '+(opts.dir?'dir="'+opts.dir+'" ':'')+(opts.placeholder?'placeholder="'+esc(opts.placeholder)+'" ':'')+
+   'data-result-field="'+field+'" data-result-i="'+i+'" value="'+esc(value||'')+'">';
+ return '<div class="field"><label>'+esc(label)+'</label>'+input+(opts.hint?'<p class="hint">'+esc(opts.hint)+'</p>':'')+'</div>';
+}
+function resultMetricFields(i,label,key,m){
+ m=m||{};
+ return '<div class="two">'+resultField(i,label+' — الفترة الحالية','metrics.'+key+'.current',m.current,{placeholder:'مثال: 513 أو 43.8 ألف أو 1.2%'})+
+  resultField(i,label+' — الفترة السابقة','metrics.'+key+'.previous',m.previous,{placeholder:'مثال: 338 أو 27.5 ألف أو 1.2%'})+'</div>';
+}
+function renderResultsEditor(){
+ var box=$('#dash-results-editor');if(!box)return;
+ if(!store.resultsData){box.innerHTML='<div class="dash-list-item">جارٍ قراءة النتائج المنشورة…</div>';return}
+ var data=normalizeResultsData(store.resultsData);store.resultsData=data;
+ var s=data.section||{};
+ var sectionFields='<div class="card"><h2>نص قسم النتائج على الرئيسية</h2>'+
+  '<div class="two">'+resultField(-1,'السطر الصغير فوق العنوان','section.eyebrow',s.eyebrow)+
+  resultField(-1,'عنوان القسم','section.heading',s.heading)+'</div>'+
+  resultField(-1,'مقدمة القسم','section.intro',s.intro,{area:true,rows:3})+
+  '<div class="two">'+resultField(-1,'عنوان لوحة رحلة النتيجة','section.panelHeading',s.panelHeading)+
+  resultField(-1,'نص لوحة رحلة النتيجة','section.panelIntro',s.panelIntro)+'</div>'+
+  resultField(-1,'ملحوظة أسفل القسم','section.note',s.note,{area:true,rows:2})+'</div>';
+ var items=data.items.map(function(x,i){
+  var pending=pendingResultImages[x.id];
+  var thumb=pending?pending.previewUrl:(x.image?('/'+x.image.replace(/^\//,'')):'');
+  var periodOptions=Object.keys(RESULT_PERIODS).map(function(k){
+   return '<option value="'+k+'"'+(x.periodType===k?' selected':'')+'>'+RESULT_PERIODS[k]+'</option>';
+  }).join('');
+  return '<details class="dash-item result-editor-item" data-result-card="'+i+'"'+(x._open?' open':'')+'>'+
+   '<summary class="result-editor-summary">'+(thumb?'<img src="'+esc(thumb)+'" alt="">':'<span class="result-editor-noimg">لا صورة</span>')+
+   '<span><strong>'+esc(x.title||'نتيجة جديدة')+'</strong><small>'+esc(resultPeriodLabel(x))+' · '+esc(x.source)+' · '+(x.visible?'ظاهرة':'مخفية')+(x.featured?' · مميزة':'')+(pending?' · صورة جديدة جاهزة للنشر':'')+'</small></span></summary>'+
+   '<div class="dash-actions" style="margin:12px 0"><button type="button" class="btn btn-o btn-sm" data-result-move="'+i+':-1">↑ تقديم</button>'+
+   '<button type="button" class="btn btn-o btn-sm" data-result-move="'+i+':1">↓ تأخير</button>'+
+   '<button type="button" class="btn btn-o btn-sm" data-result-duplicate="'+i+'">نسخ النتيجة</button>'+
+   '<button type="button" class="btn btn-danger btn-sm" data-result-delete="'+i+'">حذف النتيجة</button></div>'+
+   '<div class="two">'+resultField(i,'العنوان الظاهر','title',x.title)+resultField(i,'الوسم القصير فوق النتيجة المميزة','label',x.label)+'</div>'+
+   resultField(i,'الوصف الظاهر تحت الصورة','description',x.description,{area:true,rows:3,hint:'لو تركته كما هو، سيُحدّث تلقائياً من الأرقام عند النشر.'})+
+   '<div class="dash-form-grid"><div class="field"><label>الفترة</label><select data-result-field="periodType" data-result-i="'+i+'">'+periodOptions+'</select></div>'+
+   resultField(i,'الفترة المخصصة','customPeriod',x.customPeriod,{placeholder:'مثال: آخر 90 يوم أو يناير–مارس'})+
+   resultField(i,'المصدر','source',x.source,{placeholder:'Google Search Console أو Google Analytics 4'})+'</div>'+
+   '<div class="card" style="margin:12px 0"><h2 style="font-size:16px">سكرين شوت النتيجة</h2>'+
+   (thumb?'<img class="result-editor-preview" src="'+esc(thumb)+'" alt="'+esc(x.imageAlt)+'">':'')+
+   '<div class="two"><div class="field"><label>رفع / استبدال السكرين شوت</label><input type="file" accept="image/*" data-result-image="'+i+'"><p class="hint">الصورة تُرفع مع النشر بتوكنك. لا تغلق الصفحة قبل النشر بعد اختيار صورة جديدة.</p></div>'+
+   resultField(i,'مسار الصورة على الموقع','image',x.image,{dir:'ltr',placeholder:'img/results/my-result.webp'})+'</div>'+
+   resultField(i,'النص البديل Alt للصورة','imageAlt',x.imageAlt,{hint:'صف الصورة والأرقام المهمة فيها لضعاف البصر ومحركات البحث.'})+'</div>'+
+   '<h2 style="font-size:16px;margin:14px 0 8px">الأرقام كما تظهر في السكرين شوت</h2>'+
+   resultMetricFields(i,'النقرات','clicks',x.metrics.clicks)+
+   resultMetricFields(i,'الظهور','impressions',x.metrics.impressions)+
+   resultMetricFields(i,'نسبة النقر إلى الظهور CTR','ctr',x.metrics.ctr)+
+   resultMetricFields(i,'متوسط الموضع','position',x.metrics.position)+
+   '<div class="dash-form-grid"><div class="field"><label>ترتيب العرض</label><input type="number" min="1" data-result-field="order" data-result-i="'+i+'" value="'+x.order+'"></div>'+
+   '<label class="check-chip"><input type="checkbox" data-result-field="visible" data-result-i="'+i+'"'+(x.visible?' checked':'')+'> ظاهرة على الموقع</label>'+
+   '<label class="check-chip"><input type="checkbox" data-result-field="featured" data-result-i="'+i+'"'+(x.featured?' checked':'')+'> النتيجة المميزة</label></div>'+
+   '</details>';
+ }).join('');
+ box.innerHTML=sectionFields+
+  '<div class="dash-actions" style="margin:16px 0"><button type="button" class="btn btn-p" id="dash-result-add">+ إضافة نتيجة جديدة</button>'+
+  '<span class="hint">'+data.items.length+' نتيجة في المسودة · الظاهرة '+data.items.filter(function(x){return x.visible}).length+
+  (store.resultsDirty?' · توجد تغييرات غير منشورة':' · مطابقة للمنشور')+'</span></div>'+
+  '<div class="dash-collection">'+items+'</div>';
+}
+function loadPublishedResults(force){
+ return fetchText('/content/results.json').then(function(txt){
+  var data=normalizeResultsData(JSON.parse(txt));
+  if(force||!store.resultsDirty||!store.resultsData){
+   store.resultsData=data;store.resultsDirty=false;saveStore();
+  }
+  renderResultsEditor();return data;
+ }).catch(function(e){
+  if(!store.resultsData)store.resultsData=normalizeResultsData({section:{},items:[]});
+  renderResultsEditor();throw e;
+ });
+}
+function validateResultsData(data){
+ var errors=[];
+ data.items.forEach(function(x,i){
+  if(!x.visible)return;
+  var name=x.title||('النتيجة '+(i+1));
+  if(!x.title.trim())errors.push(name+': العنوان مطلوب');
+  if(!x.image.trim())errors.push(name+': ارفع سكرين شوت أو اكتب مسار صورة');
+  if(x.image&&!/^(img|assets)\/[a-z0-9._\/-]+$/i.test(x.image.replace(/^\//,'')))errors.push(name+': مسار الصورة لازم يبدأ بـ img/ أو assets/ وبحروف إنجليزية');
+  if(!x.imageAlt.trim())errors.push(name+': النص البديل Alt مطلوب');
+  if(x.periodType==='custom'&&!x.customPeriod.trim())errors.push(name+': اكتب الفترة المخصصة');
+  if(!x.ga&&!(x.metrics.clicks&&x.metrics.clicks.current)&&!(x.metrics.impressions&&x.metrics.impressions.current))
+   errors.push(name+': اكتب النقرات أو الظهور على الأقل، أو اختر GA4');
+ });
+ if(!data.items.some(function(x){return x.visible}))errors.push('لازم نتيجة ظاهرة واحدة على الأقل');
+ return errors;
+}
+function publishResults(){
+ if(!token())return Promise.reject(new Error('حط توكن GitHub في الإعدادات الأول'));
+ var data=normalizeResultsData(cloneJson(store.resultsData));
+ data.items.forEach(function(x){delete x._open;delete x._lastSummary;refreshResultDerived(x)});
+ var errors=validateResultsData(data);
+ if(errors.length)return Promise.reject(new Error(errors.join(' · ')));
+ return repoFiles(['index.html','content/results.json']).then(function(before){
+  var updates=[
+   {path:'content/results.json',content:JSON.stringify(data,null,2)+'\n'},
+   {path:'index.html',content:applyResultsToHtml(before['index.html'],data)}
+  ];
+  var imageJobs=Object.keys(pendingResultImages).filter(function(id){
+   return data.items.some(function(x){return x.id===id&&x.image===pendingResultImages[id].path});
+  }).map(function(id){
+   var p=pendingResultImages[id];
+   return fileToBase64(p.file).then(function(b64){updates.push({path:p.path,content:b64,encoding:'base64'})});
+  });
+  return Promise.all(imageJobs).then(function(){
+   updates=changedOnly(before,updates);
+   if(!updates.length)return {sha:null,files:0};
+   return commitFiles(updates,'تحديث نتائج شغلي من الداش بورد').then(function(sha){
+    store.resultsData=data;store.resultsDirty=false;pendingResultImages={};saveStore();renderResultsEditor();
+    return {sha:sha,files:updates.length};
+   });
+  });
+ });
+}
+function previewResults(){
+ return fetchText('/').then(function(html){
+  var out=applyResultsToHtml(html,store.resultsData);
+  Object.keys(pendingResultImages).forEach(function(id){
+   var p=pendingResultImages[id];
+   out=out.split(p.path).join(p.previewUrl);
+  });
+  showPreview(out,'قسم نتائج شغلي');
+  showSection('preview');
+ });
+}
+document.addEventListener('input',function(e){
+ var el=e.target;
+ if(!el.dataset||!el.dataset.resultField)return;
+ var i=+el.dataset.resultI,field=el.dataset.resultField;
+ if(!store.resultsData)return;
+ var value=el.type==='checkbox'?el.checked:el.value;
+ if(i<0){setPath(store.resultsData,field,value)}
+ else{
+  var item=store.resultsData.items[i];if(!item)return;
+  if(field.indexOf('metrics.')===0){
+   var parts=field.split('.');
+   item.metrics[parts[1]]=item.metrics[parts[1]]||{current:'',previous:''};
+   item.metrics[parts[1]][parts[2]]=value;
+   item.metrics[parts[1]]=parseResultMetric(item.metrics[parts[1]].current,item.metrics[parts[1]].previous);
+  }else{
+   item[field]=field==='order'?(Number(value)||i+1):value;
+   if(field==='featured'&&value)store.resultsData.items.forEach(function(x,j){if(j!==i)x.featured=false});
+   if(field==='visible'&&!value)item.featured=false;
+   if(field==='periodType'){
+    item.periodLabel=resultPeriodLabel(item);
+    if(value==='ga'&&(!item.source||item.source==='Google Search Console'))item.source='Google Analytics 4';
+    if(value!=='ga'&&item.source==='Google Analytics 4')item.source='Google Search Console';
+   }
+  }
+ }
+ store.resultsDirty=true;saveStore();
+ if(field==='featured'||field==='visible'||field==='periodType')renderResultsEditor();
+});
+document.addEventListener('change',function(e){
+ var input=e.target.closest&&e.target.closest('[data-result-image]');
+ if(!input||!input.files||!input.files[0])return;
+ var i=+input.dataset.resultImage,item=store.resultsData.items[i],file=input.files[0];
+ var ext=(file.name.split('.').pop()||'webp').toLowerCase().replace(/[^a-z0-9]/g,'')||'webp';
+ if(['png','jpg','jpeg','webp','gif','avif'].indexOf(ext)<0){toast('اختر صورة PNG أو JPG أو WebP','err');return}
+ var slug=String(item.title||'result').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'result';
+ var path='img/results/'+slug+'-'+Date.now()+'.'+ext;
+ var previewUrl=URL.createObjectURL(file);
+ pendingResultImages[item.id]={file:file,path:path,previewUrl:previewUrl};
+ item.image=path;item.imageSrc='';item.imageSrcset='';item.imageSizes='';item._open=true;
+ var img=new Image();
+ img.onload=function(){item.imageWidth=img.naturalWidth;item.imageHeight=img.naturalHeight;store.resultsDirty=true;saveStore();renderResultsEditor()};
+ img.src=previewUrl;
+ store.resultsDirty=true;saveStore();renderResultsEditor();
+ toast('الصورة جاهزة في المعاينة. اضغط نشر النتائج بتوكنك لرفعها على الموقع.','ok');
+});
+document.addEventListener('click',function(e){
+ var add=e.target.closest&&e.target.closest('#dash-result-add');
+ if(add){
+  if(!store.resultsData)store.resultsData=normalizeResultsData({section:{},items:[]});
+  store.resultsData.items.push(normalizeResultItem({
+   id:'result-'+Date.now(),order:store.resultsData.items.length+1,visible:true,featured:false,
+   title:'نتيجة جديدة',label:'آخر 28 يوم',description:'',periodType:'d28',periodLabel:'آخر 28 يوم',
+   source:'Google Search Console',image:'',imageAlt:'',metrics:{}
+  },store.resultsData.items.length));
+  store.resultsData.items[store.resultsData.items.length-1]._open=true;
+  store.resultsDirty=true;saveStore();renderResultsEditor();
+  var cards=$$('[data-result-card]');if(cards.length)cards[cards.length-1].scrollIntoView({behavior:'smooth',block:'start'});
+  return;
+ }
+ var move=e.target.closest&&e.target.closest('[data-result-move]');
+ if(move){
+  var p=move.dataset.resultMove.split(':'),i=+p[0],j=i+ +p[1],items=store.resultsData.items;
+  if(j>=0&&j<items.length){var t=items[i];items[i]=items[j];items[j]=t;items.forEach(function(x,n){x.order=n+1});store.resultsDirty=true;saveStore();renderResultsEditor()}
+  return;
+ }
+ var dup=e.target.closest&&e.target.closest('[data-result-duplicate]');
+ if(dup){
+  var di=+dup.dataset.resultDuplicate,copy=cloneJson(store.resultsData.items[di]);
+  copy.id='result-'+Date.now();copy.title=copy.title+' (نسخة)';copy.featured=false;copy._open=true;
+  store.resultsData.items.splice(di+1,0,copy);
+  store.resultsData.items.forEach(function(x,n){x.order=n+1});
+  store.resultsDirty=true;saveStore();renderResultsEditor();return;
+ }
+ var del=e.target.closest&&e.target.closest('[data-result-delete]');
+ if(del){
+  var xi=+del.dataset.resultDelete,x=store.resultsData.items[xi];
+  if(confirm('حذف «'+x.title+'» من مسودة النتائج؟ لن تختفي من الموقع إلا بعد النشر، والصورة نفسها لن تُحذف من الملفات.')){
+   delete pendingResultImages[x.id];
+   store.resultsData.items.splice(xi,1);
+   store.resultsData=normalizeResultsData(store.resultsData);
+   store.resultsDirty=true;saveStore();renderResultsEditor();
+  }
+ }
+});
+
 /* ---------- CMS init ---------- */
 (function initCms(){
  var sel=$('#dash-page-path');
  if(sel)sel.innerHTML=TITLE_META_ITEMS.map(function(x){return '<option value="'+esc(x.path)+'">'+esc(tmTypeLabel(x.type)+' · '+x.url)+'</option>'}).join('');
  var mediaSel=$('#dash-media-page');
  if(mediaSel)mediaSel.innerHTML=CORE_PAGES.concat(TITLE_META_ITEMS.filter(function(x){return x.type==='article'}).map(function(x){return {path:x.path,label:x.url}})).map(function(x){return '<option value="'+esc(x.path)+'">'+esc(x.label||x.path)+'</option>'}).join('');
- renderTitleMeta();renderSiteContent();renderCmsPages();renderCmsCategories();renderCmsNavigation();renderSeoTools();
- loadPublishedSiteContent(false);loadCmsData(false);loadSeoTools();
+ renderTitleMeta();renderSiteContent();renderResultsEditor();renderCmsPages();renderCmsCategories();renderCmsNavigation();renderSeoTools();
+ loadPublishedSiteContent(false);loadPublishedResults(false).catch(function(){});loadCmsData(false);loadSeoTools();
  var tmLoad=$('#dash-tm-load');if(tmLoad)tmLoad.addEventListener('click',loadTitleMetaCurrent);
  var tmFilter=$('#dash-tm-filter');if(tmFilter)tmFilter.addEventListener('change',renderTitleMeta);
  var tmApply=$('#dash-tm-apply-all');if(tmApply)tmApply.addEventListener('click',function(){
@@ -1856,8 +2259,17 @@ var observer=new MutationObserver(function(){
    if(!token()){toast('حط توكن GitHub في الإعدادات الأول','err');showSection('settings');return}
    if(!confirm('رفع الصورة إلى '+target+(replace?' واستبدالها في الصفحة المختارة':'')+' بتوكنك؟'))return;
    publishMediaUpload(f,target,replace?mediaState.page:null,replace?oldSrc:null).then(function(r){toast('اترفعت الصورة ✓ commit '+r.sha.slice(0,7),'ok');loadMedia()}).catch(function(e){toast('الرفع فشل: '+e.message,'err')});});
+ var resultsLoad=$('#dash-results-load');if(resultsLoad)resultsLoad.addEventListener('click',function(){if(confirm('قراءة النتائج المنشورة واستبدال مسودة نتائج شغلي المحلية؟'))loadPublishedResults(true).then(function(){toast('اتقرأت النتائج المنشورة ✓','ok')}).catch(function(e){toast('تعذر القراءة: '+e.message,'err')})});
+ var resultsPreview=$('#dash-results-preview');if(resultsPreview)resultsPreview.addEventListener('click',function(){previewResults().catch(function(e){toast('تعذرت المعاينة: '+e.message,'err')})});
+ var resultsPublish=$('#dash-results-publish');if(resultsPublish)resultsPublish.addEventListener('click',function(){
+   if(!token()){toast('حط توكن GitHub في الإعدادات الأول','err');showSection('settings');return}
+   if(!confirm('نشر نتائج شغلي على الصفحة الرئيسية بتوكنك المحلي؟ الصور الجديدة المختارة ستُرفع مع النشر.'))return;
+   toast('جارٍ نشر نتائج شغلي…');
+   publishResults().then(function(r){toast(r.sha?('اتنشرت النتائج ✓ commit '+r.sha.slice(0,7)+' · الموقع يحدث خلال دقيقة تقريباً'):'لا توجد تغييرات جديدة للنشر','ok')})
+   .catch(function(e){toast('النشر فشل: '+e.message,'err')});
+ });
  var toolsLoad=$('#dash-tools-load');if(toolsLoad)toolsLoad.addEventListener('click',function(){loadSeoTools().then(function(){toast('اتقرأت ملفات SEO الحية ✓','ok')})});
- window.MSEO_DASH={publishTitleMeta:publishTitleMeta,publishSiteContent:publishSiteContent,publishCmsPage:publishCmsPage,publishCmsCategories:publishCmsCategories,publishNavigation:publishNavigation,publishSeoTools:publishSeoTools,publishMediaAlt:publishMediaAlt,publishMediaUpload:publishMediaUpload,applySiteContentToHtml:applySiteContentToHtml,customPageHtml:customPageHtml,loadTitleMetaCurrent:loadTitleMetaCurrent,loadSeoTools:loadSeoTools,checkSitemapHealth:checkSitemapHealth,TITLE_META_ITEMS:TITLE_META_ITEMS};
+ window.MSEO_DASH={publishResults:publishResults,loadPublishedResults:loadPublishedResults,renderResultsSection:renderResultsSection,applyResultsToHtml:applyResultsToHtml,normalizeResultsData:normalizeResultsData,publishTitleMeta:publishTitleMeta,publishSiteContent:publishSiteContent,publishCmsPage:publishCmsPage,publishCmsCategories:publishCmsCategories,publishNavigation:publishNavigation,publishSeoTools:publishSeoTools,publishMediaAlt:publishMediaAlt,publishMediaUpload:publishMediaUpload,applySiteContentToHtml:applySiteContentToHtml,customPageHtml:customPageHtml,loadTitleMetaCurrent:loadTitleMetaCurrent,loadSeoTools:loadSeoTools,checkSitemapHealth:checkSitemapHealth,TITLE_META_ITEMS:TITLE_META_ITEMS};
 })();
 showSection('overview');
 })();
