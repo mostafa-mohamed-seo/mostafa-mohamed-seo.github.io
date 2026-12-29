@@ -36,17 +36,17 @@
         "clicks": {
           "current": "375",
           "previous": "358",
-          "currentNumber": 375.0,
-          "previousNumber": 358.0,
-          "displayValue": 375.0,
+          "currentNumber": 375,
+          "previousNumber": 358,
+          "displayValue": 375,
           "suffix": "",
           "decimals": 0
         },
         "impressions": {
           "current": "33.2 ألف",
           "previous": "19.7 ألف",
-          "currentNumber": 33200.0,
-          "previousNumber": 19700.0,
+          "currentNumber": 33200,
+          "previousNumber": 19700,
           "displayValue": 33.2,
           "suffix": " ألف",
           "decimals": 1
@@ -61,7 +61,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 358 إلى 375 · الظهور من 19.7 ألف إلى 33.2 ألف · متوسط الترتيب من 6.4 إلى 6.7"
     },
     {
       "id": "p04",
@@ -90,8 +91,8 @@
         "clicks": {
           "current": "1.5 ألف",
           "previous": "644",
-          "currentNumber": 1500.0,
-          "previousNumber": 644.0,
+          "currentNumber": 1500,
+          "previousNumber": 644,
           "displayValue": 1.5,
           "suffix": " ألف",
           "decimals": 1
@@ -99,9 +100,9 @@
         "impressions": {
           "current": "226 ألف",
           "previous": "100 ألف",
-          "currentNumber": 226000.0,
-          "previousNumber": 100000.0,
-          "displayValue": 226.0,
+          "currentNumber": 226000,
+          "previousNumber": 100000,
+          "displayValue": 226,
           "suffix": " ألف",
           "decimals": 0
         },
@@ -115,7 +116,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 644 إلى 1.5 ألف · الظهور من 100 ألف إلى 226 ألف · متوسط الترتيب من 8.1 إلى 7.9"
     },
     {
       "id": "p05",
@@ -144,8 +146,8 @@
         "clicks": {
           "current": "2.42 ألف",
           "previous": "1.84 ألف",
-          "currentNumber": 2420.0,
-          "previousNumber": 1840.0,
+          "currentNumber": 2420,
+          "previousNumber": 1840,
           "displayValue": 2.42,
           "suffix": " ألف",
           "decimals": 2
@@ -153,9 +155,9 @@
         "impressions": {
           "current": "393 ألف",
           "previous": "280 ألف",
-          "currentNumber": 393000.0,
-          "previousNumber": 280000.0,
-          "displayValue": 393.0,
+          "currentNumber": 393000,
+          "previousNumber": 280000,
+          "displayValue": 393,
           "suffix": " ألف",
           "decimals": 0
         },
@@ -169,7 +171,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 1.84 ألف إلى 2.42 ألف · الظهور من 280 ألف إلى 393 ألف · متوسط الترتيب من 7.8 إلى 7.4"
     },
     {
       "id": "p06",
@@ -198,18 +201,18 @@
         "clicks": {
           "current": "979",
           "previous": "450",
-          "currentNumber": 979.0,
-          "previousNumber": 450.0,
-          "displayValue": 979.0,
+          "currentNumber": 979,
+          "previousNumber": 450,
+          "displayValue": 979,
           "suffix": "",
           "decimals": 0
         },
         "impressions": {
           "current": "144 ألف",
           "previous": "72.2 ألف",
-          "currentNumber": 144000.0,
-          "previousNumber": 72200.0,
-          "displayValue": 144.0,
+          "currentNumber": 144000,
+          "previousNumber": 72200,
+          "displayValue": 144,
           "suffix": " ألف",
           "decimals": 0
         },
@@ -223,7 +226,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 450 إلى 979 · الظهور من 72.2 ألف إلى 144 ألف · متوسط الترتيب من 8.4 إلى 8.1"
     },
     {
       "id": "p07",
@@ -252,8 +256,8 @@
         "clicks": {
           "current": "2.59 ألف",
           "previous": "1.98 ألف",
-          "currentNumber": 2590.0,
-          "previousNumber": 1980.0,
+          "currentNumber": 2590,
+          "previousNumber": 1980,
           "displayValue": 2.59,
           "suffix": " ألف",
           "decimals": 2
@@ -261,9 +265,9 @@
         "impressions": {
           "current": "420 ألف",
           "previous": "303 ألف",
-          "currentNumber": 420000.0,
-          "previousNumber": 303000.0,
-          "displayValue": 420.0,
+          "currentNumber": 420000,
+          "previousNumber": 303000,
+          "displayValue": 420,
           "suffix": " ألف",
           "decimals": 0
         },
@@ -277,7 +281,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 1.98 ألف إلى 2.59 ألف · الظهور من 303 ألف إلى 420 ألف · متوسط الترتيب من 7.7 إلى 7.2"
     },
     {
       "id": "p08",
@@ -306,17 +311,17 @@
         "clicks": {
           "current": "948",
           "previous": "406",
-          "currentNumber": 948.0,
-          "previousNumber": 406.0,
-          "displayValue": 948.0,
+          "currentNumber": 948,
+          "previousNumber": 406,
+          "displayValue": 948,
           "suffix": "",
           "decimals": 0
         },
         "impressions": {
           "current": "54.2 ألف",
           "previous": "39.6 ألف",
-          "currentNumber": 54200.0,
-          "previousNumber": 39600.0,
+          "currentNumber": 54200,
+          "previousNumber": 39600,
           "displayValue": 54.2,
           "suffix": " ألف",
           "decimals": 1
@@ -331,7 +336,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 406 إلى 948 · الظهور من 39.6 ألف إلى 54.2 ألف · متوسط الترتيب من 8.5 إلى 6.5"
     },
     {
       "id": "p09",
@@ -360,17 +366,17 @@
         "clicks": {
           "current": "351",
           "previous": "184",
-          "currentNumber": 351.0,
-          "previousNumber": 184.0,
-          "displayValue": 351.0,
+          "currentNumber": 351,
+          "previousNumber": 184,
+          "displayValue": 351,
           "suffix": "",
           "decimals": 0
         },
         "impressions": {
           "current": "6.01 ألف",
           "previous": "3.27 ألف",
-          "currentNumber": 6010.0,
-          "previousNumber": 3270.0,
+          "currentNumber": 6010,
+          "previousNumber": 3270,
           "displayValue": 6.01,
           "suffix": " ألف",
           "decimals": 2
@@ -385,7 +391,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 184 إلى 351 · الظهور من 3.27 ألف إلى 6.01 ألف · متوسط الترتيب من 8.4 إلى 7.8"
     },
     {
       "id": "p10",
@@ -414,18 +421,18 @@
         "clicks": {
           "current": "313",
           "previous": "229",
-          "currentNumber": 313.0,
-          "previousNumber": 229.0,
-          "displayValue": 313.0,
+          "currentNumber": 313,
+          "previousNumber": 229,
+          "displayValue": 313,
           "suffix": "",
           "decimals": 0
         },
         "impressions": {
           "current": "51 ألف",
           "previous": "46.9 ألف",
-          "currentNumber": 51000.0,
-          "previousNumber": 46900.0,
-          "displayValue": 51.0,
+          "currentNumber": 51000,
+          "previousNumber": 46900,
+          "displayValue": 51,
           "suffix": " ألف",
           "decimals": 0
         },
@@ -433,13 +440,14 @@
         "position": {
           "current": "9",
           "previous": "7.6",
-          "currentNumber": 9.0,
+          "currentNumber": 9,
           "previousNumber": 7.6,
-          "displayValue": 9.0,
+          "displayValue": 9,
           "suffix": "",
           "decimals": 0
         }
-      }
+      },
+      "_lastSummary": "النقرات من 229 إلى 313 · الظهور من 46.9 ألف إلى 51 ألف · متوسط الترتيب من 7.6 إلى 9"
     },
     {
       "id": "p11",
@@ -468,17 +476,17 @@
         "clicks": {
           "current": "713",
           "previous": "387",
-          "currentNumber": 713.0,
-          "previousNumber": 387.0,
-          "displayValue": 713.0,
+          "currentNumber": 713,
+          "previousNumber": 387,
+          "displayValue": 713,
           "suffix": "",
           "decimals": 0
         },
         "impressions": {
           "current": "35.2 ألف",
           "previous": "13.9 ألف",
-          "currentNumber": 35200.0,
-          "previousNumber": 13900.0,
+          "currentNumber": 35200,
+          "previousNumber": 13900,
           "displayValue": 35.2,
           "suffix": " ألف",
           "decimals": 1
@@ -493,7 +501,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 387 إلى 713 · الظهور من 13.9 ألف إلى 35.2 ألف · متوسط الترتيب من 7.4 إلى 7.5"
     },
     {
       "id": "p12",
@@ -522,17 +531,17 @@
         "clicks": {
           "current": "403",
           "previous": "318",
-          "currentNumber": 403.0,
-          "previousNumber": 318.0,
-          "displayValue": 403.0,
+          "currentNumber": 403,
+          "previousNumber": 318,
+          "displayValue": 403,
           "suffix": "",
           "decimals": 0
         },
         "impressions": {
           "current": "65.2 ألف",
           "previous": "50.8 ألف",
-          "currentNumber": 65200.0,
-          "previousNumber": 50800.0,
+          "currentNumber": 65200,
+          "previousNumber": 50800,
           "displayValue": 65.2,
           "suffix": " ألف",
           "decimals": 1
@@ -547,7 +556,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 318 إلى 403 · الظهور من 50.8 ألف إلى 65.2 ألف · متوسط الترتيب من 8.5 إلى 8.7"
     },
     {
       "id": "p44",
@@ -576,17 +586,17 @@
         "clicks": {
           "current": "387",
           "previous": "347",
-          "currentNumber": 387.0,
-          "previousNumber": 347.0,
-          "displayValue": 387.0,
+          "currentNumber": 387,
+          "previousNumber": 347,
+          "displayValue": 387,
           "suffix": "",
           "decimals": 0
         },
         "impressions": {
           "current": "34.4 ألف",
           "previous": "21.8 ألف",
-          "currentNumber": 34400.0,
-          "previousNumber": 21800.0,
+          "currentNumber": 34400,
+          "previousNumber": 21800,
           "displayValue": 34.4,
           "suffix": " ألف",
           "decimals": 1
@@ -601,7 +611,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 347 إلى 387 · الظهور من 21.8 ألف إلى 34.4 ألف · متوسط الترتيب من 6.4 إلى 6.7"
     },
     {
       "id": "p40",
@@ -630,17 +641,17 @@
         "clicks": {
           "current": "128",
           "previous": "98",
-          "currentNumber": 128.0,
-          "previousNumber": 98.0,
-          "displayValue": 128.0,
+          "currentNumber": 128,
+          "previousNumber": 98,
+          "displayValue": 128,
           "suffix": "",
           "decimals": 0
         },
         "impressions": {
           "current": "9.39 ألف",
           "previous": "9.19 ألف",
-          "currentNumber": 9390.0,
-          "previousNumber": 9190.0,
+          "currentNumber": 9390,
+          "previousNumber": 9190,
           "displayValue": 9.39,
           "suffix": " ألف",
           "decimals": 2
@@ -655,7 +666,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 98 إلى 128 · الظهور من 9.19 ألف إلى 9.39 ألف · متوسط الترتيب من 6.7 إلى 6.6"
     },
     {
       "id": "p43",
@@ -684,8 +696,8 @@
         "clicks": {
           "current": "11.7 ألف",
           "previous": "6.94 ألف",
-          "currentNumber": 11700.0,
-          "previousNumber": 6940.0,
+          "currentNumber": 11700,
+          "previousNumber": 6940,
           "displayValue": 11.7,
           "suffix": " ألف",
           "decimals": 1
@@ -693,8 +705,8 @@
         "impressions": {
           "current": "1.82 مليون",
           "previous": "1.09 مليون",
-          "currentNumber": 1820000.0,
-          "previousNumber": 1090000.0,
+          "currentNumber": 1820000,
+          "previousNumber": 1090000,
           "displayValue": 1.82,
           "suffix": " مليون",
           "decimals": 2
@@ -709,7 +721,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 6.94 ألف إلى 11.7 ألف · الظهور من 1.09 مليون إلى 1.82 مليون · متوسط الترتيب من 7.4 إلى 6.6"
     },
     {
       "id": "p41",
@@ -738,8 +751,8 @@
         "clicks": {
           "current": "1.47 ألف",
           "previous": "2.33 ألف",
-          "currentNumber": 1470.0,
-          "previousNumber": 2330.0,
+          "currentNumber": 1470,
+          "previousNumber": 2330,
           "displayValue": 1.47,
           "suffix": " ألف",
           "decimals": 2
@@ -747,9 +760,9 @@
         "impressions": {
           "current": "56 ألف",
           "previous": "7.84 ألف",
-          "currentNumber": 56000.0,
-          "previousNumber": 7840.0,
-          "displayValue": 56.0,
+          "currentNumber": 56000,
+          "previousNumber": 7840,
+          "displayValue": 56,
           "suffix": " ألف",
           "decimals": 0
         },
@@ -763,7 +776,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 2.33 ألف إلى 1.47 ألف · الظهور من 7.84 ألف إلى 56 ألف · متوسط الترتيب من 5.5 إلى 6.5"
     },
     {
       "id": "p14",
@@ -792,8 +806,8 @@
         "clicks": {
           "current": "5.4 ألف",
           "previous": "963",
-          "currentNumber": 5400.0,
-          "previousNumber": 963.0,
+          "currentNumber": 5400,
+          "previousNumber": 963,
           "displayValue": 5.4,
           "suffix": " ألف",
           "decimals": 1
@@ -801,9 +815,9 @@
         "impressions": {
           "current": "843 ألف",
           "previous": "167 ألف",
-          "currentNumber": 843000.0,
-          "previousNumber": 167000.0,
-          "displayValue": 843.0,
+          "currentNumber": 843000,
+          "previousNumber": 167000,
+          "displayValue": 843,
           "suffix": " ألف",
           "decimals": 0
         },
@@ -817,7 +831,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 963 إلى 5.4 ألف · الظهور من 167 ألف إلى 843 ألف · متوسط الترتيب من 8.6 إلى 7.6"
     },
     {
       "id": "p15",
@@ -846,8 +861,8 @@
         "clicks": {
           "current": "5.66 ألف",
           "previous": "977",
-          "currentNumber": 5660.0,
-          "previousNumber": 977.0,
+          "currentNumber": 5660,
+          "previousNumber": 977,
           "displayValue": 5.66,
           "suffix": " ألف",
           "decimals": 2
@@ -855,9 +870,9 @@
         "impressions": {
           "current": "886 ألف",
           "previous": "169 ألف",
-          "currentNumber": 886000.0,
-          "previousNumber": 169000.0,
-          "displayValue": 886.0,
+          "currentNumber": 886000,
+          "previousNumber": 169000,
+          "displayValue": 886,
           "suffix": " ألف",
           "decimals": 0
         },
@@ -871,7 +886,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 977 إلى 5.66 ألف · الظهور من 169 ألف إلى 886 ألف · متوسط الترتيب من 8.6 إلى 7.6"
     },
     {
       "id": "p16",
@@ -900,8 +916,8 @@
         "clicks": {
           "current": "2.3 ألف",
           "previous": "1.57 ألف",
-          "currentNumber": 2300.0,
-          "previousNumber": 1570.0,
+          "currentNumber": 2300,
+          "previousNumber": 1570,
           "displayValue": 2.3,
           "suffix": " ألف",
           "decimals": 1
@@ -909,9 +925,9 @@
         "impressions": {
           "current": "161 ألف",
           "previous": "63 ألف",
-          "currentNumber": 161000.0,
-          "previousNumber": 63000.0,
-          "displayValue": 161.0,
+          "currentNumber": 161000,
+          "previousNumber": 63000,
+          "displayValue": 161,
           "suffix": " ألف",
           "decimals": 0
         },
@@ -925,7 +941,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 1.57 ألف إلى 2.3 ألف · الظهور من 63 ألف إلى 161 ألف · متوسط الترتيب من 7.5 إلى 7.5"
     },
     {
       "id": "p17",
@@ -954,8 +971,8 @@
         "clicks": {
           "current": "2.58 ألف",
           "previous": "836",
-          "currentNumber": 2580.0,
-          "previousNumber": 836.0,
+          "currentNumber": 2580,
+          "previousNumber": 836,
           "displayValue": 2.58,
           "suffix": " ألف",
           "decimals": 2
@@ -963,9 +980,9 @@
         "impressions": {
           "current": "394 ألف",
           "previous": "146 ألف",
-          "currentNumber": 394000.0,
-          "previousNumber": 146000.0,
-          "displayValue": 394.0,
+          "currentNumber": 394000,
+          "previousNumber": 146000,
+          "displayValue": 394,
           "suffix": " ألف",
           "decimals": 0
         },
@@ -979,7 +996,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 836 إلى 2.58 ألف · الظهور من 146 ألف إلى 394 ألف · متوسط الترتيب من 9.3 إلى 8.2"
     },
     {
       "id": "p18",
@@ -1008,8 +1026,8 @@
         "clicks": {
           "current": "4.69 ألف",
           "previous": "3.55 ألف",
-          "currentNumber": 4690.0,
-          "previousNumber": 3550.0,
+          "currentNumber": 4690,
+          "previousNumber": 3550,
           "displayValue": 4.69,
           "suffix": " ألف",
           "decimals": 2
@@ -1017,8 +1035,8 @@
         "impressions": {
           "current": "91.1 ألف",
           "previous": "26.3 ألف",
-          "currentNumber": 91100.0,
-          "previousNumber": 26300.0,
+          "currentNumber": 91100,
+          "previousNumber": 26300,
           "displayValue": 91.1,
           "suffix": " ألف",
           "decimals": 1
@@ -1033,7 +1051,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 3.55 ألف إلى 4.69 ألف · الظهور من 26.3 ألف إلى 91.1 ألف · متوسط الترتيب من 6.8 إلى 7.5"
     },
     {
       "id": "p19",
@@ -1062,17 +1081,17 @@
         "clicks": {
           "current": "689",
           "previous": "156",
-          "currentNumber": 689.0,
-          "previousNumber": 156.0,
-          "displayValue": 689.0,
+          "currentNumber": 689,
+          "previousNumber": 156,
+          "displayValue": 689,
           "suffix": "",
           "decimals": 0
         },
         "impressions": {
           "current": "11.8 ألف",
           "previous": "2.16 ألف",
-          "currentNumber": 11800.0,
-          "previousNumber": 2160.0,
+          "currentNumber": 11800,
+          "previousNumber": 2160,
           "displayValue": 11.8,
           "suffix": " ألف",
           "decimals": 1
@@ -1087,7 +1106,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 156 إلى 689 · الظهور من 2.16 ألف إلى 11.8 ألف · متوسط الترتيب من 9.5 إلى 7.9"
     },
     {
       "id": "p20",
@@ -1116,18 +1136,18 @@
         "clicks": {
           "current": "880",
           "previous": "851",
-          "currentNumber": 880.0,
-          "previousNumber": 851.0,
-          "displayValue": 880.0,
+          "currentNumber": 880,
+          "previousNumber": 851,
+          "displayValue": 880,
           "suffix": "",
           "decimals": 0
         },
         "impressions": {
           "current": "156 ألف",
           "previous": "127 ألف",
-          "currentNumber": 156000.0,
-          "previousNumber": 127000.0,
-          "displayValue": 156.0,
+          "currentNumber": 156000,
+          "previousNumber": 127000,
+          "displayValue": 156,
           "suffix": " ألف",
           "decimals": 0
         },
@@ -1141,7 +1161,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 851 إلى 880 · الظهور من 127 ألف إلى 156 ألف · متوسط الترتيب من 11.3 إلى 8.8"
     },
     {
       "id": "p21",
@@ -1170,8 +1191,8 @@
         "clicks": {
           "current": "2.1 ألف",
           "previous": "571",
-          "currentNumber": 2100.0,
-          "previousNumber": 571.0,
+          "currentNumber": 2100,
+          "previousNumber": 571,
           "displayValue": 2.1,
           "suffix": " ألف",
           "decimals": 1
@@ -1179,9 +1200,9 @@
         "impressions": {
           "current": "123 ألف",
           "previous": "17.3 ألف",
-          "currentNumber": 123000.0,
-          "previousNumber": 17300.0,
-          "displayValue": 123.0,
+          "currentNumber": 123000,
+          "previousNumber": 17300,
+          "displayValue": 123,
           "suffix": " ألف",
           "decimals": 0
         },
@@ -1195,7 +1216,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 571 إلى 2.1 ألف · الظهور من 17.3 ألف إلى 123 ألف · متوسط الترتيب من 7.9 إلى 7.7"
     },
     {
       "id": "p22",
@@ -1224,8 +1246,8 @@
         "clicks": {
           "current": "1.81 ألف",
           "previous": "820",
-          "currentNumber": 1810.0,
-          "previousNumber": 820.0,
+          "currentNumber": 1810,
+          "previousNumber": 820,
           "displayValue": 1.81,
           "suffix": " ألف",
           "decimals": 2
@@ -1233,9 +1255,9 @@
         "impressions": {
           "current": "280 ألف",
           "previous": "144 ألف",
-          "currentNumber": 280000.0,
-          "previousNumber": 144000.0,
-          "displayValue": 280.0,
+          "currentNumber": 280000,
+          "previousNumber": 144000,
+          "displayValue": 280,
           "suffix": " ألف",
           "decimals": 0
         },
@@ -1244,12 +1266,13 @@
           "current": "8.3",
           "previous": "10",
           "currentNumber": 8.3,
-          "previousNumber": 10.0,
+          "previousNumber": 10,
           "displayValue": 8.3,
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 820 إلى 1.81 ألف · الظهور من 144 ألف إلى 280 ألف · متوسط الترتيب من 10 إلى 8.3"
     },
     {
       "id": "p23",
@@ -1278,8 +1301,8 @@
         "clicks": {
           "current": "1.15 ألف",
           "previous": "862",
-          "currentNumber": 1150.0,
-          "previousNumber": 862.0,
+          "currentNumber": 1150,
+          "previousNumber": 862,
           "displayValue": 1.15,
           "suffix": " ألف",
           "decimals": 2
@@ -1287,9 +1310,9 @@
         "impressions": {
           "current": "193 ألف",
           "previous": "138 ألف",
-          "currentNumber": 193000.0,
-          "previousNumber": 138000.0,
-          "displayValue": 193.0,
+          "currentNumber": 193000,
+          "previousNumber": 138000,
+          "displayValue": 193,
           "suffix": " ألف",
           "decimals": 0
         },
@@ -1303,7 +1326,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 862 إلى 1.15 ألف · الظهور من 138 ألف إلى 193 ألف · متوسط الترتيب من 11.2 إلى 8.4"
     },
     {
       "id": "p24",
@@ -1332,8 +1356,8 @@
         "clicks": {
           "current": "1.81 ألف",
           "previous": "273",
-          "currentNumber": 1810.0,
-          "previousNumber": 273.0,
+          "currentNumber": 1810,
+          "previousNumber": 273,
           "displayValue": 1.81,
           "suffix": " ألف",
           "decimals": 2
@@ -1341,8 +1365,8 @@
         "impressions": {
           "current": "72.1 ألف",
           "previous": "7.59 ألف",
-          "currentNumber": 72100.0,
-          "previousNumber": 7590.0,
+          "currentNumber": 72100,
+          "previousNumber": 7590,
           "displayValue": 72.1,
           "suffix": " ألف",
           "decimals": 1
@@ -1357,7 +1381,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 273 إلى 1.81 ألف · الظهور من 7.59 ألف إلى 72.1 ألف · متوسط الترتيب من 8.4 إلى 7.6"
     },
     {
       "id": "p25",
@@ -1386,8 +1411,8 @@
         "clicks": {
           "current": "1.03 ألف",
           "previous": "862",
-          "currentNumber": 1030.0,
-          "previousNumber": 862.0,
+          "currentNumber": 1030,
+          "previousNumber": 862,
           "displayValue": 1.03,
           "suffix": " ألف",
           "decimals": 2
@@ -1395,9 +1420,9 @@
         "impressions": {
           "current": "178 ألف",
           "previous": "137 ألف",
-          "currentNumber": 178000.0,
-          "previousNumber": 137000.0,
-          "displayValue": 178.0,
+          "currentNumber": 178000,
+          "previousNumber": 137000,
+          "displayValue": 178,
           "suffix": " ألف",
           "decimals": 0
         },
@@ -1411,7 +1436,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 862 إلى 1.03 ألف · الظهور من 137 ألف إلى 178 ألف · متوسط الترتيب من 11.3 إلى 8.5"
     },
     {
       "id": "p26",
@@ -1427,8 +1453,8 @@
       "source": "Google Search Console",
       "image": "img/p26.webp",
       "imageAlt": "لقطة شاشة من Search Console: مقارنة 3 شهور · 13، النقرات 1.26 ألف والظهور 45.1 ألف ومتوسط الترتيب 7.6",
-      "caption": "مقارنة 3 شهور · 13 — النقرات من 0 إلى 1.26 ألف · الظهور من 0 إلى 45.1 ألف · متوسط الترتيب 7.6، ولا توجد قيمة سابقة · آخر 3 شهور مقارنة بالفترة السابقة · المصدر: Google Search Console",
-      "summary": "النقرات من 0 إلى 1.26 ألف · الظهور من 0 إلى 45.1 ألف · متوسط الترتيب 7.6، ولا توجد قيمة سابقة",
+      "caption": "مقارنة 3 شهور · 13 — النقرات من 0 إلى 1.26 ألف · الظهور من 0 إلى 45.1 ألف · متوسط الترتيب 7.6، لا توجد قيمة سابقة · آخر 3 شهور مقارنة بالفترة السابقة · المصدر: Google Search Console",
+      "summary": "النقرات من 0 إلى 1.26 ألف · الظهور من 0 إلى 45.1 ألف · متوسط الترتيب 7.6، لا توجد قيمة سابقة",
       "meta": "آخر 3 شهور مقارنة بالفترة السابقة · Google Search Console",
       "imageSrc": "img/p26-750.webp",
       "imageSrcset": "img/p26-550.webp 550w, img/p26-750.webp 750w, img/p26.webp 1100w",
@@ -1440,8 +1466,8 @@
         "clicks": {
           "current": "1.26 ألف",
           "previous": "0",
-          "currentNumber": 1260.0,
-          "previousNumber": 0.0,
+          "currentNumber": 1260,
+          "previousNumber": 0,
           "displayValue": 1.26,
           "suffix": " ألف",
           "decimals": 2
@@ -1449,8 +1475,8 @@
         "impressions": {
           "current": "45.1 ألف",
           "previous": "0",
-          "currentNumber": 45100.0,
-          "previousNumber": 0.0,
+          "currentNumber": 45100,
+          "previousNumber": 0,
           "displayValue": 45.1,
           "suffix": " ألف",
           "decimals": 1
@@ -1465,7 +1491,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 0 إلى 1.26 ألف · الظهور من 0 إلى 45.1 ألف · متوسط الترتيب 7.6، لا توجد قيمة سابقة"
     },
     {
       "id": "p27",
@@ -1494,17 +1521,17 @@
         "clicks": {
           "current": "368",
           "previous": "361",
-          "currentNumber": 368.0,
-          "previousNumber": 361.0,
-          "displayValue": 368.0,
+          "currentNumber": 368,
+          "previousNumber": 361,
+          "displayValue": 368,
           "suffix": "",
           "decimals": 0
         },
         "impressions": {
           "current": "11.2 ألف",
           "previous": "9.73 ألف",
-          "currentNumber": 11200.0,
-          "previousNumber": 9730.0,
+          "currentNumber": 11200,
+          "previousNumber": 9730,
           "displayValue": 11.2,
           "suffix": " ألف",
           "decimals": 1
@@ -1519,7 +1546,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 361 إلى 368 · الظهور من 9.73 ألف إلى 11.2 ألف · متوسط الترتيب من 5.3 إلى 5.7"
     },
     {
       "id": "p28",
@@ -1548,8 +1576,8 @@
         "clicks": {
           "current": "1.52 ألف",
           "previous": "37",
-          "currentNumber": 1520.0,
-          "previousNumber": 37.0,
+          "currentNumber": 1520,
+          "previousNumber": 37,
           "displayValue": 1.52,
           "suffix": " ألف",
           "decimals": 2
@@ -1557,8 +1585,8 @@
         "impressions": {
           "current": "61.4 ألف",
           "previous": "1 ألف",
-          "currentNumber": 61400.0,
-          "previousNumber": 1000.0,
+          "currentNumber": 61400,
+          "previousNumber": 1000,
           "displayValue": 61.4,
           "suffix": " ألف",
           "decimals": 1
@@ -1568,12 +1596,13 @@
           "current": "7.6",
           "previous": "10",
           "currentNumber": 7.6,
-          "previousNumber": 10.0,
+          "previousNumber": 10,
           "displayValue": 7.6,
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 37 إلى 1.52 ألف · الظهور من 1 ألف إلى 61.4 ألف · متوسط الترتيب من 10 إلى 7.6"
     },
     {
       "id": "p38",
@@ -1602,8 +1631,8 @@
         "clicks": {
           "current": "11.9 ألف",
           "previous": "5.77 ألف",
-          "currentNumber": 11900.0,
-          "previousNumber": 5770.0,
+          "currentNumber": 11900,
+          "previousNumber": 5770,
           "displayValue": 11.9,
           "suffix": " ألف",
           "decimals": 1
@@ -1611,8 +1640,8 @@
         "impressions": {
           "current": "1.83 مليون",
           "previous": "901 ألف",
-          "currentNumber": 1830000.0,
-          "previousNumber": 901000.0,
+          "currentNumber": 1830000,
+          "previousNumber": 901000,
           "displayValue": 1.83,
           "suffix": " مليون",
           "decimals": 2
@@ -1627,13 +1656,14 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 5.77 ألف إلى 11.9 ألف · الظهور من 901 ألف إلى 1.83 مليون · متوسط الترتيب من 7.6 إلى 6.6"
     },
     {
       "id": "p42",
       "order": 31,
       "visible": true,
-      "featured": true,
+      "featured": false,
       "title": "آخر 6 شهور",
       "label": "آخر 6 شهور",
       "description": "النقرات من 2.03 ألف إلى 18.6 ألف · الظهور من 333 ألف إلى 2.91 مليون · متوسط الترتيب من 9.5 إلى 6.9",
@@ -1656,8 +1686,8 @@
         "clicks": {
           "current": "18.6 ألف",
           "previous": "2.03 ألف",
-          "currentNumber": 18600.0,
-          "previousNumber": 2030.0,
+          "currentNumber": 18600,
+          "previousNumber": 2029.9999999999998,
           "displayValue": 18.6,
           "suffix": " ألف",
           "decimals": 1
@@ -1665,8 +1695,8 @@
         "impressions": {
           "current": "2.91 مليون",
           "previous": "333 ألف",
-          "currentNumber": 2910000.0,
-          "previousNumber": 333000.0,
+          "currentNumber": 2910000,
+          "previousNumber": 333000,
           "displayValue": 2.91,
           "suffix": " مليون",
           "decimals": 2
@@ -1683,7 +1713,8 @@
         }
       },
       "featuredTitle": "نتيجة آخر 6 شهور",
-      "featuredImageHeight": 470
+      "featuredImageHeight": 470,
+      "_lastSummary": "النقرات من 2.03 ألف إلى 18.6 ألف · الظهور من 333 ألف إلى 2.91 مليون · متوسط الترتيب من 9.5 إلى 6.9"
     },
     {
       "id": "p30",
@@ -1712,8 +1743,8 @@
         "clicks": {
           "current": "3.42 ألف",
           "previous": "1.29 ألف",
-          "currentNumber": 3420.0,
-          "previousNumber": 1290.0,
+          "currentNumber": 3420,
+          "previousNumber": 1290,
           "displayValue": 3.42,
           "suffix": " ألف",
           "decimals": 2
@@ -1721,9 +1752,9 @@
         "impressions": {
           "current": "539 ألف",
           "previous": "166 ألف",
-          "currentNumber": 539000.0,
-          "previousNumber": 166000.0,
-          "displayValue": 539.0,
+          "currentNumber": 539000,
+          "previousNumber": 166000,
+          "displayValue": 539,
           "suffix": " ألف",
           "decimals": 0
         },
@@ -1737,7 +1768,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 1.29 ألف إلى 3.42 ألف · الظهور من 166 ألف إلى 539 ألف · متوسط الترتيب من 11.4 إلى 8.5"
     },
     {
       "id": "p31",
@@ -1766,8 +1798,8 @@
         "clicks": {
           "current": "1.89 ألف",
           "previous": "909",
-          "currentNumber": 1890.0,
-          "previousNumber": 909.0,
+          "currentNumber": 1890,
+          "previousNumber": 909,
           "displayValue": 1.89,
           "suffix": " ألف",
           "decimals": 2
@@ -1775,9 +1807,9 @@
         "impressions": {
           "current": "315 ألف",
           "previous": "102 ألف",
-          "currentNumber": 315000.0,
-          "previousNumber": 102000.0,
-          "displayValue": 315.0,
+          "currentNumber": 315000,
+          "previousNumber": 102000,
+          "displayValue": 315,
           "suffix": " ألف",
           "decimals": 0
         },
@@ -1791,7 +1823,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 909 إلى 1.89 ألف · الظهور من 102 ألف إلى 315 ألف · متوسط الترتيب من 12.9 إلى 9.7"
     },
     {
       "id": "p32",
@@ -1820,8 +1853,8 @@
         "clicks": {
           "current": "2.63 ألف",
           "previous": "1.19 ألف",
-          "currentNumber": 2630.0,
-          "previousNumber": 1190.0,
+          "currentNumber": 2630,
+          "previousNumber": 1190,
           "displayValue": 2.63,
           "suffix": " ألف",
           "decimals": 2
@@ -1829,9 +1862,9 @@
         "impressions": {
           "current": "424 ألف",
           "previous": "146 ألف",
-          "currentNumber": 424000.0,
-          "previousNumber": 146000.0,
-          "displayValue": 424.0,
+          "currentNumber": 424000,
+          "previousNumber": 146000,
+          "displayValue": 424,
           "suffix": " ألف",
           "decimals": 0
         },
@@ -1845,7 +1878,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 1.19 ألف إلى 2.63 ألف · الظهور من 146 ألف إلى 424 ألف · متوسط الترتيب من 11.7 إلى 8.9"
     },
     {
       "id": "p37",
@@ -1874,8 +1908,8 @@
         "clicks": {
           "current": "17.7 ألف",
           "previous": "1.85 ألف",
-          "currentNumber": 17700.0,
-          "previousNumber": 1850.0,
+          "currentNumber": 17700,
+          "previousNumber": 1850,
           "displayValue": 17.7,
           "suffix": " ألف",
           "decimals": 1
@@ -1883,8 +1917,8 @@
         "impressions": {
           "current": "2.73 مليون",
           "previous": "306 ألف",
-          "currentNumber": 2730000.0,
-          "previousNumber": 306000.0,
+          "currentNumber": 2730000,
+          "previousNumber": 306000,
           "displayValue": 2.73,
           "suffix": " مليون",
           "decimals": 2
@@ -1899,7 +1933,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 1.85 ألف إلى 17.7 ألف · الظهور من 306 ألف إلى 2.73 مليون · متوسط الترتيب من 9.8 إلى 6.9"
     },
     {
       "id": "p45",
@@ -1928,8 +1963,8 @@
         "clicks": {
           "current": "3.72 ألف",
           "previous": "2.37 ألف",
-          "currentNumber": 3720.0,
-          "previousNumber": 2370.0,
+          "currentNumber": 3720,
+          "previousNumber": 2370,
           "displayValue": 3.72,
           "suffix": " ألف",
           "decimals": 2
@@ -1937,8 +1972,8 @@
         "impressions": {
           "current": "67.6 ألف",
           "previous": "22.1 ألف",
-          "currentNumber": 67600.0,
-          "previousNumber": 22100.0,
+          "currentNumber": 67600,
+          "previousNumber": 22100,
           "displayValue": 67.6,
           "suffix": " ألف",
           "decimals": 1
@@ -1953,7 +1988,8 @@
           "suffix": "",
           "decimals": 1
         }
-      }
+      },
+      "_lastSummary": "النقرات من 2.37 ألف إلى 3.72 ألف · الظهور من 22.1 ألف إلى 67.6 ألف · متوسط الترتيب من 6.4 إلى 6.4"
     },
     {
       "id": "p33",
@@ -1969,7 +2005,7 @@
       "source": "Google Analytics 4",
       "image": "img/p33.webp",
       "imageAlt": "لقطة شاشة من Google Analytics 4: تقارير GA4 · 1، اكتساب الزيارات",
-      "caption": "تقارير GA4 · 1 — اكتساب الزيارات · تقارير GA4 · المصدر: Google Analytics 4",
+      "caption": "تقارير GA4 · 1 — تقرير Google Analytics 4 لقنوات الزيارات والزيارات والإيراد خلال 28 يومًا. · تقارير GA4 · المصدر: Google Analytics 4",
       "summary": "تقرير Google Analytics 4 لقنوات الزيارات والزيارات والإيراد خلال 28 يومًا.",
       "meta": "تقارير GA4 خلال 28 يومًا · Google Analytics 4",
       "overlaySource": "GA4",
@@ -2001,7 +2037,7 @@
       "source": "Google Analytics 4",
       "image": "img/p34.webp",
       "imageAlt": "لقطة شاشة من Google Analytics 4: تقارير GA4 · 2، اكتساب الزيارات",
-      "caption": "تقارير GA4 · 2 — اكتساب الزيارات · تقارير GA4 · المصدر: Google Analytics 4",
+      "caption": "تقارير GA4 · 2 — تقرير Google Analytics 4 لقنوات الزيارات والزيارات والإيراد خلال 28 يومًا. · تقارير GA4 · المصدر: Google Analytics 4",
       "summary": "تقرير Google Analytics 4 لقنوات الزيارات والزيارات والإيراد خلال 28 يومًا.",
       "meta": "تقارير GA4 خلال 28 يومًا · Google Analytics 4",
       "overlaySource": "GA4",
@@ -2033,7 +2069,7 @@
       "source": "Google Analytics 4",
       "image": "img/p35.webp",
       "imageAlt": "لقطة شاشة من Google Analytics 4: تقارير GA4 · 3، اكتساب الزيارات",
-      "caption": "تقارير GA4 · 3 — اكتساب الزيارات · تقارير GA4 · المصدر: Google Analytics 4",
+      "caption": "تقارير GA4 · 3 — تقرير Google Analytics 4 لقنوات الزيارات والزيارات والإيراد خلال 28 يومًا. · تقارير GA4 · المصدر: Google Analytics 4",
       "summary": "تقرير Google Analytics 4 لقنوات الزيارات والزيارات والإيراد خلال 28 يومًا.",
       "meta": "تقارير GA4 خلال 28 يومًا · Google Analytics 4",
       "overlaySource": "GA4",
@@ -2065,7 +2101,7 @@
       "source": "Google Analytics 4",
       "image": "img/p36.webp",
       "imageAlt": "لقطة شاشة من Google Analytics 4: تقارير GA4 · 4، اكتساب الزيارات",
-      "caption": "تقارير GA4 · 4 — اكتساب الزيارات · تقارير GA4 · المصدر: Google Analytics 4",
+      "caption": "تقارير GA4 · 4 — تقرير Google Analytics 4 لقنوات الزيارات والزيارات والإيراد خلال 6 شهور. · تقارير GA4 · المصدر: Google Analytics 4",
       "summary": "تقرير Google Analytics 4 لقنوات الزيارات والزيارات والإيراد خلال 6 شهور.",
       "meta": "تقارير GA4 خلال 6 شهور · Google Analytics 4",
       "overlaySource": "GA4",
@@ -2082,6 +2118,68 @@
         "ctr": null,
         "position": null
       }
+    },
+    {
+      "id": "result-1798540103909",
+      "order": 41,
+      "visible": true,
+      "featured": true,
+      "title": "نتيجة جديدة19.2 ألف نقرة و3.07 مليون ظهور خلال 6 شهور",
+      "label": " آخر 6 شهور",
+      "description": "نمو النقرات من 2.36 ألف إلى 19.2 ألف، والظهور من 383 ألف إلى 3.07 مليون، مع تحسن متوسط الموضع من 9.1 إلى 6.8",
+      "periodType": "m6",
+      "periodLabel": "آخر 6 شهور",
+      "source": "Google Search Console",
+      "image": "img/results/19-2-3-07-6-1798540562720.png",
+      "imageAlt": "نتيجة SEO خلال آخر 6 شهور بعدد 19.2 ألف نقرة و3.07 مليون ظهور ومتوسط موضع 6.8",
+      "metrics": {
+        "clicks": {
+          "current": "19.2 ألف",
+          "previous": "2.36 ألف",
+          "currentNumber": 19200,
+          "previousNumber": 2360,
+          "displayValue": 19.2,
+          "suffix": " ألف",
+          "decimals": 1
+        },
+        "impressions": {
+          "current": "3.07 مليون",
+          "previous": "383 ألف",
+          "currentNumber": 3070000,
+          "previousNumber": 383000,
+          "displayValue": 3.07,
+          "suffix": " مليون",
+          "decimals": 2
+        },
+        "ctr": {
+          "current": "0.6%",
+          "previous": "0.6%",
+          "currentNumber": 0.6,
+          "previousNumber": 0.6,
+          "displayValue": 0.6,
+          "suffix": "%",
+          "decimals": 1
+        },
+        "position": {
+          "current": "6.8",
+          "previous": "9.1",
+          "currentNumber": 6.8,
+          "previousNumber": 9.1,
+          "displayValue": 6.8,
+          "suffix": "",
+          "decimals": 1
+        }
+      },
+      "ga": false,
+      "summary": "النقرات من 2.36 ألف إلى 19.2 ألف · الظهور من 383 ألف إلى 3.07 مليون · نسبة النقر إلى الظهور من 0.6% إلى 0.6% · متوسط الترتيب من 9.1 إلى 6.8",
+      "imageSrc": "",
+      "imageSrcset": "",
+      "imageSizes": "",
+      "imageWidth": 1493,
+      "imageHeight": 525,
+      "_lastSummary": "النقرات من 2.36 ألف إلى 19.2 ألف · الظهور من 383 ألف إلى 3.07 مليون · نسبة النقر إلى الظهور من 0.6% إلى 0.6% · متوسط الترتيب من 9.1 إلى 6.8",
+      "meta": "آخر 6 شهور مقارنة بالفترة السابقة · Google Search Console",
+      "caption": " آخر 6 شهور — النقرات من 2.36 ألف إلى 19.2 ألف · الظهور من 383 ألف إلى 3.07 مليون · نسبة النقر إلى الظهور من 0.6% إلى 0.6% · متوسط الترتيب من 9.1 إلى 6.8 · آخر 6 شهور مقارنة بالفترة السابقة · المصدر: Google Search Console"
     }
   ]
 }
